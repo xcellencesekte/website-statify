@@ -57,6 +57,21 @@
     .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
     body { background-color: #f7f9fb; color: #191c1e; overflow-x: hidden; }
 
+    /* ── Mobile Menu ── */
+    #mobileMenu {
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    #mobileMenu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+    #bar1, #bar2, #bar3 {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
     /* ── Scroll Reveal ── */
     .reveal {
       opacity: 0;
@@ -125,16 +140,6 @@
     }
     .timeline-item:last-child { padding-bottom: 0; }
 
-    /* ── FAQ Accordion ── */
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s cubic-bezier(0.22,1,0.36,1), padding 0.3s ease;
-    }
-    .faq-answer.open { max-height: 500px; }
-    .faq-icon { transition: transform 0.3s ease; }
-    .faq-icon.open { transform: rotate(180deg); }
-
     /* ── Hak Klien highlight ── */
     .hak-card {
       background: linear-gradient(135deg, #006a61 0%, #004d47 100%);
@@ -147,36 +152,64 @@
 </head>
 <body class="font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
 
-<!-- ── NAVBAR ── -->
-<nav class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 shadow-sm">
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── NAVBAR (KONSISTEN DENGAN HOMEPAGE) ── -->
+<!-- ═══════════════════════════════════════════ -->
+<nav class="bg-white/95 dark:bg-slate-950/95 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 shadow-sm">
   <div class="flex justify-between items-center w-full px-4 md:px-8 h-16 md:h-20 max-w-7xl mx-auto">
+    <!-- Logo -->
     <a href="#" class="flex items-center gap-2 min-w-0">
-      <img src="../source/logo.png" alt="Statify" class="h-16 md:h-32 w-auto object-contain flex-shrink-0"/>
+      <img src="../source/logo.png" alt="Statify" class="h-20 md:h-32 w-auto object-contain flex-shrink-0"/>
     </a>
+
+    <!-- Desktop nav links -->
     <div class="hidden md:flex items-center gap-8 font-manrope text-sm font-semibold tracking-tight">
-      <a class="text-slate-500 font-medium hover:text-slate-900 transition-colors" href="../homepage_desktop/index.html">Home</a>
-      <a class="text-slate-900 border-b-2 border-slate-900 pb-1" href="../guidelines_desktop/index.html">Guidelines</a>
-      <a class="text-slate-500 font-medium hover:text-slate-900 transition-colors" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a>
-      <a class="text-slate-500 font-medium hover:text-slate-900 transition-colors" href="../kontak_desktop/index.html">Kontak</a>
+      <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../homepage_desktop/index.html">Home</a>
+      <a class="text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white pb-1" href="../guidelines_desktop/index.html">Guidelines</a>
+      <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a>
+      <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../kontak_desktop/index.html">Kontak</a>
     </div>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLScTGQ4U348geWzZTMVluSYOjl6X_DPiG_EQVkS_xFrVJbFqxw/viewform" class="hidden md:block bg-primary text-on-primary px-6 py-2.5 rounded font-manrope text-sm font-bold tracking-tight hover:opacity-90 active:scale-95 transition-all text-center no-underline whitespace-nowrap">
-      Konsultasikan
-    </a>
-    <button id="mobileMenuBtn" class="md:hidden flex items-center justify-center w-10 h-10 rounded-lg hover:bg-slate-100 transition-colors" aria-label="Toggle menu">
-      <span class="material-symbols-outlined text-slate-800" id="menuIcon">menu</span>
-    </button>
+
+    <!-- Right side: CTA + hamburger -->
+    <div class="flex items-center gap-2">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScTGQ4U348geWzZTMVluSYOjl6X_DPiG_EQVkS_xFrVJbFqxw/viewform"
+         class="bg-primary text-on-primary px-4 py-2 md:px-6 md:py-2.5 rounded font-manrope text-xs md:text-sm font-bold tracking-tight hover:opacity-90 active:scale-95 transition-all block text-center no-underline whitespace-nowrap flex-shrink-0">
+        Konsultasikan
+      </a>
+      <!-- Hamburger — mobile only -->
+      <button id="mobileMenuBtn"
+              class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] rounded-lg hover:bg-slate-100 transition-colors flex-shrink-0"
+              aria-label="Buka menu">
+        <span class="block w-5 h-[2px] bg-slate-900 rounded" id="bar1"></span>
+        <span class="block w-5 h-[2px] bg-slate-900 rounded" id="bar2"></span>
+        <span class="block w-5 h-[2px] bg-slate-900 rounded" id="bar3"></span>
+      </button>
+    </div>
   </div>
-  <div id="mobileMenu" class="md:hidden hidden border-t border-slate-100 bg-white">
-    <div class="flex flex-col px-4 py-3 gap-1">
-      <a class="text-slate-600 font-medium font-manrope text-sm py-3 px-3 rounded-lg hover:bg-slate-50 transition-colors" href="../homepage_desktop/index.html">Home</a>
-      <a class="text-slate-900 font-semibold font-manrope text-sm py-3 px-3 rounded-lg bg-slate-50 border-l-2 border-slate-900" href="../guidelines_desktop/index.html">Guidelines</a>
-      <a class="text-slate-600 font-medium font-manrope text-sm py-3 px-3 rounded-lg hover:bg-slate-50 transition-colors" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a>
-      <a class="text-slate-600 font-medium font-manrope text-sm py-3 px-3 rounded-lg hover:bg-slate-50 transition-colors" href="../kontak_desktop/index.html">Kontak</a>
-      <div class="pt-2 pb-1">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLScTGQ4U348geWzZTMVluSYOjl6X_DPiG_EQVkS_xFrVJbFqxw/viewform" class="block bg-primary text-white text-center font-manrope text-sm font-bold py-3 rounded-lg no-underline hover:opacity-90 transition-opacity">
-          Konsultasikan
-        </a>
-      </div>
+
+  <!-- Mobile dropdown -->
+  <div id="mobileMenu" class="md:hidden border-t border-slate-100 bg-white px-4 py-0">
+    <div class="py-3 space-y-1">
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
+         href="../homepage_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">home</span>
+        Home
+      </a>
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-slate-900 bg-slate-100 font-manrope"
+         href="../guidelines_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">menu_book</span>
+        Guidelines
+      </a>
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
+         href="../layanan_biaya_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">payments</span>
+        Layanan &amp; Biaya
+      </a>
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
+         href="../kontak_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">mail</span>
+        Kontak
+      </a>
     </div>
   </div>
 </nav>
@@ -192,295 +225,144 @@
         Standar operasional prosedur kami dirancang untuk menjamin integritas data dan kepuasan klien melalui proses yang transparan dan terukur.
       </p>
     </div>
-    <div class="flex-shrink-0 w-full md:w-1/2 max-w-[450px]">
-      <img src="../source/gambar%206.JPG" alt="Guidelines & Protokol" class="w-full h-auto rounded-xl shadow-lg object-cover"/>
+    <div class="flex-shrink-0 w-full md:w-2/5 max-w-[400px]">
+      <div class="aspect-square rounded-xl overflow-hidden shadow-lg">
+        <img src="../source/gambar%206.JPG" alt="Guidelines & Protokol" class="w-full h-full object-cover"/>
+      </div>
     </div>
   </header>
 
-  <div class="grid grid-cols-12 gap-6 md:gap-8">
+  <!-- Content — Full width tanpa sidebar -->
+  <div class="space-y-16 md:space-y-24">
 
-    <!-- Sidebar (desktop only) -->
-    <aside class="col-span-3 hidden lg:block">
-      <div class="sticky top-28 space-y-4">
-        <h3 class="text-xs font-semibold text-on-primary-container uppercase tracking-widest mb-6">Navigasi Dokumen</h3>
-        <nav class="flex flex-col space-y-1 border-l border-outline-variant">
-          <a class="pl-4 py-2 text-primary font-semibold text-sm border-l-2 border-primary -ml-px transition-all hover:text-secondary" href="#alur-analisis">Alur Analisis Data</a>
-          <a class="pl-4 py-2 text-on-surface-variant text-sm hover:text-secondary transition-all" href="#hak-klien">Hak Klien</a>
-          <a class="pl-4 py-2 text-on-surface-variant text-sm hover:text-secondary transition-all" href="#faq">FAQ</a>
-        </nav>
-        <div class="mt-10 p-5 bg-secondary-container rounded-xl border border-secondary/20">
-          <span class="material-symbols-outlined text-secondary mb-2 block">verified_user</span>
-          <p class="font-semibold text-sm text-on-secondary-container mb-1">Butuh bantuan teknis?</p>
-          <p class="text-xs text-on-secondary-container opacity-80 mb-4 leading-relaxed">Tim support kami siap membantu implementasi guideline ini pada proyek Anda.</p>
-          <a href="../kontak_desktop/index.html" class="block w-full text-center bg-secondary text-white py-2 rounded text-xs font-semibold no-underline hover:opacity-90 transition-opacity">Hubungi Support</a>
+    <!-- ── ALUR ANALISIS: TIMELINE ── -->
+    <section id="alur-analisis" class="scroll-mt-24">
+      <div class="flex items-center gap-4 mb-10 reveal">
+        <div class="h-10 w-1 bg-secondary rounded-full flex-shrink-0"></div>
+        <h2 class="font-manrope text-[22px] md:text-[32px] font-semibold text-primary">Alur Analisis Data</h2>
+      </div>
+
+      <div class="timeline reveal-stagger">
+
+        <!-- Step 01 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">01</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Pengisian Formulir</h4>
+            <p class="text-sm text-on-surface-variant leading-relaxed">Klien mengisi formulir pemesanan dan menghubungi Contact Person (CP) yang tertera setelah mengirim formulir.</p>
+          </div>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">02</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Konsultasi Awal</h4>
+            <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan akan menghubungi klien untuk memberikan arahan mengenai detail analisis dan estimasi biaya.</p>
+          </div>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">03</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Pengiriman Data &amp; Persiapan</h4>
+            <p class="text-sm text-on-surface-variant leading-relaxed">Klien mengirimkan data, metadata, dan proposal penelitian (jika ada) serta menjelaskan permasalahan yang ingin dianalisis.</p>
+          </div>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">04</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Kesepakatan</h4>
+            <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan dan klien menyepakati metode analisis, software yang digunakan, tenggat waktu, dan tarif layanan.</p>
+          </div>
+        </div>
+
+        <!-- Step 05 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">05</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Proses Analisis</h4>
+            <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan mengerjakan analisis sesuai kesepakatan dalam tenggat waktu yang telah ditentukan bersama.</p>
+          </div>
+        </div>
+
+        <!-- Step 06 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">06</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Pembayaran &amp; Penyerahan Hasil</h4>
+            <p class="text-sm text-on-surface-variant leading-relaxed mb-3">Tidak ada DP — klien melakukan pembayaran penuh sebelum hasil diserahkan. Setelah dikonfirmasi, hasil diberikan dalam bentuk:</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Laporan Word &amp; PDF</span>
+              <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Sintaks Analisis</span>
+              <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Output Hasil</span>
+              <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Rekaman Meeting</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 07 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#86f2e4; box-shadow: 0 0 0 2px #006a61;"></div>
+          <div class="bg-secondary/5 border border-secondary/20 rounded-xl p-5 md:p-6 hover:shadow-md transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-secondary bg-secondary/15 px-2 py-0.5 rounded-full mb-3">07</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Revisi &amp; Evaluasi</h4>
+            <ul class="text-sm text-on-surface-variant leading-relaxed space-y-1.5 list-none">
+              <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Revisi gratis dalam 7 hari setelah hasil diberikan.</li>
+              <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Revisi berlaku untuk perbaikan dalam lingkup analisis yang disepakati.</li>
+              <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Revisi di luar kesepakatan atau setelah 7 hari dikenakan biaya tambahan.</li>
+              <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Klien mengisi form evaluasi setelah seluruh proses selesai.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── HAK KLIEN ── -->
+    <section id="hak-klien" class="scroll-mt-24">
+      <div class="flex items-center gap-4 mb-8 reveal">
+        <div class="h-10 w-1 bg-secondary rounded-full flex-shrink-0"></div>
+        <h2 class="font-manrope text-[22px] md:text-[32px] font-semibold text-primary">Hak Klien</h2>
+      </div>
+
+      <div class="hak-card reveal">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-white text-[20px]">shield</span>
+          </div>
+          <p class="text-white/80 text-sm font-semibold uppercase tracking-wider">Hak yang Anda Dapatkan</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
+            <span class="material-symbols-outlined text-secondary-fixed mb-3 block text-[28px]">video_call</span>
+            <h5 class="font-manrope font-bold text-white text-sm mb-2">Penjelasan Hasil</h5>
+            <p class="text-white/70 text-xs leading-relaxed">Berhak mendapatkan penjelasan detail hasil analisis melalui virtual meeting.</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
+            <span class="material-symbols-outlined text-secondary-fixed mb-3 block text-[28px]">edit_note</span>
+            <h5 class="font-manrope font-bold text-white text-sm mb-2">Revisi Gratis</h5>
+            <p class="text-white/70 text-xs leading-relaxed">Dapat bertanya dan meminta revisi dalam 7 hari setelah hasil diterima sesuai batasan yang disepakati.</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
+            <span class="material-symbols-outlined text-secondary-fixed mb-3 block text-[28px]">receipt_long</span>
+            <h5 class="font-manrope font-bold text-white text-sm mb-2">Rincian Tarif</h5>
+            <p class="text-white/70 text-xs leading-relaxed">Mendapatkan rincian tarif dan layanan secara transparan sebelum pembayaran dilakukan.</p>
+          </div>
         </div>
       </div>
-    </aside>
+    </section>
 
-    <!-- Content -->
-    <div class="col-span-12 lg:col-span-9 space-y-16 md:space-y-24">
-
-      <!-- ── ALUR ANALISIS: TIMELINE ── -->
-      <section id="alur-analisis" class="scroll-mt-24">
-        <div class="flex items-center gap-4 mb-10 reveal">
-          <div class="h-10 w-1 bg-secondary rounded-full flex-shrink-0"></div>
-          <h2 class="font-manrope text-[22px] md:text-[32px] font-semibold text-primary">Alur Analisis Data</h2>
-        </div>
-
-        <div class="timeline reveal-stagger">
-
-          <!-- Step 01 -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-              <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">01</span>
-              <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Pengisian Formulir</h4>
-              <p class="text-sm text-on-surface-variant leading-relaxed">Klien mengisi formulir pemesanan dan menghubungi Contact Person (CP) yang tertera setelah mengirim formulir.</p>
-            </div>
-          </div>
-
-          <!-- Step 02 -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-              <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">02</span>
-              <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Konsultasi Awal</h4>
-              <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan akan menghubungi klien untuk memberikan arahan mengenai detail analisis dan estimasi biaya.</p>
-            </div>
-          </div>
-
-          <!-- Step 03 -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-              <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">03</span>
-              <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Pengiriman Data &amp; Persiapan</h4>
-              <p class="text-sm text-on-surface-variant leading-relaxed">Klien mengirimkan data, metadata, dan proposal penelitian (jika ada) serta menjelaskan permasalahan yang ingin dianalisis.</p>
-            </div>
-          </div>
-
-          <!-- Step 04 -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-              <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">04</span>
-              <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Kesepakatan</h4>
-              <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan dan klien menyepakati metode analisis, software yang digunakan, tenggat waktu, dan tarif layanan.</p>
-            </div>
-          </div>
-
-          <!-- Step 05 -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-              <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">05</span>
-              <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Proses Analisis</h4>
-              <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan mengerjakan analisis sesuai kesepakatan dalam tenggat waktu yang telah ditentukan bersama.</p>
-            </div>
-          </div>
-
-          <!-- Step 06 -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-              <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">06</span>
-              <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Pembayaran &amp; Penyerahan Hasil</h4>
-              <p class="text-sm text-on-surface-variant leading-relaxed mb-3">Tidak ada DP — klien melakukan pembayaran penuh sebelum hasil diserahkan. Setelah dikonfirmasi, hasil diberikan dalam bentuk:</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Laporan Word &amp; PDF</span>
-                <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Sintaks Analisis</span>
-                <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Output Hasil</span>
-                <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Rekaman Meeting</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 07 -->
-          <div class="timeline-item">
-            <div class="timeline-dot" style="background:#86f2e4; box-shadow: 0 0 0 2px #006a61;"></div>
-            <div class="bg-secondary/5 border border-secondary/20 rounded-xl p-5 md:p-6 hover:shadow-md transition-all inline-block w-full md:max-w-[90%]">
-              <span class="inline-block text-xs font-bold text-secondary bg-secondary/15 px-2 py-0.5 rounded-full mb-3">07</span>
-              <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Revisi &amp; Evaluasi</h4>
-              <ul class="text-sm text-on-surface-variant leading-relaxed space-y-1.5 list-none">
-                <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Revisi gratis dalam 7 hari setelah hasil diberikan.</li>
-                <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Revisi berlaku untuk perbaikan dalam lingkup analisis yang disepakati.</li>
-                <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Revisi di luar kesepakatan atau setelah 7 hari dikenakan biaya tambahan.</li>
-                <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Klien mengisi form evaluasi setelah seluruh proses selesai.</li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ── HAK KLIEN ── -->
-      <section id="hak-klien" class="scroll-mt-24">
-        <div class="flex items-center gap-4 mb-8 reveal">
-          <div class="h-10 w-1 bg-secondary rounded-full flex-shrink-0"></div>
-          <h2 class="font-manrope text-[22px] md:text-[32px] font-semibold text-primary">Hak Klien</h2>
-        </div>
-
-        <div class="hak-card reveal">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-              <span class="material-symbols-outlined text-white text-[20px]">shield</span>
-            </div>
-            <p class="text-white/80 text-sm font-semibold uppercase tracking-wider">Hak yang Anda Dapatkan</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
-              <span class="material-symbols-outlined text-secondary-fixed mb-3 block text-[28px]">video_call</span>
-              <h5 class="font-manrope font-bold text-white text-sm mb-2">Penjelasan Hasil</h5>
-              <p class="text-white/70 text-xs leading-relaxed">Berhak mendapatkan penjelasan detail hasil analisis melalui virtual meeting.</p>
-            </div>
-            <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
-              <span class="material-symbols-outlined text-secondary-fixed mb-3 block text-[28px]">edit_note</span>
-              <h5 class="font-manrope font-bold text-white text-sm mb-2">Revisi Gratis</h5>
-              <p class="text-white/70 text-xs leading-relaxed">Dapat bertanya dan meminta revisi dalam 7 hari setelah hasil diterima sesuai batasan yang disepakati.</p>
-            </div>
-            <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
-              <span class="material-symbols-outlined text-secondary-fixed mb-3 block text-[28px]">receipt_long</span>
-              <h5 class="font-manrope font-bold text-white text-sm mb-2">Rincian Tarif</h5>
-              <p class="text-white/70 text-xs leading-relaxed">Mendapatkan rincian tarif dan layanan secara transparan sebelum pembayaran dilakukan.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── FAQ ── -->
-      <section id="faq" class="scroll-mt-24">
-        <div class="flex items-center gap-4 mb-8 reveal">
-          <div class="h-10 w-1 bg-secondary rounded-full flex-shrink-0"></div>
-          <h2 class="font-manrope text-[22px] md:text-[32px] font-semibold text-primary">Pertanyaan Umum</h2>
-        </div>
-
-        <div class="space-y-3 reveal-stagger" id="faqList">
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">EDA mencakup apa saja?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">EDA (Exploratory Data Analysis) adalah eksplorasi awal dataset untuk memahami karakteristik data sebelum analisis lanjutan. Layanan ini mencakup statistik deskriptif, pemeriksaan missing values, deteksi outlier, analisis distribusi, visualisasi dasar seperti histogram dan boxplot, serta analisis korelasi dasar. Cakupan dapat disesuaikan dengan kompleksitas dataset dan kebutuhan proyek Anda.</p>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">Data Cleaning &amp; Preprocessing mencakup apa saja?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan ini menyiapkan dataset agar siap digunakan untuk analisis statistik maupun machine learning. Cakupannya meliputi penanganan missing values, penghapusan duplikasi, koreksi format dan tipe data, penanganan outlier, standardisasi, encoding variabel, transformasi data, hingga penyusunan dataset siap analisis. Perlu dicatat bahwa data entry manual dalam jumlah besar atau labeling kompleks tidak termasuk kecuali disepakati secara terpisah.</p>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Analisis Regresi &amp; Pemodelan Prediktif?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan ini mencakup proses analisis secara komprehensif mulai dari eksplorasi awal variabel, pembentukan model, evaluasi asumsi, pendeteksian masalah model seperti multikolinearitas, hingga interpretasi hasil. Penanganan lanjutan seperti teknik remediasi advanced, transformasi model kompleks, atau tuning khusus dapat dikenakan biaya tambahan sesuai kompleksitas proyek.</p>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam PCA dan Analisis Biplot?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan PCA mencakup evaluasi kesiapan data, standardisasi variabel, ekstraksi komponen utama, evaluasi explained variance, interpretasi loading, visualisasi biplot, hingga insight terhadap struktur hubungan antar variabel dan observasi. Analisis lanjutan seperti rotasi khusus atau pendekatan dimensionality reduction lainnya dapat dikenakan biaya tambahan.</p>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Perancangan Percobaan?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan ini ditujukan untuk penyusunan rancangan eksperimen sebelum pengumpulan data dilakukan, mencakup pemilihan desain eksperimen, penentuan faktor dan taraf perlakuan, penentuan unit eksperimen, penyusunan pengacakan, serta rekomendasi metode analisis lanjutan. Analisis data hasil eksperimen seperti ANOVA atau uji lanjut dapat dikenakan biaya terpisah.</p>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam analisis deret waktu dan spasial?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan ini mencakup eksplorasi pola data awal, identifikasi tren/musiman/dependensi spasial, pembentukan model, diagnostik, evaluasi performa, pemilihan model terbaik, hingga interpretasi hasil dan insight analitis. Penyesuaian lanjutan seperti tuning kompleks atau kombinasi model dapat dikenakan biaya tambahan sesuai kompleksitas proyek.</p>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">Apakah klien dapat meminta model atau algoritma tertentu?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Ya, klien dapat meminta algoritma atau arsitektur tertentu seperti Random Forest, XGBoost, BERT, atau model Computer Vision spesifik. Namun, Statify juga dapat merekomendasikan pendekatan terbaik berdasarkan karakteristik data dan tujuan analisis. Permintaan arsitektur khusus dapat dikenakan biaya tambahan sesuai kompleksitas.</p>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Machine Learning?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan Machine Learning mencakup evaluasi kesiapan dataset, preprocessing, pembentukan pipeline modeling, pemilihan algoritma, hyperparameter tuning, evaluasi performa model, model comparison, serta Explainable AI. Layanan ini tidak mencakup deployment production, integrasi sistem, maupun pengembangan aplikasi machine learning kecuali disepakati terpisah.</p>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Natural Language Processing (NLP)?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan NLP mencakup preprocessing dan normalisasi teks, tokenisasi, penyesuaian stopwords dan slang words, feature extraction, pemodelan NLP, evaluasi performa, hingga interpretasi hasil. Metode yang digunakan dapat berupa pendekatan klasik maupun transformer-based. Layanan ini tidak mencakup anotasi data teks skala besar kecuali disepakati terpisah.</p>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Computer Vision?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan Computer Vision mencakup evaluasi kesiapan dataset visual, preprocessing dan augmentasi gambar, pipeline modeling, pelatihan dan evaluasi model, visual interpretability seperti Grad-CAM, hingga interpretasi hasil. Layanan ini tidak mencakup anotasi data visual skala besar, deployment production, maupun integrasi sistem real-time kecuali disepakati terpisah.</p>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Sampling &amp; Survey Design?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan ini merancang strategi pengambilan sampel dan struktur survei agar pengumpulan data valid dan sesuai tujuan penelitian. Cakupannya meliputi pemilihan metode sampling, penyusunan kerangka sampel, penentuan ukuran sampel, evaluasi representativitas, dan rekomendasi desain survei. Analisis hasil survei dilakukan terpisah sesuai metode analisis yang dibutuhkan.</p>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
-            <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-              <span class="font-semibold text-sm md:text-base text-primary">Apakah Statify hanya melayani metode yang ada di daftar harga?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
-            </button>
-            <div class="faq-answer px-5">
-              <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Tidak. Daftar harga yang tersedia merupakan layanan yang paling umum diminta, bukan batasan kemampuan kami. Jika metode atau analisis yang Anda butuhkan tidak tercantum, Anda tetap dapat menghubungi kami untuk mendiskusikan kebutuhan proyek. Kami akan mengevaluasi dan memberikan penawaran sesuai kompleksitasnya.</p>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-    </div><!-- /content -->
-  </div><!-- /grid -->
+  </div>
 </main>
 
 <!-- ── FOOTER ── -->
@@ -514,18 +396,45 @@
 </footer>
 
 <script>
-  /* ── Hamburger Menu ── */
+  /* ── Mobile Menu Toggle ── */
   (function () {
-    const btn  = document.getElementById('mobileMenuBtn');
+    const btn = document.getElementById('mobileMenuBtn');
     const menu = document.getElementById('mobileMenu');
-    const icon = document.getElementById('menuIcon');
-    btn.addEventListener('click', () => {
-      const open = !menu.classList.contains('hidden');
-      menu.classList.toggle('hidden', open);
-      icon.textContent = open ? 'menu' : 'close';
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let open = false;
+
+    function openMenu() {
+      open = true;
+      menu.classList.add('open');
+      bar1.style.transform = 'translateY(7px) rotate(45deg)';
+      bar2.style.opacity = '0';
+      bar3.style.transform = 'translateY(-7px) rotate(-45deg)';
+      btn.setAttribute('aria-label', 'Tutup menu');
+    }
+
+    function closeMenu() {
+      open = false;
+      menu.classList.remove('open');
+      bar1.style.transform = '';
+      bar2.style.opacity = '';
+      bar3.style.transform = '';
+      btn.setAttribute('aria-label', 'Buka menu');
+    }
+
+    btn.addEventListener('click', () => open ? closeMenu() : openMenu());
+
+    // Close when a link is tapped
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
     });
-    menu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => { menu.classList.add('hidden'); icon.textContent = 'menu'; });
+
+    // Close when clicking outside
+    document.addEventListener('click', (e) => {
+      if (open && !btn.contains(e.target) && !menu.contains(e.target)) {
+        closeMenu();
+      }
     });
   })();
 
@@ -544,27 +453,6 @@
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight) { el.classList.add('visible'); }
       else { observer.observe(el); }
-    });
-  })();
-
-  /* ── FAQ Accordion ── */
-  (function () {
-    document.querySelectorAll('.faq-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const answer = btn.nextElementSibling;
-        const icon   = btn.querySelector('.faq-icon');
-        const isOpen = answer.classList.contains('open');
-
-        // Close all
-        document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
-        document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('open'));
-
-        // Toggle clicked
-        if (!isOpen) {
-          answer.classList.add('open');
-          icon.classList.add('open');
-        }
-      });
     });
   })();
 </script>
