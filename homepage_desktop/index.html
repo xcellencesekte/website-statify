@@ -296,6 +296,51 @@
     #bar1, #bar2, #bar3 {
       transition: transform 0.3s ease, opacity 0.3s ease;
     }
+
+
+
+    /* ── Stats ── */
+    .stat-number {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1;
+      color: #006a61;
+    }
+    .stat-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: #45464d;
+      margin-top: 8px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* ── Word Cloud ── */
+    .word-cloud-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      padding: 36px 28px;
+      background: #ffffff;
+      border: 1px solid #c6c6cd;
+      border-radius: 16px;
+    }
+    .word-cloud-item {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: default;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+    .word-cloud-item:hover {
+      transform: scale(1.08);
+      opacity: 0.8;
+    }
   </style>
 </head>
 <body class="font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
@@ -303,26 +348,20 @@
 <!-- ── NAV ── -->
 <nav class="bg-white/95 dark:bg-slate-950/95 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 shadow-sm">
   <div class="flex justify-between items-center w-full px-4 md:px-8 h-16 md:h-20 max-w-7xl mx-auto">
-    <!-- Logo -->
     <a href="#" class="flex items-center gap-2 min-w-0">
       <img src="../source/logo.png" alt="Statify" class="h-20 md:h-32 w-auto object-contain flex-shrink-0"/>
     </a>
-
-    <!-- Desktop nav links -->
     <div class="hidden md:flex items-center gap-8 font-manrope text-sm font-semibold tracking-tight">
       <a class="text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white pb-1" href="../homepage_desktop/index.html">Home</a>
       <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../guidelines_desktop/index.html">Guidelines</a>
       <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a>
       <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../kontak_desktop/index.html">Kontak</a>
     </div>
-
-    <!-- Right side: CTA + hamburger -->
     <div class="flex items-center gap-2">
       <a href="https://docs.google.com/forms/d/e/1FAIpQLScTGQ4U348geWzZTMVluSYOjl6X_DPiG_EQVkS_xFrVJbFqxw/viewform"
          class="bg-primary text-on-primary px-4 py-2 md:px-6 md:py-2.5 rounded font-manrope text-xs md:text-sm font-bold tracking-tight hover:opacity-90 active:scale-95 transition-all block text-center no-underline whitespace-nowrap flex-shrink-0">
         Konsultasikan
       </a>
-      <!-- Hamburger — mobile only -->
       <button id="mobileMenuBtn"
               class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] rounded-lg hover:bg-slate-100 transition-colors flex-shrink-0"
               aria-label="Buka menu">
@@ -332,29 +371,19 @@
       </button>
     </div>
   </div>
-
-  <!-- Mobile dropdown -->
   <div id="mobileMenu" class="md:hidden border-t border-slate-100 bg-white px-4 py-0">
     <div class="py-3 space-y-1">
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-slate-900 bg-slate-100 font-manrope"
-         href="../homepage_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">home</span>
-        Home
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-slate-900 bg-slate-100 font-manrope" href="../homepage_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">home</span>Home
       </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
-         href="../guidelines_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">menu_book</span>
-        Guidelines
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope" href="../guidelines_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">menu_book</span>Guidelines
       </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
-         href="../layanan_biaya_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">payments</span>
-        Layanan &amp; Biaya
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope" href="../layanan_biaya_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">payments</span>Layanan &amp; Biaya
       </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
-         href="../kontak_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">mail</span>
-        Kontak
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope" href="../kontak_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">mail</span>Kontak
       </a>
     </div>
   </div>
@@ -380,24 +409,16 @@
           Mulai Analisis Sekarang
           <span class="material-symbols-outlined">arrow_forward</span>
         </a>
-        <a href="../guidelines_desktop/index.html" class="border border-outline px-6 py-3.5 rounded-lg font-label-md hover:bg-surface-container transition-all inline-block text-center no-underline leading-none">
-          Pelajari Metodologi
-        </a>
+
       </div>
     </div>
 
     <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high shadow-xl border border-outline-variant reveal reveal-right" id="heroSliderContainer">
       <div class="slider-wrapper" id="sliderWrapper">
         <div class="slider-track" id="sliderTrack">
-          <div class="slider-slide">
-            <img src="../source/gambar 1.jpg" alt="Data Analytics Visualization 1" draggable="false"/>
-          </div>
-          <div class="slider-slide">
-            <img src="../source/gambar 2.jpg" alt="Data Analytics Visualization 2" draggable="false"/>
-          </div>
-          <div class="slider-slide">
-            <img src="../source/gambar 3.jpg" alt="Data Analytics Visualization 3" draggable="false"/>
-          </div>
+          <div class="slider-slide"><img src="../source/gambar 1.jpg" alt="Data Analytics Visualization 1" draggable="false"/></div>
+          <div class="slider-slide"><img src="../source/gambar 2.jpg" alt="Data Analytics Visualization 2" draggable="false"/></div>
+          <div class="slider-slide"><img src="../source/gambar 3.jpg" alt="Data Analytics Visualization 3" draggable="false"/></div>
         </div>
         <button class="slider-btn slider-btn-prev" id="btnPrev" aria-label="Previous">
           <span class="material-symbols-outlined text-slate-800" style="font-size:20px">chevron_left</span>
@@ -416,57 +437,139 @@
 
   <div class="h-px w-full bg-outline-variant my-8 md:my-12 reveal"></div>
 
-  <!-- Why Statify Section -->
-  <section class="py-12 md:py-20 space-y-10 md:space-y-16">
+  <!-- ══════════════════════════════════════════════════════════
+       REVISED: Mengapa Memilih Statify?
+       ══════════════════════════════════════════════════════════ -->
+  <section class="py-12 md:py-20 space-y-16 md:space-y-24">
+
+    <!-- Section Header -->
     <div class="text-center space-y-3 max-w-2xl mx-auto reveal">
       <h2 class="font-headline-lg text-[22px] md:text-[32px] font-semibold text-on-background">Mengapa Memilih Statify?</h2>
       <p class="text-on-surface-variant text-sm md:text-base">Kami menggabungkan ketelitian akademis dengan efisiensi industri untuk memberikan hasil yang dapat dipertanggungjawabkan.</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 reveal-stagger">
-      <div class="bg-surface-container-lowest p-5 md:p-8 border border-outline-variant rounded-xl hover:shadow-lg transition-all group">
-        <div class="w-11 h-11 bg-secondary/10 rounded-lg flex items-center justify-center mb-5 text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
-          <span class="material-symbols-outlined">payments</span>
+
+    <!-- ── Alasan 1: Good Collaboration ── -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+
+      <!-- Left: Collaboration slider -->
+      <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high shadow-xl border border-outline-variant reveal reveal-left">
+        <div class="slider-wrapper" id="collabSliderWrapper">
+          <div class="slider-track" id="collabSliderTrack">
+            <div class="slider-slide"><img src="../source/collab_1.png" alt="Sesi Kolaborasi Statify 1" draggable="false"/></div>
+            <div class="slider-slide"><img src="../source/collab_2.png" alt="Sesi Kolaborasi Statify 2" draggable="false"/></div>
+            <div class="slider-slide"><img src="../source/collab_3.png" alt="Sesi Kolaborasi Statify 3" draggable="false"/></div>
+          </div>
+          <button class="slider-btn slider-btn-prev" id="colBtnPrev" aria-label="Previous">
+            <span class="material-symbols-outlined text-slate-800" style="font-size:20px">chevron_left</span>
+          </button>
+          <button class="slider-btn slider-btn-next" id="colBtnNext" aria-label="Next">
+            <span class="material-symbols-outlined text-slate-800" style="font-size:20px">chevron_right</span>
+          </button>
         </div>
-        <h3 class="font-headline-md text-body-lg mb-2">Low Rate</h3>
-        <p class="text-body-sm text-on-surface-variant">Struktur biaya yang kompetitif tanpa mengorbankan kualitas analisis dan integritas data.</p>
+        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-20" id="collabSliderDots">
+          <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
+          <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
+          <button class="slider-dot" data-index="2" aria-label="Slide 3"></button>
+        </div>
       </div>
-      <div class="bg-surface-container-lowest p-5 md:p-8 border border-outline-variant rounded-xl hover:shadow-lg transition-all group">
-        <div class="w-11 h-11 bg-secondary/10 rounded-lg flex items-center justify-center mb-5 text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
-          <span class="material-symbols-outlined">settings_input_component</span>
-        </div>
-        <h3 class="font-headline-md text-body-lg mb-2">Flexibility</h3>
-        <p class="text-body-sm text-on-surface-variant">Model konsultasi yang dapat disesuaikan dengan kebutuhan spesifik proyek, dari korporasi hingga riset akademis.</p>
-      </div>
-      <div class="bg-surface-container-lowest p-5 md:p-8 border border-outline-variant rounded-xl hover:shadow-lg transition-all group">
-        <div class="w-11 h-11 bg-secondary/10 rounded-lg flex items-center justify-center mb-5 text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
-          <span class="material-symbols-outlined">verified_user</span>
-        </div>
-        <h3 class="font-headline-md text-body-lg mb-2">Reliability</h3>
-        <p class="text-body-sm text-on-surface-variant">Keandalan proses validasi data dengan pengawasan ketat dari pakar statistik berpengalaman.</p>
-      </div>
-      <div class="bg-surface-container-lowest p-5 md:p-8 border border-outline-variant rounded-xl hover:shadow-lg transition-all group">
-        <div class="w-11 h-11 bg-secondary/10 rounded-lg flex items-center justify-center mb-5 text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
-          <span class="material-symbols-outlined">handshake</span>
-        </div>
-        <h3 class="font-headline-md text-body-lg mb-2">Better Collaboration</h3>
-        <p class="text-body-sm text-on-surface-variant">Alat kolaborasi yang modern memungkinkan komunikasi yang lancar antara analis dan pemangku kepentingan.</p>
+
+      <!-- Right: Description -->
+      <div class="space-y-5 reveal reveal-right">
+        <h3 class="font-headline-lg text-[22px] md:text-[30px] font-bold text-on-background leading-tight">
+          Better Collaboration, <br>
+          <span class="text-secondary">Hasil yang Maksimal.</span>
+        </h3>
+        <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">
+          Kami percaya bahwa analisis data terbaik lahir dari komunikasi yang jelas dan kerja sama yang solid. Karena itu, tim Statify selalu melibatkan klien secara aktif di setiap tahap proyek agar hasil yang diperoleh benar-benar sesuai kebutuhan penelitian.
+        </p>
+        <ul class="space-y-3 pt-1">
+          <li class="flex items-start gap-3">
+            <div class="w-6 h-6 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-secondary" style="font-size:16px">check</span>
+            </div>
+            <span class="text-body-sm text-on-surface-variant">Komunikasi real-time melalui WhatsApp &amp; platform kolaboratif</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-6 h-6 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-secondary" style="font-size:16px">check</span>
+            </div>
+            <span class="text-body-sm text-on-surface-variant">Revisi dan konsultasi lanjutan tanpa biaya tambahan</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-6 h-6 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-secondary" style="font-size:16px">check</span>
+            </div>
+            <span class="text-body-sm text-on-surface-variant">Laporan mudah dipahami, bukan sekadar output teknis mentah</span>
+          </li>
+        </ul>
       </div>
     </div>
+
+    <!-- ── Alasan 2: Statistik Portofolio ── -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+
+      <!-- Left: Description (order flipped on desktop) -->
+      <div class="space-y-5 reveal reveal-left order-2 lg:order-1">
+        <h3 class="font-headline-lg text-[22px] md:text-[30px] font-bold text-on-background leading-tight">
+          Pengalaman Nyata, <br>
+          <span class="text-secondary">Hasil yang Terpercaya.</span>
+        </h3>
+        <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">
+          Setiap proyek yang kami kerjakan merupakan bentuk komitmen kami terhadap hasil yang berkualitas dan kepuasan klien. Mulai dari penelitian akademik hingga analisis data profesional, Statify telah membantu berbagai klien mendapatkan insight yang relevan dan bermanfaat dari data mereka.
+        </p>
+      </div>
+
+      <!-- Right: Stats cards -->
+      <div class="reveal reveal-right order-1 lg:order-2">
+        <div class="grid grid-cols-3 gap-4 md:gap-5">
+          <!-- 2 Tahun+ -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 md:p-7 text-center hover:shadow-lg transition-shadow flex flex-col items-center justify-center">
+            <div class="stat-number" data-target="2" data-suffix="+">0</div>
+            <div class="stat-label">Tahun<br/>Pengalaman</div>
+          </div>
+          <!-- 50+ Clients -->
+          <div class="bg-primary-container border-0 rounded-xl p-4 md:p-7 text-center hover:shadow-lg transition-shadow flex flex-col items-center justify-center">
+            <div class="stat-number" style="color:#86f2e4" data-target="50" data-suffix="+">0</div>
+            <div class="stat-label" style="color:#7c839b">Klien<br/>Terlayani</div>
+          </div>
+          <!-- 4.7/5 -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 md:p-7 text-center hover:shadow-lg transition-shadow flex flex-col items-center justify-center">
+            <div class="stat-number" data-target="4.7" data-suffix="/5" data-decimal="1">0</div>
+            <div class="stat-label">Skor<br/>Kepuasan</div>
+          </div>
+        </div>
+        <!-- Stars -->
+        <div class="mt-5 flex items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star</span>
+          <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star</span>
+          <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star</span>
+          <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star</span>
+          <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star_half</span>
+          <span class="text-body-sm text-on-surface-variant ml-2">rata-rata kepuasan klien</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Word Cloud: Metode yang Dikerjakan ── -->
+    <div class="reveal">
+      <div class="text-center space-y-2 mb-8">
+        <h3 class="font-headline-md text-[18px] md:text-[22px] font-semibold text-on-background">Metode Analisis yang Telah Kami Kerjakan</h3>
+        <p class="text-on-surface-variant text-sm">Beragam metode statistik dan analisis data yang kami kuasai dan terapkan untuk klien</p>
+      </div>
+      <div class="word-cloud-container" id="wordCloud"></div>
+    </div>
+
   </section>
+  <!-- ══════════════════════════════════════════════════════════ -->
 
   <!-- Consultant Section -->
   <section class="py-12 md:py-20 pb-8 md:pb-12">
     <div class="bento-grid grid grid-cols-12 gap-6 items-center">
-      
       <div class="col-span-12 lg:col-span-6 relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high shadow-xl border border-outline-variant reveal reveal-left" id="consultantSliderContainer">
         <div class="slider-wrapper" id="consultantSliderWrapper">
           <div class="slider-track" id="consultantSliderTrack">
-            <div class="slider-slide">
-              <img src="../source/gambar 4.JPG" alt="Consultant Experience 1" draggable="false"/>
-            </div>
-            <div class="slider-slide">
-              <img src="../source/gambar 5.JPG" alt="Consultant Experience 2" draggable="false"/>
-            </div>
+            <div class="slider-slide"><img src="../source/gambar 4.JPG" alt="Consultant Experience 1" draggable="false"/></div>
+            <div class="slider-slide"><img src="../source/gambar 5.JPG" alt="Consultant Experience 2" draggable="false"/></div>
           </div>
           <button class="slider-btn slider-btn-prev" id="cBtnPrev" aria-label="Previous">
             <span class="material-symbols-outlined text-slate-800" style="font-size:20px">chevron_left</span>
@@ -487,7 +590,7 @@
             Profil Konsultan
           </div>
           <h2 class="text-xl md:text-3xl font-bold tracking-tight font-headline-lg">Keahlian Akademis yang Kuat.</h2>
-          <p class="text-on-primary-container text-sm md:text-lg text-slate-300 leading-relaxed">
+          <p class="text-sm md:text-lg text-slate-300 leading-relaxed">
             Konsultan kami adalah mahasiswa Statistika dan Sains Data di <strong>IPB University</strong>, salah satu perguruan tinggi terbaik di Indonesia. Kami menerapkan ketajaman analitis, metode kuantitatif tingkat lanjut, dan pendekatan berbasis bukti untuk memecahkan berbagai tantangan data Anda.
           </p>
         </div>
@@ -499,13 +602,11 @@
   <!-- Software & Tools Section — Rolling Marquee -->
   <section class="py-12 md:py-20 border-t border-outline-variant">
     <div class="text-center space-y-3 max-w-2xl mx-auto mb-10 md:mb-16 reveal">
-      <h2 class="font-headline-lg text-[22px] md:text-[32px] font-semibold text-on-background">Software & Tools yang Kami Kuasai</h2>
+      <h2 class="font-headline-lg text-[22px] md:text-[32px] font-semibold text-on-background">Software &amp; Tools yang Kami Kuasai</h2>
       <p class="text-on-surface-variant text-sm md:text-base">Kami menggunakan berbagai perangkat lunak dan bahasa pemrograman standar industri untuk memberikan analisis yang akurat dan mendalam.</p>
     </div>
-
     <div class="marquee-outer reveal">
       <div class="marquee-track" id="marqueeTrack">
-        <!-- Set 1 -->
         <div class="marquee-item"><img src="../source/Rstudio.png" alt="RStudio"/><span>RStudio</span></div>
         <div class="marquee-item"><img src="../source/python.png" alt="Python"/><span>Python</span></div>
         <div class="marquee-item"><img src="../source/excel.png" alt="Excel"/><span>Excel</span></div>
@@ -515,7 +616,6 @@
         <div class="marquee-item"><img src="../source/my sql.png" alt="MySQL"/><span>MySQL</span></div>
         <div class="marquee-item"><img src="../source/Power BI.png" alt="Power BI"/><span>Power BI</span></div>
         <div class="marquee-item"><img src="../source/tableau.png" alt="Tableau"/><span>Tableau</span></div>
-        <!-- Set 2 (duplicate for seamless loop) -->
         <div class="marquee-item"><img src="../source/Rstudio.png" alt="RStudio"/><span>RStudio</span></div>
         <div class="marquee-item"><img src="../source/python.png" alt="Python"/><span>Python</span></div>
         <div class="marquee-item"><img src="../source/excel.png" alt="Excel"/><span>Excel</span></div>
@@ -538,12 +638,8 @@
     </div>
     <div class="flex flex-col gap-3">
       <span class="text-slate-900 dark:text-white font-bold font-manrope text-sm">Call us:</span>
-      <a href="tel:+6285165693476" class="font-manrope text-xs md:text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
-        +62-8516-5693-476
-      </a>
-      <a href="mailto:statifyipb@gmail.com" class="font-manrope text-xs md:text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
-        statifyipb@gmail.com
-      </a>
+      <a href="tel:+6285165693476" class="font-manrope text-xs md:text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">+62-8516-5693-476</a>
+      <a href="mailto:statifyipb@gmail.com" class="font-manrope text-xs md:text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">statifyipb@gmail.com</a>
     </div>
     <div class="flex flex-col gap-3">
       <span class="text-slate-900 dark:text-white font-bold font-manrope text-sm">Find us:</span>
@@ -574,101 +670,115 @@
     const bar2 = document.getElementById('bar2');
     const bar3 = document.getElementById('bar3');
     let open = false;
-
     function openMenu() {
-      open = true;
-      menu.classList.add('open');
+      open = true; menu.classList.add('open');
       bar1.style.transform = 'translateY(7px) rotate(45deg)';
       bar2.style.opacity = '0';
       bar3.style.transform = 'translateY(-7px) rotate(-45deg)';
       btn.setAttribute('aria-label', 'Tutup menu');
     }
-
     function closeMenu() {
-      open = false;
-      menu.classList.remove('open');
-      bar1.style.transform = '';
-      bar2.style.opacity = '';
-      bar3.style.transform = '';
+      open = false; menu.classList.remove('open');
+      bar1.style.transform = ''; bar2.style.opacity = ''; bar3.style.transform = '';
       btn.setAttribute('aria-label', 'Buka menu');
     }
-
     btn.addEventListener('click', () => open ? closeMenu() : openMenu());
-
-    // Close when a link is tapped
-    menu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    // Close when clicking outside
-    document.addEventListener('click', (e) => {
-      if (open && !btn.contains(e.target) && !menu.contains(e.target)) {
-        closeMenu();
-      }
-    });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('click', (e) => { if (open && !btn.contains(e.target) && !menu.contains(e.target)) closeMenu(); });
   })();
 
   /* ── Scroll Reveal ── */
   (function () {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
     document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => {
       observer.observe(el);
-    });
-
-    document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight) {
-        el.classList.add('visible');
+      if (rect.top < window.innerHeight) el.classList.add('visible');
+    });
+  })();
+
+  /* ── Stats Counter Animation ── */
+  (function () {
+    const statEls = document.querySelectorAll('.stat-number[data-target]');
+    function animateCounter(el) {
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const decimals = parseInt(el.dataset.decimal || '0');
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        el.textContent = (eased * target).toFixed(decimals) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
       }
+      requestAnimationFrame(tick);
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { animateCounter(entry.target); observer.unobserve(entry.target); } });
+    }, { threshold: 0.4 });
+    statEls.forEach(el => observer.observe(el));
+  })();
+
+  /* ── Word Cloud ── */
+  (function () {
+    const words = [
+      { text: 'Anova dan Uji Lanjut', size: 34, color: '#006a61' },
+      { text: 'Regresi Data Panel',   size: 28, color: '#004d45' },
+      { text: 'SEM PLS',              size: 26, color: '#008577' },
+      { text: 'Regresi',              size: 24, color: '#006a61' },
+      { text: 'Analisis Multivariat', size: 21, color: '#45464d' },
+      { text: 'Time Series',          size: 20, color: '#45464d' },
+      { text: 'Regresi Logistik',     size: 20, color: '#004d45' },
+      { text: 'Non-Parametrik',       size: 17, color: '#76777d' },
+      { text: 'Korelasi',             size: 17, color: '#006a61' },
+      { text: 'Uji Beda T-Test',      size: 16, color: '#45464d' },
+      { text: 'Analisis Deskriptif',  size: 16, color: '#008577' },
+      { text: 'Rancangan Percobaan',  size: 15, color: '#76777d' },
+    ];
+    // Shuffle order for variety
+    words.sort(() => Math.random() - 0.5);
+    const container = document.getElementById('wordCloud');
+    words.forEach(w => {
+      const span = document.createElement('span');
+      span.className = 'word-cloud-item';
+      span.textContent = w.text;
+      span.style.fontSize = w.size + 'px';
+      span.style.color = w.color;
+      container.appendChild(span);
     });
   })();
 
-  /* ── Slider 1: Hero ── */
-  (function () {
-    const track = document.getElementById('sliderTrack');
-    const wrapper = document.getElementById('sliderWrapper');
-    const dots = document.querySelectorAll('#sliderDots .slider-dot');
-    const btnPrev = document.getElementById('btnPrev');
-    const btnNext = document.getElementById('btnNext');
-
-    let current = 0;
-    const total = 3;
-    let autoTimer = null;
-    let dragStartX = 0;
-    let isDragging = false;
-    let dragDelta = 0;
-
-    function goTo(index) {
-      current = (index + total) % total;
+  /* ── Slider factory ── */
+  function makeSlider({ trackId, wrapperId, dotsSelector, prevId, nextId, total }) {
+    const track   = document.getElementById(trackId);
+    const wrapper = document.getElementById(wrapperId);
+    const dots    = document.querySelectorAll(dotsSelector);
+    const btnPrev = document.getElementById(prevId);
+    const btnNext = document.getElementById(nextId);
+    let current = 0, autoTimer = null, dragStartX = 0, isDragging = false, dragDelta = 0;
+    function goTo(i) {
+      current = (i + total) % total;
       track.style.transform = `translateX(-${current * 100}%)`;
-      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      dots.forEach((d, j) => d.classList.toggle('active', j === current));
     }
     function next() { goTo(current + 1); }
     function prev() { goTo(current - 1); }
     function startAuto() { stopAuto(); autoTimer = setInterval(next, 5000); }
-    function stopAuto() { if (autoTimer) clearInterval(autoTimer); }
-
+    function stopAuto()  { if (autoTimer) clearInterval(autoTimer); }
     btnNext.addEventListener('click', () => { next(); startAuto(); });
     btnPrev.addEventListener('click', () => { prev(); startAuto(); });
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => { goTo(parseInt(dot.dataset.index)); startAuto(); });
-    });
-
+    dots.forEach(dot => dot.addEventListener('click', () => { goTo(parseInt(dot.dataset.index)); startAuto(); }));
     wrapper.addEventListener('mousedown', (e) => { isDragging = true; dragStartX = e.clientX; wrapper.classList.add('dragging'); stopAuto(); e.preventDefault(); });
     window.addEventListener('mousemove', (e) => {
       if (!isDragging) return;
       dragDelta = e.clientX - dragStartX;
-      const offset = -(current * 100) + (dragDelta / wrapper.offsetWidth) * 100;
       track.style.transition = 'none';
-      track.style.transform = `translateX(${offset}%)`;
+      track.style.transform = `translateX(${-(current * 100) + (dragDelta / wrapper.offsetWidth) * 100}%)`;
     });
     window.addEventListener('mouseup', () => {
       if (!isDragging) return;
@@ -679,8 +789,8 @@
     wrapper.addEventListener('touchstart', (e) => { dragStartX = e.touches[0].clientX; stopAuto(); }, { passive: true });
     wrapper.addEventListener('touchmove', (e) => {
       dragDelta = e.touches[0].clientX - dragStartX;
-      const offset = -(current * 100) + (dragDelta / wrapper.offsetWidth) * 100;
-      track.style.transition = 'none'; track.style.transform = `translateX(${offset}%)`;
+      track.style.transition = 'none';
+      track.style.transform = `translateX(${-(current * 100) + (dragDelta / wrapper.offsetWidth) * 100}%)`;
     }, { passive: true });
     wrapper.addEventListener('touchend', () => {
       track.style.transition = '';
@@ -688,65 +798,11 @@
       dragDelta = 0; startAuto();
     });
     startAuto();
-  })();
+  }
 
-  /* ── Slider 2: Consultant ── */
-  (function () {
-    const track = document.getElementById('consultantSliderTrack');
-    const wrapper = document.getElementById('consultantSliderWrapper');
-    const dots = document.querySelectorAll('#consultantSliderDots .slider-dot');
-    const btnPrev = document.getElementById('cBtnPrev');
-    const btnNext = document.getElementById('cBtnNext');
-
-    let current = 0;
-    const total = 2;
-    let autoTimer = null;
-    let dragStartX = 0;
-    let isDragging = false;
-    let dragDelta = 0;
-
-    function goTo(index) {
-      current = (index + total) % total;
-      track.style.transform = `translateX(-${current * 100}%)`;
-      dots.forEach((d, i) => d.classList.toggle('active', i === current));
-    }
-    function next() { goTo(current + 1); }
-    function prev() { goTo(current - 1); }
-    function startAuto() { stopAuto(); autoTimer = setInterval(next, 5000); }
-    function stopAuto() { if (autoTimer) clearInterval(autoTimer); }
-
-    btnNext.addEventListener('click', () => { next(); startAuto(); });
-    btnPrev.addEventListener('click', () => { prev(); startAuto(); });
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => { goTo(parseInt(dot.dataset.index)); startAuto(); });
-    });
-
-    wrapper.addEventListener('mousedown', (e) => { isDragging = true; dragStartX = e.clientX; wrapper.classList.add('dragging'); stopAuto(); e.preventDefault(); });
-    window.addEventListener('mousemove', (e) => {
-      if (!isDragging) return;
-      dragDelta = e.clientX - dragStartX;
-      const offset = -(current * 100) + (dragDelta / wrapper.offsetWidth) * 100;
-      track.style.transition = 'none'; track.style.transform = `translateX(${offset}%)`;
-    });
-    window.addEventListener('mouseup', () => {
-      if (!isDragging) return;
-      isDragging = false; wrapper.classList.remove('dragging'); track.style.transition = '';
-      if (dragDelta < -50) next(); else if (dragDelta > 50) prev(); else goTo(current);
-      dragDelta = 0; startAuto();
-    });
-    wrapper.addEventListener('touchstart', (e) => { dragStartX = e.touches[0].clientX; stopAuto(); }, { passive: true });
-    wrapper.addEventListener('touchmove', (e) => {
-      dragDelta = e.touches[0].clientX - dragStartX;
-      const offset = -(current * 100) + (dragDelta / wrapper.offsetWidth) * 100;
-      track.style.transition = 'none'; track.style.transform = `translateX(${offset}%)`;
-    }, { passive: true });
-    wrapper.addEventListener('touchend', () => {
-      track.style.transition = '';
-      if (dragDelta < -50) next(); else if (dragDelta > 50) prev(); else goTo(current);
-      dragDelta = 0; startAuto();
-    });
-    startAuto();
-  })();
+  makeSlider({ trackId: 'sliderTrack', wrapperId: 'sliderWrapper', dotsSelector: '#sliderDots .slider-dot', prevId: 'btnPrev', nextId: 'btnNext', total: 3 });
+  makeSlider({ trackId: 'collabSliderTrack', wrapperId: 'collabSliderWrapper', dotsSelector: '#collabSliderDots .slider-dot', prevId: 'colBtnPrev', nextId: 'colBtnNext', total: 3 });
+  makeSlider({ trackId: 'consultantSliderTrack', wrapperId: 'consultantSliderWrapper', dotsSelector: '#consultantSliderDots .slider-dot', prevId: 'cBtnPrev', nextId: 'cBtnNext', total: 2 });
 </script>
 </body>
 </html>
