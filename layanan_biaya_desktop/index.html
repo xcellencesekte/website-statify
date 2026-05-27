@@ -12,27 +12,28 @@
       theme: {
         extend: {
           colors: {
-            "on-background":"#191c1e","tertiary-fixed":"#d8e2ff","on-tertiary-container":"#3980f4",
-            "outline":"#76777d","surface-dim":"#d8dadc","on-primary-fixed":"#131b2e",
-            "tertiary":"#000000","on-secondary":"#ffffff","surface-tint":"#565e74",
-            "surface-container":"#eceef0","on-primary-container":"#7c839b",
-            "secondary-container":"#86f2e4","surface-container-highest":"#e0e3e5",
-            "on-primary-fixed-variant":"#3f465c","on-secondary-fixed-variant":"#005049",
-            "on-secondary-container":"#006f66","on-error-container":"#93000a",
-            "secondary":"#006a61","surface-container-lowest":"#ffffff",
-            "surface":"#f7f9fb","primary":"#000000","on-surface":"#191c1e",
-            "on-primary":"#ffffff","tertiary-container":"#001a42","background":"#f7f9fb",
-            "tertiary-fixed-dim":"#adc6ff","primary-fixed-dim":"#bec6e0",
-            "outline-variant":"#c6c6cd","surface-container-low":"#f2f4f6",
-            "on-tertiary-fixed":"#001a42","inverse-primary":"#bec6e0",
-            "on-tertiary-fixed-variant":"#004395","surface-bright":"#f7f9fb",
-            "on-tertiary":"#ffffff","on-secondary-fixed":"#00201d",
-            "primary-fixed":"#dae2fd","primary-container":"#131b2e",
-            "surface-container-high":"#e6e8ea","on-error":"#ffffff",
-            "inverse-surface":"#2d3133","inverse-on-surface":"#eff1f3",
-            "error":"#ba1a1a","surface-variant":"#e0e3e5","error-container":"#ffdad6",
-            "secondary-fixed-dim":"#6bd8cb","secondary-fixed":"#89f5e7",
-            "on-surface-variant":"#45464d"
+            "primary":            "#3E83DB",
+            "on-primary":         "#ffffff",
+            "primary-container":  "#2D2E31",
+            "on-primary-container": "#FFD54F",
+            "primary-fixed":      "#d0e4f9",
+            "secondary":          "#FFD54F",
+            "on-secondary":       "#2D2E31",
+            "secondary-container":"#FFF3C4",
+            "on-secondary-container": "#8a6200",
+            "secondary-fixed":    "#FFE082",
+            "on-secondary-fixed": "#3d2a00",
+            "tertiary":           "#FFB650",
+            "on-background":      "#1a1a1a",
+            "on-surface":         "#1a1a1a",
+            "on-surface-variant": "#4a4f5a",
+            "outline":            "#8a9ab5",
+            "outline-variant":    "#cdd5e0",
+            "surface-container":  "#edf1f7",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f4f7fb",
+            "surface-container-high": "#e3e9f2",
+            "background":         "#FDFDFD",
           },
           fontFamily: {
             "body-md":["Inter"],"label-sm":["Inter"],"body-sm":["Inter"],
@@ -45,24 +46,15 @@
   </script>
   <style>
     .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
-    body { background-color:#f7f9fb; color:#191c1e; overflow-x:hidden; }
+    body { background-color:#FDFDFD; color:#1a1a1a; overflow-x:hidden; }
 
-    /* ── Mobile Menu ── */
     #mobileMenu {
       transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
+      max-height: 0; opacity: 0; overflow: hidden;
     }
-    #mobileMenu.open {
-      max-height: 400px;
-      opacity: 1;
-    }
-    #bar1, #bar2, #bar3 {
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
+    #mobileMenu.open { max-height: 400px; opacity: 1; }
+    #bar1, #bar2, #bar3 { transition: transform 0.3s ease, opacity 0.3s ease; }
 
-    /* ── Scroll Reveal ── */
     .reveal {
       opacity:0; transform:translateY(28px);
       transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);
@@ -90,75 +82,57 @@
     .faq-icon { transition:transform .3s ease; }
     .faq-icon.open { transform:rotate(180deg); }
 
-    /* ── Service card price tag ── */
+    /* ── Price tag — blue gradient ── */
     .price-from {
       display:inline-flex; align-items:center; gap:6px;
-      background: linear-gradient(135deg,#006a61,#008577);
+      background: linear-gradient(135deg, #3E83DB, #1e5db0);
       color:white; border-radius:999px;
       padding: 4px 14px; font-size:13px; font-weight:700;
       white-space:nowrap;
     }
   </style>
 </head>
-<body class="font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<body class="font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
 
-<!-- ═══════════════════════════════════════════ -->
-<!-- ── NAVBAR (KONSISTEN DENGAN HOMEPAGE) ── -->
-<!-- ═══════════════════════════════════════════ -->
-<nav class="bg-white/95 dark:bg-slate-950/95 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<!-- ── NAVBAR ── -->
+<nav class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant shadow-sm">
   <div class="flex justify-between items-center w-full px-4 md:px-8 h-16 md:h-20 max-w-7xl mx-auto">
-    <!-- Logo -->
     <a href="#" class="flex items-center gap-2 min-w-0">
       <img src="../source/logo.png" alt="Statify" class="h-20 md:h-32 w-auto object-contain flex-shrink-0"/>
     </a>
-
-    <!-- Desktop nav links -->
     <div class="hidden md:flex items-center gap-8 font-manrope text-sm font-semibold tracking-tight">
-      <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../homepage_desktop/index.html">Home</a>
-      <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../guidelines_desktop/index.html">Guidelines</a>
-      <a class="text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white pb-1" href="../layanan_biaya_desktop/">Layanan &amp; Biaya</a>
-      <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../kontak_desktop/index.html">Kontak</a>
+      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../homepage_desktop/index.html">Home</a>
+      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../guidelines_desktop/index.html">Guidelines</a>
+      <a class="text-primary border-b-2 border-primary pb-1" href="../layanan_biaya_desktop/">Layanan &amp; Biaya</a>
+      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../kontak_desktop/index.html">Kontak</a>
     </div>
-
-    <!-- Right side: CTA + hamburger -->
     <div class="flex items-center gap-2">
       <a href="https://wa.me/6285165693476"
          class="bg-primary text-on-primary px-4 py-2 md:px-6 md:py-2.5 rounded font-manrope text-xs md:text-sm font-bold tracking-tight hover:opacity-90 active:scale-95 transition-all block text-center no-underline whitespace-nowrap flex-shrink-0">
         Konsultasikan
       </a>
-      <!-- Hamburger — mobile only -->
       <button id="mobileMenuBtn"
-              class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] rounded-lg hover:bg-slate-100 transition-colors flex-shrink-0"
+              class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] rounded-lg hover:bg-surface-container transition-colors flex-shrink-0"
               aria-label="Buka menu">
-        <span class="block w-5 h-[2px] bg-slate-900 rounded" id="bar1"></span>
-        <span class="block w-5 h-[2px] bg-slate-900 rounded" id="bar2"></span>
-        <span class="block w-5 h-[2px] bg-slate-900 rounded" id="bar3"></span>
+        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar1"></span>
+        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar2"></span>
+        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar3"></span>
       </button>
     </div>
   </div>
-
-  <!-- Mobile dropdown -->
-  <div id="mobileMenu" class="md:hidden border-t border-slate-100 bg-white px-4 py-0">
+  <div id="mobileMenu" class="md:hidden border-t border-outline-variant bg-white px-4 py-0">
     <div class="py-3 space-y-1">
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
-         href="../homepage_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">home</span>
-        Home
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../homepage_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">home</span>Home
       </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
-         href="../guidelines_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">menu_book</span>
-        Guidelines
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../guidelines_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">menu_book</span>Guidelines
       </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-slate-900 bg-slate-100 font-manrope"
-         href="../layanan_biaya_desktop/">
-        <span class="material-symbols-outlined text-[18px]">payments</span>
-        Layanan &amp; Biaya
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-primary bg-primary/10 font-manrope" href="../layanan_biaya_desktop/">
+        <span class="material-symbols-outlined text-[18px]">payments</span>Layanan &amp; Biaya
       </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
-         href="../kontak_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">mail</span>
-        Kontak
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../kontak_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">mail</span>Kontak
       </a>
     </div>
   </div>
@@ -171,7 +145,8 @@
   <section class="mb-12 md:mb-20 reveal">
     <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center">
       <div class="flex-1">
-        <span class="inline-block px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold rounded-full mb-4 uppercase tracking-wider">Pricing &amp; Services</span>
+        <!-- Yellow badge -->
+        <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full mb-4 uppercase tracking-wider" style="background:#FFF3C4; color:#8a6200;">Pricing &amp; Services</span>
         <h1 class="font-manrope text-[28px] md:text-[44px] font-bold leading-tight text-primary mb-4">Biaya Transparan, Analisis Tepat Sasaran.</h1>
         <p class="text-base md:text-lg text-on-surface-variant leading-relaxed max-w-2xl">Pilih layanan analisis yang sesuai dengan kebutuhan penelitian Anda. Jika masih bingung menentukan metode yang tepat, tim kami siap membantu memberikan rekomendasi terbaik untuk riset Anda.</p>
       </div>
@@ -181,168 +156,168 @@
     </div>
   </section>
 
-  <!-- Info banner -->
-  <div class="flex items-start md:items-center gap-3 bg-secondary/5 border border-secondary/20 rounded-xl px-4 md:px-6 py-4 mb-10 md:mb-14 reveal">
-    <span class="material-symbols-outlined text-secondary flex-shrink-0 mt-0.5 md:mt-0">info</span>
-    <p class="text-sm text-on-surface-variant leading-relaxed">Harga yang tertera adalah <strong class="text-primary">harga mulai</strong> untuk setiap layanan. Tarif akhir disesuaikan dengan kompleksitas data, jumlah variabel, dan tenggat waktu yang disepakati. <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-secondary font-semibold hover:underline">Hubungi admin</a> untuk penawaran spesifik proyek Anda.</p>
+  <!-- Info banner — blue toned -->
+  <div class="flex items-start md:items-center gap-3 rounded-xl px-4 md:px-6 py-4 mb-10 md:mb-14 reveal" style="background:#EBF3FF; border:1px solid #a3c8f2;">
+    <span class="material-symbols-outlined flex-shrink-0 mt-0.5 md:mt-0" style="color:#3E83DB;">info</span>
+    <p class="text-sm text-on-surface-variant leading-relaxed">Harga yang tertera adalah <strong class="text-primary">harga mulai</strong> untuk setiap layanan. Tarif akhir disesuaikan dengan kompleksitas data, jumlah variabel, dan tenggat waktu yang disepakati. <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:underline">Hubungi admin</a> untuk penawaran spesifik proyek Anda.</p>
   </div>
 
   <!-- ── SERVICE CATALOG ── -->
   <section class="mb-14 md:mb-20">
     <div class="flex items-center gap-4 mb-8 reveal">
-      <div class="h-10 w-1 bg-secondary rounded-full flex-shrink-0"></div>
+      <div class="h-10 w-1 rounded-full flex-shrink-0" style="background:#FFB650;"></div>
       <h2 class="font-manrope text-[20px] md:text-[28px] font-semibold text-primary">Katalog Layanan</h2>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 reveal-stagger">
 
       <!-- 1 -->
-      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-secondary/40 transition-all flex flex-col gap-4">
+      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-secondary text-[20px]">search_insights</span>
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#EBF3FF;">
+            <span class="material-symbols-outlined text-[20px]" style="color:#3E83DB;">search_insights</span>
           </div>
-          <h3 class="font-manrope font-bold text-sm md:text-base text-primary leading-snug">Konsultasi &amp; Analisis Awal Data</h3>
+          <h3 class="font-manrope font-bold text-sm md:text-base text-on-background leading-snug">Konsultasi &amp; Analisis Awal Data</h3>
         </div>
         <p class="text-xs text-on-surface-variant leading-relaxed flex-1">Mulai dari konsultasi metode dan hasil, eksplorasi data (EDA), visualisasi, data cleaning, hingga dashboarding interaktif. Cocok sebagai fondasi sebelum analisis lanjutan.</p>
-        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+        <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
           <span class="price-from">Mulai Rp 50.000</span>
-          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs text-secondary font-semibold hover:underline flex items-center gap-1">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline flex items-center gap-1" style="color:#3E83DB;">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
         </div>
       </div>
 
       <!-- 2 -->
-      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-secondary/40 transition-all flex flex-col gap-4">
+      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-secondary text-[20px]">science</span>
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#EBF3FF;">
+            <span class="material-symbols-outlined text-[20px]" style="color:#3E83DB;">science</span>
           </div>
-          <h3 class="font-manrope font-bold text-sm md:text-base text-primary leading-snug">Uji Statistik</h3>
+          <h3 class="font-manrope font-bold text-sm md:text-base text-on-background leading-snug">Uji Statistik</h3>
         </div>
         <p class="text-xs text-on-surface-variant leading-relaxed flex-1">Mencakup uji parametrik dan non-parametrik: uji T, ANOVA, ANCOVA, MANOVA, uji chi-square, Mann-Whitney, Wilcoxon, Kruskal-Wallis, korelasi Pearson &amp; Spearman, dan lainnya.</p>
-        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+        <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
           <span class="price-from">Mulai Rp 100.000</span>
-          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs text-secondary font-semibold hover:underline flex items-center gap-1">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline flex items-center gap-1" style="color:#3E83DB;">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
         </div>
       </div>
 
       <!-- 3 -->
-      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-secondary/40 transition-all flex flex-col gap-4">
+      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-secondary text-[20px]">trending_up</span>
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#EBF3FF;">
+            <span class="material-symbols-outlined text-[20px]" style="color:#3E83DB;">trending_up</span>
           </div>
-          <h3 class="font-manrope font-bold text-sm md:text-base text-primary leading-snug">Analisis Regresi &amp; Pemodelan Prediktif</h3>
+          <h3 class="font-manrope font-bold text-sm md:text-base text-on-background leading-snug">Analisis Regresi &amp; Pemodelan Prediktif</h3>
         </div>
         <p class="text-xs text-on-surface-variant leading-relaxed flex-1">Regresi linear, nonlinear, logistik biner &amp; multinomial, data panel, path analysis, hingga Lasso/Ridge Regression. Lengkap dengan validasi asumsi dan interpretasi mendalam.</p>
-        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+        <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
           <span class="price-from">Mulai Rp 200.000</span>
-          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs text-secondary font-semibold hover:underline flex items-center gap-1">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline flex items-center gap-1" style="color:#3E83DB;">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
         </div>
       </div>
 
       <!-- 4 -->
-      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-secondary/40 transition-all flex flex-col gap-4">
+      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-secondary text-[20px]">analytics</span>
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#EBF3FF;">
+            <span class="material-symbols-outlined text-[20px]" style="color:#3E83DB;">analytics</span>
           </div>
-          <h3 class="font-manrope font-bold text-sm md:text-base text-primary leading-snug">Analisis Multivariat &amp; Pemodelan Struktural</h3>
+          <h3 class="font-manrope font-bold text-sm md:text-base text-on-background leading-snug">Analisis Multivariat &amp; Pemodelan Struktural</h3>
         </div>
         <p class="text-xs text-on-surface-variant leading-relaxed flex-1">PCA, analisis faktor, klaster, analisis diskriminan, MDS, analisis korespondensi, hingga SEM-PLS dan SEM-AMOS untuk pemodelan hubungan variabel yang kompleks.</p>
-        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+        <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
           <span class="price-from">Mulai Rp 250.000</span>
-          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs text-secondary font-semibold hover:underline flex items-center gap-1">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline flex items-center gap-1" style="color:#3E83DB;">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
         </div>
       </div>
 
       <!-- 5 -->
-      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-secondary/40 transition-all flex flex-col gap-4">
+      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-secondary text-[20px]">biotech</span>
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#EBF3FF;">
+            <span class="material-symbols-outlined text-[20px]" style="color:#3E83DB;">biotech</span>
           </div>
-          <h3 class="font-manrope font-bold text-sm md:text-base text-primary leading-snug">Desain &amp; Analisis Eksperimen</h3>
+          <h3 class="font-manrope font-bold text-sm md:text-base text-on-background leading-snug">Desain &amp; Analisis Eksperimen</h3>
         </div>
         <p class="text-xs text-on-surface-variant leading-relaxed flex-1">Perancangan RAL, RAKL, RBSL, desain faktorial, hingga Response Surface Methodology (RSM) untuk eksperimen yang valid dan terstruktur.</p>
-        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+        <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
           <span class="price-from">Mulai Rp 150.000</span>
-          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs text-secondary font-semibold hover:underline flex items-center gap-1">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline flex items-center gap-1" style="color:#3E83DB;">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
         </div>
       </div>
 
       <!-- 6 -->
-      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-secondary/40 transition-all flex flex-col gap-4">
+      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-secondary text-[20px]">timeline</span>
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#EBF3FF;">
+            <span class="material-symbols-outlined text-[20px]" style="color:#3E83DB;">timeline</span>
           </div>
-          <h3 class="font-manrope font-bold text-sm md:text-base text-primary leading-snug">Analisis Deret Waktu &amp; Spasial</h3>
+          <h3 class="font-manrope font-bold text-sm md:text-base text-on-background leading-snug">Analisis Deret Waktu &amp; Spasial</h3>
         </div>
         <p class="text-xs text-on-surface-variant leading-relaxed flex-1">ARIMA, SARIMA, GARCH, VAR, VECM, BSTS, regresi spasial, GWR, hingga GWPR/GTWR untuk analisis data temporal dan geografis yang mendalam.</p>
-        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+        <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
           <span class="price-from">Mulai Rp 300.000</span>
-          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs text-secondary font-semibold hover:underline flex items-center gap-1">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline flex items-center gap-1" style="color:#3E83DB;">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
         </div>
       </div>
 
-      <!-- 7 -->
-      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-secondary/40 transition-all flex flex-col gap-4">
+      <!-- 7 — Machine Learning (desain disamakan dengan card putih) -->
+      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-secondary text-[20px]">model_training</span>
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#EBF3FF;">
+            <span class="material-symbols-outlined text-[20px]" style="color:#3E83DB;">model_training</span>
           </div>
-          <h3 class="font-manrope font-bold text-sm md:text-base text-primary leading-snug">Machine Learning &amp; Predictive Modeling</h3>
+          <h3 class="font-manrope font-bold text-sm md:text-base text-on-background leading-snug">Machine Learning &amp; Predictive Modeling</h3>
         </div>
         <p class="text-xs text-on-surface-variant leading-relaxed flex-1">Predictive modeling untuk regresi dan klasifikasi, serta time series ML. Mencakup pipeline lengkap: preprocessing, tuning, evaluasi, dan Explainable AI.</p>
-        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+        <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
           <span class="price-from">Mulai Rp 500.000</span>
-          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs text-secondary font-semibold hover:underline flex items-center gap-1">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline flex items-center gap-1" style="color:#3E83DB;">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
         </div>
       </div>
 
-      <!-- 8 -->
-      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-secondary/40 transition-all flex flex-col gap-4">
+      <!-- 8 — NLP (desain disamakan dengan card putih) -->
+      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-secondary text-[20px]">chat</span>
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#EBF3FF;">
+            <span class="material-symbols-outlined text-[20px]" style="color:#3E83DB;">chat</span>
           </div>
-          <h3 class="font-manrope font-bold text-sm md:text-base text-primary leading-snug">Analisis Teks &amp; NLP</h3>
+          <h3 class="font-manrope font-bold text-sm md:text-base text-on-background leading-snug">Analisis Teks &amp; NLP</h3>
         </div>
         <p class="text-xs text-on-surface-variant leading-relaxed flex-1">Sentiment analysis, topic modeling, text classification, NER, hingga transformer-based NLP (BERT/IndoBERT/Fine-tuning) untuk analisis data teks berbahasa Indonesia maupun Inggris.</p>
-        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+        <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
           <span class="price-from">Mulai Rp 500.000</span>
-          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs text-secondary font-semibold hover:underline flex items-center gap-1">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline flex items-center gap-1" style="color:#3E83DB;">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
         </div>
       </div>
 
-      <!-- 9 -->
-      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-secondary/40 transition-all flex flex-col gap-4">
+      <!-- 9 — Computer Vision (desain disamakan dengan card putih) -->
+      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-secondary text-[20px]">image_search</span>
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#EBF3FF;">
+            <span class="material-symbols-outlined text-[20px]" style="color:#3E83DB;">image_search</span>
           </div>
-          <h3 class="font-manrope font-bold text-sm md:text-base text-primary leading-snug">Analisis Citra &amp; Computer Vision</h3>
+          <h3 class="font-manrope font-bold text-sm md:text-base text-on-background leading-snug">Analisis Citra &amp; Computer Vision</h3>
         </div>
         <p class="text-xs text-on-surface-variant leading-relaxed flex-1">Image classification, object detection, segmentation, visual feature analysis, hingga advanced CV modeling. Cocok untuk riset berbasis data visual dan deep learning.</p>
-        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+        <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
           <span class="price-from">Mulai Rp 600.000</span>
-          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs text-secondary font-semibold hover:underline flex items-center gap-1">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline flex items-center gap-1" style="color:#3E83DB;">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
         </div>
       </div>
 
       <!-- 10 -->
-      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-secondary/40 transition-all flex flex-col gap-4">
+      <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-secondary text-[20px]">group_work</span>
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#EBF3FF;">
+            <span class="material-symbols-outlined text-[20px]" style="color:#3E83DB;">group_work</span>
           </div>
-          <h3 class="font-manrope font-bold text-sm md:text-base text-primary leading-snug">Sampling, Survei &amp; Metode Khusus</h3>
+          <h3 class="font-manrope font-bold text-sm md:text-base text-on-background leading-snug">Sampling, Survei &amp; Metode Khusus</h3>
         </div>
         <p class="text-xs text-on-surface-variant leading-relaxed flex-1">Perancangan survei, stratified &amp; cluster sampling, Kaplan-Meier, regresi Cox, meta-analisis, data scraping (statis &amp; dinamis), pengajaran privat, dan pelatihan workshop.</p>
-        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+        <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
           <span class="price-from">Mulai Rp 200.000</span>
-          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs text-secondary font-semibold hover:underline flex items-center gap-1">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+          <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline flex items-center gap-1" style="color:#3E83DB;">Detail <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
         </div>
       </div>
 
@@ -354,7 +329,7 @@
         Mulai Analisis Sekarang
         <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
       </a>
-      <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="border border-outline px-8 py-3.5 rounded font-manrope text-sm font-semibold hover:bg-surface-container transition-all no-underline text-on-surface flex items-center gap-2">
+      <a href="https://api.whatsapp.com/send/?phone=6285165693476&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="border border-outline-variant px-8 py-3.5 rounded font-manrope text-sm font-semibold hover:bg-surface-container transition-all no-underline text-on-surface flex items-center gap-2">
         <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
         Tanya Admin
       </a>
@@ -364,126 +339,126 @@
   <!-- ── FAQ ── -->
   <section class="mb-10 md:mb-16">
     <div class="flex items-center gap-4 mb-8 reveal">
-      <div class="h-10 w-1 bg-secondary rounded-full flex-shrink-0"></div>
+      <div class="h-10 w-1 rounded-full flex-shrink-0" style="background:#FFB650;"></div>
       <h2 class="font-manrope text-[20px] md:text-[28px] font-semibold text-primary">Pertanyaan Umum</h2>
     </div>
 
     <div class="space-y-3 reveal-stagger">
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">EDA mencakup apa saja?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">EDA mencakup apa saja?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">EDA (Exploratory Data Analysis) adalah eksplorasi awal dataset untuk memahami karakteristik data sebelum analisis lanjutan. Layanan ini mencakup statistik deskriptif, pemeriksaan missing values, deteksi outlier, analisis distribusi, visualisasi dasar seperti histogram dan boxplot, serta analisis korelasi dasar. Cakupan dapat disesuaikan dengan kompleksitas dataset dan kebutuhan proyek Anda.</p>
         </div>
       </div>
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">Data Cleaning &amp; Preprocessing mencakup apa saja?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">Data Cleaning &amp; Preprocessing mencakup apa saja?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan ini menyiapkan dataset agar siap digunakan untuk analisis statistik maupun machine learning. Cakupannya meliputi penanganan missing values, penghapusan duplikasi, koreksi format dan tipe data, penanganan outlier, standardisasi, encoding variabel, transformasi data, hingga penyusunan dataset siap analisis. Data entry manual dalam jumlah besar atau labeling kompleks tidak termasuk kecuali disepakati secara terpisah.</p>
         </div>
       </div>
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Analisis Regresi &amp; Pemodelan Prediktif?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">Apa saja yang dicakup dalam layanan Analisis Regresi &amp; Pemodelan Prediktif?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan ini mencakup proses analisis secara komprehensif mulai dari eksplorasi awal variabel, pembentukan model, evaluasi asumsi, pendeteksian masalah model seperti multikolinearitas, hingga interpretasi hasil. Penanganan lanjutan seperti teknik remediasi advanced, transformasi model kompleks, atau tuning khusus dapat dikenakan biaya tambahan sesuai kompleksitas proyek.</p>
         </div>
       </div>
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam PCA dan Analisis Biplot?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">Apa saja yang dicakup dalam PCA dan Analisis Biplot?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan PCA mencakup evaluasi kesiapan data, standardisasi variabel, ekstraksi komponen utama, evaluasi explained variance, interpretasi loading, visualisasi biplot, hingga insight terhadap struktur hubungan antar variabel dan observasi. Analisis lanjutan seperti rotasi khusus atau pendekatan dimensionality reduction lainnya dapat dikenakan biaya tambahan.</p>
         </div>
       </div>
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Perancangan Percobaan?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">Apa saja yang dicakup dalam layanan Perancangan Percobaan?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan ini mencakup pemilihan desain eksperimen, penentuan faktor dan taraf perlakuan, penentuan unit eksperimen, penyusunan pengacakan, serta rekomendasi metode analisis lanjutan. Analisis data hasil eksperimen seperti ANOVA atau uji lanjut dapat dikenakan biaya terpisah.</p>
         </div>
       </div>
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam analisis deret waktu dan spasial?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">Apa saja yang dicakup dalam analisis deret waktu dan spasial?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan ini mencakup eksplorasi pola data awal, identifikasi tren/musiman/dependensi spasial, pembentukan model, diagnostik, evaluasi performa, pemilihan model terbaik, hingga interpretasi hasil. Penyesuaian lanjutan seperti tuning kompleks atau kombinasi model dapat dikenakan biaya tambahan.</p>
         </div>
       </div>
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">Apakah klien dapat meminta model atau algoritma tertentu?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">Apakah klien dapat meminta model atau algoritma tertentu?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Ya, klien dapat meminta algoritma atau arsitektur tertentu seperti Random Forest, XGBoost, BERT, atau model Computer Vision spesifik. Namun Statify juga dapat merekomendasikan pendekatan terbaik berdasarkan karakteristik data dan tujuan analisis. Permintaan arsitektur khusus dapat dikenakan biaya tambahan sesuai kompleksitas.</p>
         </div>
       </div>
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Machine Learning?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">Apa saja yang dicakup dalam layanan Machine Learning?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan Machine Learning mencakup evaluasi kesiapan dataset, preprocessing, pembentukan pipeline modeling, pemilihan algoritma, hyperparameter tuning, evaluasi performa, model comparison, serta Explainable AI. Layanan ini tidak mencakup deployment production, integrasi sistem, maupun pengembangan aplikasi machine learning kecuali disepakati terpisah.</p>
         </div>
       </div>
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Natural Language Processing (NLP)?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">Apa saja yang dicakup dalam layanan Natural Language Processing (NLP)?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan NLP mencakup preprocessing dan normalisasi teks, tokenisasi, penyesuaian stopwords dan slang words, feature extraction, pemodelan NLP, evaluasi performa, hingga interpretasi hasil. Metode yang digunakan dapat berupa pendekatan klasik maupun transformer-based. Anotasi data teks skala besar tidak termasuk kecuali disepakati terpisah.</p>
         </div>
       </div>
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Computer Vision?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">Apa saja yang dicakup dalam layanan Computer Vision?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan Computer Vision mencakup evaluasi kesiapan dataset visual, preprocessing dan augmentasi gambar, pipeline modeling, pelatihan dan evaluasi model, visual interpretability seperti Grad-CAM, hingga interpretasi hasil. Anotasi data visual skala besar, deployment production, dan integrasi sistem real-time tidak termasuk kecuali disepakati terpisah.</p>
         </div>
       </div>
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">Apa saja yang dicakup dalam layanan Sampling &amp; Survey Design?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">Apa saja yang dicakup dalam layanan Sampling &amp; Survey Design?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Layanan ini merancang strategi pengambilan sampel dan struktur survei agar pengumpulan data valid dan sesuai tujuan penelitian, mencakup pemilihan metode sampling, penyusunan kerangka sampel, penentuan ukuran sampel, evaluasi representativitas, dan rekomendasi desain survei. Analisis hasil survei dilakukan terpisah.</p>
         </div>
       </div>
 
-      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-secondary/40 transition-colors">
+      <div class="faq-item bg-white border border-outline-variant rounded-xl overflow-hidden hover:border-primary/40 transition-colors">
         <button class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left gap-4">
-          <span class="font-semibold text-sm md:text-base text-primary">Apakah Statify hanya melayani metode yang ada di daftar harga?</span>
-          <span class="material-symbols-outlined faq-icon text-secondary flex-shrink-0 text-[20px]">expand_more</span>
+          <span class="font-semibold text-sm md:text-base text-on-background">Apakah Statify hanya melayani metode yang ada di daftar harga?</span>
+          <span class="material-symbols-outlined faq-icon flex-shrink-0 text-[20px]" style="color:#3E83DB;">expand_more</span>
         </button>
         <div class="faq-answer px-5">
           <p class="text-sm text-on-surface-variant leading-relaxed pb-5">Tidak. Daftar harga yang tersedia merupakan layanan yang paling umum diminta, bukan batasan kemampuan kami. Jika metode atau analisis yang Anda butuhkan tidak tercantum, Anda tetap dapat menghubungi kami untuk mendiskusikan kebutuhan proyek. Kami akan mengevaluasi dan memberikan penawaran sesuai kompleksitasnya.</p>
@@ -496,23 +471,23 @@
 </main>
 
 <!-- ── FOOTER ── -->
-<footer id="kontak" class="bg-slate-50 border-t border-slate-200">
+<footer id="kontak" class="bg-slate-50 border-t border-outline-variant">
   <div class="grid grid-cols-1 md:grid-cols-4 gap-8 py-12 px-4 md:px-8 max-w-7xl mx-auto">
     <div class="space-y-4">
       <img src="../source/logo.png" alt="Statify" class="h-20 md:h-32 w-auto object-contain"/>
-      <p class="font-manrope text-xs md:text-sm text-slate-500">© 2026 Statify Data Consulting. All rights reserved.</p>
+      <p class="font-manrope text-xs md:text-sm text-on-surface-variant">© 2026 Statify Data Consulting. All rights reserved.</p>
     </div>
     <div class="flex flex-col gap-3">
-      <span class="text-slate-900 font-bold font-manrope text-sm">Call us:</span>
-      <a href="tel:+6285165693476" class="font-manrope text-xs md:text-sm text-slate-500 hover:text-teal-600 transition-colors">+62-8516-5693-476</a>
-      <a href="mailto:statifyipb@gmail.com" class="font-manrope text-xs md:text-sm text-slate-500 hover:text-teal-600 transition-colors">statifyipb@gmail.com</a>
+      <span class="text-on-background font-bold font-manrope text-sm">Call us:</span>
+      <a href="tel:+6285165693476" class="font-manrope text-xs md:text-sm text-on-surface-variant hover:text-primary transition-colors">+62-8516-5693-476</a>
+      <a href="mailto:statifyipb@gmail.com" class="font-manrope text-xs md:text-sm text-on-surface-variant hover:text-primary transition-colors">statifyipb@gmail.com</a>
     </div>
     <div class="flex flex-col gap-3">
-      <span class="text-slate-900 font-bold font-manrope text-sm">Find us:</span>
-      <p class="font-manrope text-xs md:text-sm text-slate-500 leading-relaxed">Jl. Raya Darmaga Kampus IPB, Babakan, Kec. Dramaga, Kabupaten Bogor, Jawa Barat 16680, Indonesia</p>
+      <span class="text-on-background font-bold font-manrope text-sm">Find us:</span>
+      <p class="font-manrope text-xs md:text-sm text-on-surface-variant leading-relaxed">Jl. Raya Darmaga Kampus IPB, Babakan, Kec. Dramaga, Kabupaten Bogor, Jawa Barat 16680, Indonesia</p>
     </div>
     <div class="flex flex-col gap-3">
-      <span class="text-slate-900 font-bold font-manrope text-sm">Socials</span>
+      <span class="text-on-background font-bold font-manrope text-sm">Socials</span>
       <div class="flex gap-3 items-center mt-1">
         <a href="https://www.instagram.com/statify.id/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
           <img src="../source/ig.png" alt="Instagram" class="h-8 w-8 object-cover rounded-md shadow-sm"/>
@@ -526,7 +501,6 @@
 </footer>
 
 <script>
-  /* ── Mobile Menu Toggle ── */
   (function () {
     const btn = document.getElementById('mobileMenuBtn');
     const menu = document.getElementById('mobileMenu');
@@ -534,46 +508,26 @@
     const bar2 = document.getElementById('bar2');
     const bar3 = document.getElementById('bar3');
     let open = false;
-
     function openMenu() {
-      open = true;
-      menu.classList.add('open');
+      open = true; menu.classList.add('open');
       bar1.style.transform = 'translateY(7px) rotate(45deg)';
       bar2.style.opacity = '0';
       bar3.style.transform = 'translateY(-7px) rotate(-45deg)';
       btn.setAttribute('aria-label', 'Tutup menu');
     }
-
     function closeMenu() {
-      open = false;
-      menu.classList.remove('open');
-      bar1.style.transform = '';
-      bar2.style.opacity = '';
-      bar3.style.transform = '';
+      open = false; menu.classList.remove('open');
+      bar1.style.transform = ''; bar2.style.opacity = ''; bar3.style.transform = '';
       btn.setAttribute('aria-label', 'Buka menu');
     }
-
     btn.addEventListener('click', () => open ? closeMenu() : openMenu());
-
-    // Close when a link is tapped
-    menu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    // Close when clicking outside
-    document.addEventListener('click', (e) => {
-      if (open && !btn.contains(e.target) && !menu.contains(e.target)) {
-        closeMenu();
-      }
-    });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('click', (e) => { if (open && !btn.contains(e.target) && !menu.contains(e.target)) closeMenu(); });
   })();
 
-  /* ── Scroll Reveal ── */
   (function(){
     const obs=new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
-      });
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
     },{threshold:0.08,rootMargin:'0px 0px -24px 0px'});
     document.querySelectorAll('.reveal,.reveal-stagger').forEach(el=>{
       if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
@@ -581,7 +535,6 @@
     });
   })();
 
-  /* ── FAQ Accordion ── */
   (function(){
     document.querySelectorAll('.faq-btn').forEach(btn=>{
       btn.addEventListener('click',()=>{
