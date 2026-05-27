@@ -12,27 +12,24 @@
       theme: {
         extend: {
           "colors": {
-            /* ── Brand Palette ── */
-            "primary":            "#3E83DB",   /* Blue  */
+            "primary":            "#3E83DB",
             "on-primary":         "#ffffff",
-            "primary-container":  "#2D2E31",   /* Dark BG */
-            "on-primary-container": "#FFD54F", /* Yellow on dark */
+            "primary-container":  "#2D2E31",
+            "on-primary-container": "#FFD54F",
             "primary-fixed":      "#d0e4f9",
             "primary-fixed-dim":  "#a3c8f2",
             "on-primary-fixed":   "#0a1f3d",
             "on-primary-fixed-variant": "#1e4a82",
             "inverse-primary":    "#a3c8f2",
-
-            "secondary":          "#FFD54F",   /* Yellow */
+            "secondary":          "#FFD54F",
             "on-secondary":       "#2D2E31",
-            "secondary-container":"#FFF3C4",   /* Light yellow bg */
+            "secondary-container":"#FFF3C4",
             "on-secondary-container": "#8a6200",
             "secondary-fixed":    "#FFE082",
             "secondary-fixed-dim":"#FFD54F",
             "on-secondary-fixed": "#3d2a00",
             "on-secondary-fixed-variant": "#6b4700",
-
-            "tertiary":           "#FFB650",   /* Orange */
+            "tertiary":           "#FFB650",
             "on-tertiary":        "#ffffff",
             "tertiary-container": "#FFF0D6",
             "on-tertiary-container": "#FFB650",
@@ -40,8 +37,6 @@
             "tertiary-fixed-dim": "#FFB650",
             "on-tertiary-fixed":  "#3d1f00",
             "on-tertiary-fixed-variant": "#7a3e00",
-
-            /* ── Surfaces ── */
             "background":         "#FDFDFD",
             "on-background":      "#1a1a1a",
             "surface":            "#FDFDFD",
@@ -56,8 +51,6 @@
             "surface-container":        "#edf1f7",
             "surface-container-high":   "#e3e9f2",
             "surface-container-highest":"#d8e0ec",
-
-            /* ── Utility ── */
             "outline":            "#8a9ab5",
             "outline-variant":    "#cdd5e0",
             "inverse-surface":    "#2D2E31",
@@ -133,13 +126,8 @@
       .reveal.reveal-left  { transform: translateX(-40px); }
       .reveal.reveal-right { transform: translateX(40px); }
     }
-    .reveal.reveal-scale {
-      transform: scale(0.94);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
+    .reveal.reveal-scale { transform: scale(0.94); }
+    .reveal.visible { opacity: 1; transform: none; }
     .reveal-stagger > * {
       opacity: 0;
       transform: translateY(28px);
@@ -150,18 +138,93 @@
     .reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.15s; }
     .reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.25s; }
     .reveal-stagger.visible > *:nth-child(4) { transition-delay: 0.35s; }
-    .reveal-stagger.visible > * {
-      opacity: 1;
-      transform: none;
+    .reveal-stagger.visible > * { opacity: 1; transform: none; }
+
+    /* ── Hero ── */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) { .hero-section { min-height: 600px; } }
+
+    .hero-bg-slider {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .hero-bg-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .hero-bg-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-bg-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 22, 46, 0.58);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 64px 24px 88px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .hero-dots {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 3;
+    }
+    .hero-dot {
+      height: 3px;
+      width: 32px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.35);
+      transition: background 0.3s, width 0.3s;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+    }
+    .hero-dot.active {
+      background: #ffffff;
+      width: 48px;
     }
 
-    /* ── Slider styles ── */
+    /* ── Non-hero sliders ── */
     .slider-wrapper {
       position: relative;
       width: 100%;
       height: 100%;
       overflow: hidden;
+      cursor: grab;
     }
+    .slider-wrapper.dragging { cursor: grabbing; }
     .slider-track {
       display: flex;
       width: 100%;
@@ -188,14 +251,12 @@
       height: 4px;
       border-radius: 2px;
       background: rgba(255,255,255,0.4);
-      transition: background 0.3s ease;
+      transition: background 0.3s;
       cursor: pointer;
       border: none;
       padding: 0;
     }
-    .slider-dot.active {
-      background: #ffffff;
-    }
+    .slider-dot.active { background: #ffffff; }
     .slider-btn {
       position: absolute;
       top: 50%;
@@ -213,22 +274,13 @@
       z-index: 10;
       opacity: 0;
     }
-    .slider-wrapper:hover .slider-btn {
-      opacity: 1;
-    }
-    @media (hover: none) {
-      .slider-btn { opacity: 0.7; }
-    }
-    .slider-btn:hover {
-      background: #ffffff;
-    }
+    .slider-wrapper:hover .slider-btn { opacity: 1; }
+    @media (hover: none) { .slider-btn { opacity: 0.7; } }
+    .slider-btn:hover { background: #ffffff; }
     .slider-btn-prev { left: 12px; }
     .slider-btn-next { right: 12px; }
 
-    .slider-wrapper { cursor: grab; }
-    .slider-wrapper.dragging { cursor: grabbing; }
-
-    /* ── Marquee / Rolling Tools ── */
+    /* ── Marquee ── */
     .marquee-outer {
       overflow: hidden;
       position: relative;
@@ -241,12 +293,8 @@
       width: max-content;
       animation: marquee-scroll 22s linear infinite;
     }
-    @media (min-width: 640px) {
-      .marquee-track { gap: 24px; animation-duration: 28s; }
-    }
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
+    @media (min-width: 640px) { .marquee-track { gap: 24px; animation-duration: 28s; } }
+    .marquee-track:hover { animation-play-state: paused; }
     @keyframes marquee-scroll {
       0%   { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -265,29 +313,11 @@
       transition: box-shadow 0.2s, transform 0.2s;
       cursor: default;
     }
-    @media (min-width: 640px) {
-      .marquee-item { width: 110px; padding: 16px; gap: 12px; }
-    }
-    .marquee-item:hover {
-      box-shadow: 0 8px 24px rgba(62,131,219,0.15);
-      transform: translateY(-3px);
-    }
-    .marquee-item img {
-      height: 32px;
-      width: auto;
-      object-fit: contain;
-    }
-    @media (min-width: 640px) {
-      .marquee-item img { height: 40px; }
-    }
-    .marquee-item span {
-      font-size: 12px;
-      line-height: 14px;
-      letter-spacing: 0.05em;
-      font-weight: 500;
-      text-align: center;
-      color: #1a1a1a;
-    }
+    @media (min-width: 640px) { .marquee-item { width: 110px; padding: 16px; gap: 12px; } }
+    .marquee-item:hover { box-shadow: 0 8px 24px rgba(62,131,219,0.15); transform: translateY(-3px); }
+    .marquee-item img { height: 32px; width: auto; object-fit: contain; }
+    @media (min-width: 640px) { .marquee-item img { height: 40px; } }
+    .marquee-item span { font-size: 12px; line-height: 14px; letter-spacing: 0.05em; font-weight: 500; text-align: center; color: #1a1a1a; }
 
     /* ── Mobile Menu ── */
     #mobileMenu {
@@ -296,13 +326,8 @@
       opacity: 0;
       overflow: hidden;
     }
-    #mobileMenu.open {
-      max-height: 400px;
-      opacity: 1;
-    }
-    #bar1, #bar2, #bar3 {
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
+    #mobileMenu.open { max-height: 400px; opacity: 1; }
+    #bar1, #bar2, #bar3 { transition: transform 0.3s ease, opacity 0.3s ease; }
 
     /* ── Stats ── */
     .stat-number {
@@ -310,7 +335,7 @@
       font-weight: 800;
       font-size: clamp(2rem, 4vw, 3.25rem);
       line-height: 1;
-      color: #FFD54F;   /* Yellow — pops on dark card */
+      color: #FFD54F;
     }
     .stat-label {
       font-family: 'Inter', sans-serif;
@@ -342,10 +367,7 @@
       transition: transform 0.2s ease, opacity 0.2s ease;
       white-space: nowrap;
     }
-    .word-cloud-item:hover {
-      transform: scale(1.08);
-      opacity: 0.8;
-    }
+    .word-cloud-item:hover { transform: scale(1.08); opacity: 0.8; }
   </style>
 </head>
 <body class="font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
@@ -394,57 +416,54 @@
   </div>
 </nav>
 
+<!-- ── HERO — foto sebagai background, teks center ── -->
+<section class="hero-section">
+  <div class="hero-bg-slider">
+    <div class="hero-bg-track" id="heroBgTrack">
+      <div class="hero-bg-slide"><img src="../source/gambar 1.jpg" alt="Statify team 1" draggable="false"/></div>
+      <div class="hero-bg-slide"><img src="../source/gambar 2.jpg" alt="Statify team 2" draggable="false"/></div>
+      <div class="hero-bg-slide"><img src="../source/gambar 3.jpg" alt="Statify team 3" draggable="false"/></div>
+    </div>
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content reveal">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full w-fit mb-5"
+         style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);">
+      <span class="material-symbols-outlined text-[18px]" style="color:#FFD54F;">verified</span>
+      <span class="text-label-sm uppercase" style="color:#FFD54F; letter-spacing:0.08em;">Konsultan Data Terpercaya</span>
+    </div>
+    <h1 class="font-headline-lg mb-5"
+        style="font-size: clamp(28px, 5vw, 52px); font-weight:700; letter-spacing:-0.02em; line-height:1.15; color:#ffffff;">
+      Jasa Analisis dan <span style="color:#7ab8f5;">Konsultasi Data</span>.
+    </h1>
+    <p class="font-body-lg mb-8 mx-auto"
+       style="color: rgba(255,255,255,0.78); max-width:560px; font-size: clamp(14px, 1.5vw, 18px); line-height:1.7;">
+      Statify adalah penyedia jasa analisis data, data science, dan konsultasi statistik yang membantu perusahaan dan peneliti dalam pengolahan data serta pengambilan keputusan berbasis data.
+    </p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScTGQ4U348geWzZTMVluSYOjl6X_DPiG_EQVkS_xFrVJbFqxw/viewform"
+       class="inline-flex items-center gap-2 no-underline font-label-md hover:opacity-90 active:scale-95 transition-all"
+       style="background:#3E83DB; color:#ffffff; padding:14px 28px; border-radius:8px;">
+      Mulai Analisis Sekarang
+      <span class="material-symbols-outlined">arrow_forward</span>
+    </a>
+  </div>
+
+  <div class="hero-dots" id="heroDots">
+    <button class="hero-dot active" data-index="0" aria-label="Slide 1"></button>
+    <button class="hero-dot" data-index="1" aria-label="Slide 2"></button>
+    <button class="hero-dot" data-index="2" aria-label="Slide 3"></button>
+  </div>
+</section>
+
 <main class="max-w-7xl mx-auto px-4 md:px-8">
-
-  <!-- Hero Section -->
-  <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 py-12 md:py-20 items-center">
-    <div class="space-y-5 reveal reveal-left">
-      <div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full w-fit">
-        <span class="material-symbols-outlined text-[18px]">verified</span>
-        <span class="text-label-sm uppercase">Konsultan Data Terpercaya</span>
-      </div>
-      <h1 class="font-headline-lg text-[32px] md:text-[48px] leading-tight text-on-background" style="font-weight:700;letter-spacing:-0.02em;">
-        Jasa Analisis dan <span class="text-primary">Konsultasi Data</span>.
-      </h1>
-      <p class="font-body-lg text-on-surface-variant text-base md:text-lg max-w-xl">
-        Statify adalah penyedia jasa analisis data, data science, dan konsultasi statistik yang membantu perusahaan dan peneliti dalam pengolahan data serta pengambilan keputusan berbasis data.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-3 pt-2">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLScTGQ4U348geWzZTMVluSYOjl6X_DPiG_EQVkS_xFrVJbFqxw/viewform" class="bg-primary text-on-primary px-6 py-3.5 rounded-lg font-label-md hover:opacity-90 transition-all flex items-center justify-center gap-2 no-underline">
-          Mulai Analisis Sekarang
-          <span class="material-symbols-outlined">arrow_forward</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high shadow-xl border border-outline-variant reveal reveal-right" id="heroSliderContainer">
-      <div class="slider-wrapper" id="sliderWrapper">
-        <div class="slider-track" id="sliderTrack">
-          <div class="slider-slide"><img src="../source/gambar 1.jpg" alt="Data Analytics Visualization 1" draggable="false"/></div>
-          <div class="slider-slide"><img src="../source/gambar 2.jpg" alt="Data Analytics Visualization 2" draggable="false"/></div>
-          <div class="slider-slide"><img src="../source/gambar 3.jpg" alt="Data Analytics Visualization 3" draggable="false"/></div>
-        </div>
-        <button class="slider-btn slider-btn-prev" id="btnPrev" aria-label="Previous">
-          <span class="material-symbols-outlined text-slate-800" style="font-size:20px">chevron_left</span>
-        </button>
-        <button class="slider-btn slider-btn-next" id="btnNext" aria-label="Next">
-          <span class="material-symbols-outlined text-slate-800" style="font-size:20px">chevron_right</span>
-        </button>
-      </div>
-      <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-20" id="sliderDots">
-        <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
-        <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
-        <button class="slider-dot" data-index="2" aria-label="Slide 3"></button>
-      </div>
-    </div>
-  </section>
 
   <div class="h-px w-full bg-outline-variant my-8 md:my-12 reveal"></div>
 
   <!-- Mengapa Memilih Statify? -->
   <section class="py-12 md:py-20 space-y-16 md:space-y-24">
 
-    <!-- Section Header -->
     <div class="text-center space-y-3 max-w-2xl mx-auto reveal">
       <h2 class="font-headline-lg text-[22px] md:text-[32px] font-semibold text-on-background">Mengapa Memilih Statify?</h2>
       <p class="text-on-surface-variant text-sm md:text-base">Kami menggabungkan ketelitian akademis dengan efisiensi industri untuk memberikan hasil yang dapat dipertanggungjawabkan.</p>
@@ -452,7 +471,6 @@
 
     <!-- Alasan 1: Good Collaboration -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-
       <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high shadow-xl border border-outline-variant reveal reveal-left">
         <div class="slider-wrapper" id="collabSliderWrapper">
           <div class="slider-track" id="collabSliderTrack">
@@ -507,7 +525,6 @@
 
     <!-- Alasan 2: Statistik Portofolio -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-
       <div class="space-y-5 reveal reveal-left order-2 lg:order-1">
         <h3 class="font-headline-lg text-[22px] md:text-[30px] font-bold text-on-background leading-tight">
           Pengalaman Nyata, <br>
@@ -518,26 +535,21 @@
         </p>
       </div>
 
-      <!-- Stats cards — dark container bg with yellow numbers -->
       <div class="reveal reveal-right order-1 lg:order-2">
         <div class="grid grid-cols-3 gap-4 md:gap-5">
-          <!-- 2 Tahun+ -->
           <div class="bg-primary-container border-0 rounded-xl p-4 md:p-7 text-center hover:shadow-lg transition-shadow flex flex-col items-center justify-center">
             <div class="stat-number" data-target="2" data-suffix="+">0</div>
             <div class="stat-label">Tahun<br/>Pengalaman</div>
           </div>
-          <!-- 50+ Clients — highlight with secondary/yellow -->
           <div class="rounded-xl p-4 md:p-7 text-center hover:shadow-lg transition-shadow flex flex-col items-center justify-center" style="background:#FFD54F;">
             <div class="stat-number" style="color:#2D2E31;" data-target="50" data-suffix="+">0</div>
             <div class="stat-label" style="color:#5a4800;">Klien<br/>Terlayani</div>
           </div>
-          <!-- 4.7/5 -->
           <div class="bg-primary-container border-0 rounded-xl p-4 md:p-7 text-center hover:shadow-lg transition-shadow flex flex-col items-center justify-center">
             <div class="stat-number" data-target="4.7" data-suffix="/5" data-decimal="1">0</div>
             <div class="stat-label">Skor<br/>Kepuasan</div>
           </div>
         </div>
-        <!-- Stars -->
         <div class="mt-5 flex items-center justify-center gap-1">
           <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star</span>
           <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star</span>
@@ -558,45 +570,6 @@
       <div class="word-cloud-container" id="wordCloud"></div>
     </div>
 
-  </section>
-
-  <!-- Consultant Section -->
-  <section class="py-12 md:py-20 pb-8 md:pb-12">
-    <div class="bento-grid grid grid-cols-12 gap-6 items-center">
-      <div class="col-span-12 lg:col-span-6 relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high shadow-xl border border-outline-variant reveal reveal-left" id="consultantSliderContainer">
-        <div class="slider-wrapper" id="consultantSliderWrapper">
-          <div class="slider-track" id="consultantSliderTrack">
-            <div class="slider-slide"><img src="../source/gambar 4.JPG" alt="Consultant Experience 1" draggable="false"/></div>
-            <div class="slider-slide"><img src="../source/gambar 5.JPG" alt="Consultant Experience 2" draggable="false"/></div>
-          </div>
-          <button class="slider-btn slider-btn-prev" id="cBtnPrev" aria-label="Previous">
-            <span class="material-symbols-outlined text-slate-800" style="font-size:20px">chevron_left</span>
-          </button>
-          <button class="slider-btn slider-btn-next" id="cBtnNext" aria-label="Next">
-            <span class="material-symbols-outlined text-slate-800" style="font-size:20px">chevron_right</span>
-          </button>
-        </div>
-        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-20" id="consultantSliderDots">
-          <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
-          <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
-        </div>
-      </div>
-
-      <!-- Dark card — primary-container (#2D2E31) -->
-      <div class="col-span-12 lg:col-span-6 bg-primary-container rounded-xl p-6 md:p-12 flex flex-col justify-center relative overflow-hidden reveal reveal-right">
-        <div class="relative z-10 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase w-fit" style="background:#FFD54F; color:#2D2E31;">
-            Profil Konsultan
-          </div>
-          <h2 class="text-xl md:text-3xl font-bold tracking-tight font-headline-lg" style="color:#ffffff;">Keahlian Akademis yang Kuat.</h2>
-          <p class="text-sm md:text-lg leading-relaxed" style="color:#a8b8cc;">
-            Konsultan kami adalah mahasiswa Statistika dan Sains Data di <strong style="color:#FFD54F;">IPB University</strong>, salah satu perguruan tinggi terbaik di Indonesia. Kami menerapkan ketajaman analitis, metode kuantitatif tingkat lanjut, dan pendekatan berbasis bukti untuk memecahkan berbagai tantangan data Anda.
-          </p>
-        </div>
-        <!-- Decorative overlay using tertiary orange -->
-        <div class="absolute top-0 right-0 w-2/3 h-full skew-x-12 translate-x-24" style="background: linear-gradient(to left, rgba(255,182,80,0.12), transparent);"></div>
-      </div>
-    </div>
   </section>
 
   <!-- Software & Tools Section -->
@@ -662,7 +635,7 @@
 </footer>
 
 <script>
-  /* ── Mobile Menu Toggle ── */
+  /* ── Mobile Menu ── */
   (function () {
     const btn = document.getElementById('mobileMenuBtn');
     const menu = document.getElementById('mobileMenu');
@@ -701,7 +674,7 @@
     });
   })();
 
-  /* ── Stats Counter Animation ── */
+  /* ── Stats Counter ── */
   (function () {
     const statEls = document.querySelectorAll('.stat-number[data-target]');
     function animateCounter(el) {
@@ -752,6 +725,24 @@
     });
   })();
 
+  /* ── Hero background slider ── */
+  (function () {
+    const track = document.getElementById('heroBgTrack');
+    const dots = document.querySelectorAll('#heroDots .hero-dot');
+    let current = 0;
+    const total = 3;
+    let autoTimer = null;
+    function goTo(i) {
+      current = (i + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, j) => d.classList.toggle('active', j === current));
+    }
+    function startAuto() { stopAuto(); autoTimer = setInterval(() => goTo(current + 1), 5000); }
+    function stopAuto() { if (autoTimer) clearInterval(autoTimer); }
+    dots.forEach(dot => dot.addEventListener('click', () => { goTo(parseInt(dot.dataset.index)); startAuto(); }));
+    startAuto();
+  })();
+
   /* ── Slider factory ── */
   function makeSlider({ trackId, wrapperId, dotsSelector, prevId, nextId, total }) {
     const track   = document.getElementById(trackId);
@@ -799,9 +790,7 @@
     startAuto();
   }
 
-  makeSlider({ trackId: 'sliderTrack', wrapperId: 'sliderWrapper', dotsSelector: '#sliderDots .slider-dot', prevId: 'btnPrev', nextId: 'btnNext', total: 3 });
   makeSlider({ trackId: 'collabSliderTrack', wrapperId: 'collabSliderWrapper', dotsSelector: '#collabSliderDots .slider-dot', prevId: 'colBtnPrev', nextId: 'colBtnNext', total: 3 });
-  makeSlider({ trackId: 'consultantSliderTrack', wrapperId: 'consultantSliderWrapper', dotsSelector: '#consultantSliderDots .slider-dot', prevId: 'cBtnPrev', nextId: 'cBtnNext', total: 2 });
 </script>
 </body>
 </html>
