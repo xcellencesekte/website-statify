@@ -178,10 +178,11 @@
       pointer-events: none;
       user-select: none;
     }
+    /* Overlay diperkuat agar teks lebih terbaca */
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(8, 22, 46, 0.58);
+      background: rgba(0, 0, 0, 0.65); /* sebelumnya rgba(8, 22, 46, 0.58) */
       z-index: 1;
     }
     .hero-content {
@@ -189,8 +190,19 @@
       z-index: 2;
       text-align: center;
       padding: 64px 24px 88px;
-      max-width: 740px;
+      max-width: 780px; /* sedikit lebih lebar untuk judul satu baris */
       margin: 0 auto;
+    }
+    /* Judul utama dipaksa satu baris */
+    .hero-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #ffffff;
+      white-space: nowrap;
+      font-size: clamp(24px, 5vw, 48px);
+      margin-bottom: 20px;
     }
     .hero-dots {
       position: absolute;
@@ -426,6 +438,7 @@
     </div>
   </div>
 
+  <!-- Overlay lebih gelap agar teks kontras -->
   <div class="hero-overlay"></div>
 
   <div class="hero-content reveal">
@@ -434,12 +447,12 @@
       <span class="material-symbols-outlined text-[18px]" style="color:#FFD54F;">verified</span>
       <span class="text-label-sm uppercase" style="color:#FFD54F; letter-spacing:0.08em;">Konsultan Data Terpercaya</span>
     </div>
-    <h1 class="font-headline-lg mb-5"
-        style="font-size: clamp(28px, 5vw, 52px); font-weight:700; letter-spacing:-0.02em; line-height:1.15; color:#ffffff;">
+    <!-- Judul satu baris penuh -->
+    <h1 class="hero-title">
       Jasa Analisis dan <span style="color:#7ab8f5;">Konsultasi Data</span>.
     </h1>
     <p class="font-body-lg mb-8 mx-auto"
-       style="color: rgba(255,255,255,0.78); max-width:560px; font-size: clamp(14px, 1.5vw, 18px); line-height:1.7;">
+       style="color: rgba(255,255,255,0.82); max-width:560px; font-size: clamp(14px, 1.5vw, 18px); line-height:1.7;">
       Statify adalah penyedia jasa analisis data, data science, dan konsultasi statistik yang membantu perusahaan dan peneliti dalam pengolahan data serta pengambilan keputusan berbasis data.
     </p>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLScTGQ4U348geWzZTMVluSYOjl6X_DPiG_EQVkS_xFrVJbFqxw/viewform"
