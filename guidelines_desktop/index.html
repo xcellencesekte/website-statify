@@ -12,27 +12,53 @@
       theme: {
         extend: {
           colors: {
-            "on-background": "#191c1e", "tertiary-fixed": "#d8e2ff", "on-tertiary-container": "#3980f4",
-            "outline": "#76777d", "surface-dim": "#d8dadc", "on-primary-fixed": "#131b2e",
-            "tertiary": "#000000", "on-secondary": "#ffffff", "surface-tint": "#565e74",
-            "surface-container": "#eceef0", "on-primary-container": "#7c839b",
-            "secondary-container": "#86f2e4", "surface-container-highest": "#e0e3e5",
-            "on-primary-fixed-variant": "#3f465c", "on-secondary-fixed-variant": "#005049",
-            "on-secondary-container": "#006f66", "on-error-container": "#93000a",
-            "secondary": "#006a61", "surface-container-lowest": "#ffffff",
-            "surface": "#f7f9fb", "primary": "#000000", "on-surface": "#191c1e",
-            "on-primary": "#ffffff", "tertiary-container": "#001a42", "background": "#f7f9fb",
-            "tertiary-fixed-dim": "#adc6ff", "primary-fixed-dim": "#bec6e0",
-            "outline-variant": "#c6c6cd", "surface-container-low": "#f2f4f6",
-            "on-tertiary-fixed": "#001a42", "inverse-primary": "#bec6e0",
-            "on-tertiary-fixed-variant": "#004395", "surface-bright": "#f7f9fb",
-            "on-tertiary": "#ffffff", "on-secondary-fixed": "#00201d",
-            "primary-fixed": "#dae2fd", "primary-container": "#131b2e",
-            "surface-container-high": "#e6e8ea", "on-error": "#ffffff",
-            "inverse-surface": "#2d3133", "inverse-on-surface": "#eff1f3",
-            "error": "#ba1a1a", "surface-variant": "#e0e3e5", "error-container": "#ffdad6",
-            "secondary-fixed-dim": "#6bd8cb", "secondary-fixed": "#89f5e7",
-            "on-surface-variant": "#45464d"
+            "primary":            "#3E83DB",
+            "on-primary":         "#ffffff",
+            "primary-container":  "#2D2E31",
+            "on-primary-container": "#FFD54F",
+            "primary-fixed":      "#d0e4f9",
+            "primary-fixed-dim":  "#a3c8f2",
+            "on-primary-fixed":   "#0a1f3d",
+            "on-primary-fixed-variant": "#1e4a82",
+            "inverse-primary":    "#a3c8f2",
+
+            "secondary":          "#FFD54F",
+            "on-secondary":       "#2D2E31",
+            "secondary-container":"#FFF3C4",
+            "on-secondary-container": "#8a6200",
+            "secondary-fixed":    "#FFE082",
+            "secondary-fixed-dim":"#FFD54F",
+            "on-secondary-fixed": "#3d2a00",
+            "on-secondary-fixed-variant": "#6b4700",
+
+            "tertiary":           "#FFB650",
+            "on-tertiary":        "#ffffff",
+            "tertiary-container": "#FFF0D6",
+            "on-tertiary-container": "#FFB650",
+
+            "background":         "#FDFDFD",
+            "on-background":      "#1a1a1a",
+            "surface":            "#FDFDFD",
+            "on-surface":         "#1a1a1a",
+            "surface-variant":    "#EEF2F8",
+            "on-surface-variant": "#4a4f5a",
+            "surface-dim":        "#dde3eb",
+            "surface-bright":     "#FDFDFD",
+            "surface-tint":       "#3E83DB",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low":    "#f4f7fb",
+            "surface-container":        "#edf1f7",
+            "surface-container-high":   "#e3e9f2",
+            "surface-container-highest":"#d8e0ec",
+
+            "outline":            "#8a9ab5",
+            "outline-variant":    "#cdd5e0",
+            "inverse-surface":    "#2D2E31",
+            "inverse-on-surface": "#f0f4fa",
+            "error":              "#ba1a1a",
+            "on-error":           "#ffffff",
+            "error-container":    "#ffdad6",
+            "on-error-container": "#93000a",
           },
           fontFamily: {
             "body-md": ["Inter"], "label-sm": ["Inter"], "body-sm": ["Inter"],
@@ -55,27 +81,19 @@
   </script>
   <style>
     .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-    body { background-color: #f7f9fb; color: #191c1e; overflow-x: hidden; }
+    body { background-color: #FDFDFD; color: #1a1a1a; overflow-x: hidden; }
 
     /* ── Mobile Menu ── */
     #mobileMenu {
       transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
+      max-height: 0; opacity: 0; overflow: hidden;
     }
-    #mobileMenu.open {
-      max-height: 400px;
-      opacity: 1;
-    }
-    #bar1, #bar2, #bar3 {
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
+    #mobileMenu.open { max-height: 400px; opacity: 1; }
+    #bar1, #bar2, #bar3 { transition: transform 0.3s ease, opacity 0.3s ease; }
 
     /* ── Scroll Reveal ── */
     .reveal {
-      opacity: 0;
-      transform: translateY(28px);
+      opacity: 0; transform: translateY(28px);
       transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
     }
     @media (min-width: 768px) {
@@ -83,10 +101,8 @@
       .reveal.reveal-right { transform: translateX(36px); }
     }
     .reveal.visible { opacity: 1; transform: none; }
-
     .reveal-stagger > * {
-      opacity: 0;
-      transform: translateY(24px);
+      opacity: 0; transform: translateY(24px);
       transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1);
     }
     .reveal-stagger.visible > *:nth-child(1) { transition-delay: 0.05s; }
@@ -98,15 +114,13 @@
     .reveal-stagger.visible > *:nth-child(7) { transition-delay: 0.47s; }
     .reveal-stagger.visible > * { opacity: 1; transform: none; }
 
-    /* ── Timeline ── */
+    /* ── Timeline — updated to blue/yellow palette ── */
     .timeline { position: relative; }
     .timeline::before {
       content: '';
       position: absolute;
-      left: 20px;
-      top: 0; bottom: 0;
-      width: 2px;
-      background: linear-gradient(to bottom, #006a61, #86f2e4);
+      left: 20px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, #3E83DB, #FFD54F);
     }
     @media (min-width: 768px) {
       .timeline::before { left: 50%; transform: translateX(-1px); }
@@ -123,26 +137,22 @@
     }
     .timeline-dot {
       position: absolute;
-      left: 12px;
-      top: 6px;
+      left: 12px; top: 6px;
       width: 18px; height: 18px;
       border-radius: 50%;
-      background: #006a61;
-      border: 3px solid #f7f9fb;
-      box-shadow: 0 0 0 2px #006a61;
+      background: #3E83DB;
+      border: 3px solid #FDFDFD;
+      box-shadow: 0 0 0 2px #3E83DB;
       z-index: 1;
     }
     @media (min-width: 768px) {
-      .timeline-dot {
-        left: 50%;
-        transform: translateX(-50%);
-      }
+      .timeline-dot { left: 50%; transform: translateX(-50%); }
     }
     .timeline-item:last-child { padding-bottom: 0; }
 
-    /* ── Hak Klien highlight ── */
+    /* ── Hak Klien — blue gradient ── */
     .hak-card {
-      background: linear-gradient(135deg, #006a61 0%, #004d47 100%);
+      background: linear-gradient(135deg, #3E83DB 0%, #1e5db0 100%);
       border-radius: 16px;
       padding: 32px;
       color: white;
@@ -150,65 +160,47 @@
     @media (min-width: 640px) { .hak-card { padding: 40px; } }
   </style>
 </head>
-<body class="font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<body class="font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
 
-<!-- ═══════════════════════════════════════════ -->
-<!-- ── NAVBAR (KONSISTEN DENGAN HOMEPAGE) ── -->
-<!-- ═══════════════════════════════════════════ -->
-<nav class="bg-white/95 dark:bg-slate-950/95 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<!-- ── NAVBAR ── -->
+<nav class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant shadow-sm">
   <div class="flex justify-between items-center w-full px-4 md:px-8 h-16 md:h-20 max-w-7xl mx-auto">
-    <!-- Logo -->
     <a href="#" class="flex items-center gap-2 min-w-0">
       <img src="../source/logo.png" alt="Statify" class="h-20 md:h-32 w-auto object-contain flex-shrink-0"/>
     </a>
-
-    <!-- Desktop nav links -->
     <div class="hidden md:flex items-center gap-8 font-manrope text-sm font-semibold tracking-tight">
-      <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../homepage_desktop/index.html">Home</a>
-      <a class="text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white pb-1" href="../guidelines_desktop/index.html">Guidelines</a>
-      <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a>
-      <a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="../kontak_desktop/index.html">Kontak</a>
+      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../homepage_desktop/index.html">Home</a>
+      <a class="text-primary border-b-2 border-primary pb-1" href="../guidelines_desktop/index.html">Guidelines</a>
+      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a>
+      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../kontak_desktop/index.html">Kontak</a>
     </div>
-
-    <!-- Right side: CTA + hamburger -->
     <div class="flex items-center gap-2">
       <a href="https://wa.me/6285165693476"
          class="bg-primary text-on-primary px-4 py-2 md:px-6 md:py-2.5 rounded font-manrope text-xs md:text-sm font-bold tracking-tight hover:opacity-90 active:scale-95 transition-all block text-center no-underline whitespace-nowrap flex-shrink-0">
         Konsultasikan
       </a>
-      <!-- Hamburger — mobile only -->
       <button id="mobileMenuBtn"
-              class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] rounded-lg hover:bg-slate-100 transition-colors flex-shrink-0"
+              class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] rounded-lg hover:bg-surface-container transition-colors flex-shrink-0"
               aria-label="Buka menu">
-        <span class="block w-5 h-[2px] bg-slate-900 rounded" id="bar1"></span>
-        <span class="block w-5 h-[2px] bg-slate-900 rounded" id="bar2"></span>
-        <span class="block w-5 h-[2px] bg-slate-900 rounded" id="bar3"></span>
+        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar1"></span>
+        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar2"></span>
+        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar3"></span>
       </button>
     </div>
   </div>
-
-  <!-- Mobile dropdown -->
-  <div id="mobileMenu" class="md:hidden border-t border-slate-100 bg-white px-4 py-0">
+  <div id="mobileMenu" class="md:hidden border-t border-outline-variant bg-white px-4 py-0">
     <div class="py-3 space-y-1">
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
-         href="../homepage_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">home</span>
-        Home
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../homepage_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">home</span>Home
       </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-slate-900 bg-slate-100 font-manrope"
-         href="../guidelines_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">menu_book</span>
-        Guidelines
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-primary bg-primary/10 font-manrope" href="../guidelines_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">menu_book</span>Guidelines
       </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
-         href="../layanan_biaya_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">payments</span>
-        Layanan &amp; Biaya
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../layanan_biaya_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">payments</span>Layanan &amp; Biaya
       </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-manrope"
-         href="../kontak_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">mail</span>
-        Kontak
+      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../kontak_desktop/index.html">
+        <span class="material-symbols-outlined text-[18px]">mail</span>Kontak
       </a>
     </div>
   </div>
@@ -232,13 +224,14 @@
     </div>
   </header>
 
-  <!-- Content — Full width tanpa sidebar -->
+  <!-- Content -->
   <div class="space-y-16 md:space-y-24">
 
     <!-- ── ALUR ANALISIS: TIMELINE ── -->
     <section id="alur-analisis" class="scroll-mt-24">
       <div class="flex items-center gap-4 mb-10 reveal">
-        <div class="h-10 w-1 bg-secondary rounded-full flex-shrink-0"></div>
+        <!-- Accent bar — tertiary orange -->
+        <div class="h-10 w-1 rounded-full flex-shrink-0" style="background:#FFB650;"></div>
         <h2 class="font-manrope text-[22px] md:text-[32px] font-semibold text-primary">Alur Analisis Data</h2>
       </div>
 
@@ -247,9 +240,9 @@
         <!-- Step 01 -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">01</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Pengisian Formulir</h4>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">01</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Pengisian Formulir</h4>
             <p class="text-sm text-on-surface-variant leading-relaxed">Klien mengisi formulir pemesanan dan menghubungi Contact Person (CP) yang tertera setelah mengirim formulir.</p>
           </div>
         </div>
@@ -257,9 +250,9 @@
         <!-- Step 02 -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">02</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Konsultasi Awal</h4>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">02</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Konsultasi Awal</h4>
             <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan akan menghubungi klien untuk memberikan arahan mengenai detail analisis dan estimasi biaya.</p>
           </div>
         </div>
@@ -267,9 +260,9 @@
         <!-- Step 03 -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">03</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Pengiriman Data &amp; Persiapan</h4>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">03</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Pengiriman Data &amp; Persiapan</h4>
             <p class="text-sm text-on-surface-variant leading-relaxed">Klien mengirimkan data, metadata, dan proposal penelitian (jika ada) serta menjelaskan permasalahan yang ingin dianalisis.</p>
           </div>
         </div>
@@ -277,9 +270,9 @@
         <!-- Step 04 -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">04</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Kesepakatan</h4>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">04</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Kesepakatan</h4>
             <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan dan klien menyepakati metode analisis, software yang digunakan, tenggat waktu, dan tarif layanan.</p>
           </div>
         </div>
@@ -287,9 +280,9 @@
         <!-- Step 05 -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">05</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Proses Analisis</h4>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">05</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Proses Analisis</h4>
             <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan mengerjakan analisis sesuai kesepakatan dalam tenggat waktu yang telah ditentukan bersama.</p>
           </div>
         </div>
@@ -297,30 +290,30 @@
         <!-- Step 06 -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-secondary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full mb-3">06</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Pembayaran &amp; Penyerahan Hasil</h4>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
+            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">06</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Pembayaran &amp; Penyerahan Hasil</h4>
             <p class="text-sm text-on-surface-variant leading-relaxed mb-3">Tidak ada DP — klien melakukan pembayaran penuh sebelum hasil diserahkan. Setelah dikonfirmasi, hasil diberikan dalam bentuk:</p>
             <div class="flex flex-wrap gap-2">
-              <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Laporan Word &amp; PDF</span>
-              <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Sintaks Analisis</span>
-              <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Output Hasil</span>
-              <span class="text-xs bg-secondary/10 text-secondary font-semibold px-3 py-1 rounded-full">Rekaman Meeting</span>
+              <span class="text-xs bg-primary/10 text-primary font-semibold px-3 py-1 rounded-full">Laporan Word &amp; PDF</span>
+              <span class="text-xs bg-primary/10 text-primary font-semibold px-3 py-1 rounded-full">Sintaks Analisis</span>
+              <span class="text-xs bg-primary/10 text-primary font-semibold px-3 py-1 rounded-full">Output Hasil</span>
+              <span class="text-xs bg-primary/10 text-primary font-semibold px-3 py-1 rounded-full">Rekaman Meeting</span>
             </div>
           </div>
         </div>
 
-        <!-- Step 07 -->
+        <!-- Step 07 — final step with yellow accent -->
         <div class="timeline-item">
-          <div class="timeline-dot" style="background:#86f2e4; box-shadow: 0 0 0 2px #006a61;"></div>
-          <div class="bg-secondary/5 border border-secondary/20 rounded-xl p-5 md:p-6 hover:shadow-md transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-secondary bg-secondary/15 px-2 py-0.5 rounded-full mb-3">07</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-primary mb-2">Revisi &amp; Evaluasi</h4>
+          <div class="timeline-dot" style="background:#FFD54F; box-shadow: 0 0 0 2px #3E83DB;"></div>
+          <div class="border rounded-xl p-5 md:p-6 hover:shadow-md transition-all inline-block w-full md:max-w-[90%]" style="background:#FFFBEA; border-color:#FFD54F80;">
+            <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full mb-3" style="color:#8a6200; background:#FFD54F40;">07</span>
+            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Revisi &amp; Evaluasi</h4>
             <ul class="text-sm text-on-surface-variant leading-relaxed space-y-1.5 list-none">
-              <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Revisi gratis dalam 7 hari setelah hasil diberikan.</li>
-              <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Revisi berlaku untuk perbaikan dalam lingkup analisis yang disepakati.</li>
-              <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Revisi di luar kesepakatan atau setelah 7 hari dikenakan biaya tambahan.</li>
-              <li class="flex items-start gap-2"><span class="text-secondary mt-0.5 flex-shrink-0">✓</span>Klien mengisi form evaluasi setelah seluruh proses selesai.</li>
+              <li class="flex items-start gap-2"><span class="mt-0.5 flex-shrink-0" style="color:#FFB650;">✓</span>Revisi gratis dalam 7 hari setelah hasil diberikan.</li>
+              <li class="flex items-start gap-2"><span class="mt-0.5 flex-shrink-0" style="color:#FFB650;">✓</span>Revisi berlaku untuk perbaikan dalam lingkup analisis yang disepakati.</li>
+              <li class="flex items-start gap-2"><span class="mt-0.5 flex-shrink-0" style="color:#FFB650;">✓</span>Revisi di luar kesepakatan atau setelah 7 hari dikenakan biaya tambahan.</li>
+              <li class="flex items-start gap-2"><span class="mt-0.5 flex-shrink-0" style="color:#FFB650;">✓</span>Klien mengisi form evaluasi setelah seluruh proses selesai.</li>
             </ul>
           </div>
         </div>
@@ -331,7 +324,7 @@
     <!-- ── HAK KLIEN ── -->
     <section id="hak-klien" class="scroll-mt-24">
       <div class="flex items-center gap-4 mb-8 reveal">
-        <div class="h-10 w-1 bg-secondary rounded-full flex-shrink-0"></div>
+        <div class="h-10 w-1 rounded-full flex-shrink-0" style="background:#FFB650;"></div>
         <h2 class="font-manrope text-[22px] md:text-[32px] font-semibold text-primary">Hak Klien</h2>
       </div>
 
@@ -344,17 +337,18 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
-            <span class="material-symbols-outlined text-secondary-fixed mb-3 block text-[28px]">video_call</span>
+            <!-- Yellow icon for contrast on blue bg -->
+            <span class="material-symbols-outlined mb-3 block text-[28px]" style="color:#FFD54F;">video_call</span>
             <h5 class="font-manrope font-bold text-white text-sm mb-2">Penjelasan Hasil</h5>
             <p class="text-white/70 text-xs leading-relaxed">Berhak mendapatkan penjelasan detail hasil analisis melalui virtual meeting.</p>
           </div>
           <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
-            <span class="material-symbols-outlined text-secondary-fixed mb-3 block text-[28px]">edit_note</span>
+            <span class="material-symbols-outlined mb-3 block text-[28px]" style="color:#FFD54F;">edit_note</span>
             <h5 class="font-manrope font-bold text-white text-sm mb-2">Revisi Gratis</h5>
             <p class="text-white/70 text-xs leading-relaxed">Dapat bertanya dan meminta revisi dalam 7 hari setelah hasil diterima sesuai batasan yang disepakati.</p>
           </div>
           <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
-            <span class="material-symbols-outlined text-secondary-fixed mb-3 block text-[28px]">receipt_long</span>
+            <span class="material-symbols-outlined mb-3 block text-[28px]" style="color:#FFD54F;">receipt_long</span>
             <h5 class="font-manrope font-bold text-white text-sm mb-2">Rincian Tarif</h5>
             <p class="text-white/70 text-xs leading-relaxed">Mendapatkan rincian tarif dan layanan secara transparan sebelum pembayaran dilakukan.</p>
           </div>
@@ -366,23 +360,23 @@
 </main>
 
 <!-- ── FOOTER ── -->
-<footer id="kontak" class="bg-slate-50 border-t border-slate-200 mt-16">
+<footer id="kontak" class="bg-slate-50 border-t border-outline-variant mt-16">
   <div class="grid grid-cols-1 md:grid-cols-4 gap-8 py-12 px-4 md:px-8 max-w-7xl mx-auto">
     <div class="space-y-4">
       <img src="../source/logo.png" alt="Statify" class="h-20 md:h-32 w-auto object-contain"/>
-      <p class="font-manrope text-xs md:text-sm text-slate-500">© 2026 Statify Data Consulting. All rights reserved.</p>
+      <p class="font-manrope text-xs md:text-sm text-on-surface-variant">© 2026 Statify Data Consulting. All rights reserved.</p>
     </div>
     <div class="flex flex-col gap-3">
-      <span class="text-slate-900 font-bold font-manrope text-sm">Call us:</span>
-      <a href="tel:+6285165693476" class="font-manrope text-xs md:text-sm text-slate-500 hover:text-teal-600 transition-colors">+62-8516-5693-476</a>
-      <a href="mailto:statifyipb@gmail.com" class="font-manrope text-xs md:text-sm text-slate-500 hover:text-teal-600 transition-colors">statifyipb@gmail.com</a>
+      <span class="text-on-background font-bold font-manrope text-sm">Call us:</span>
+      <a href="tel:+6285165693476" class="font-manrope text-xs md:text-sm text-on-surface-variant hover:text-primary transition-colors">+62-8516-5693-476</a>
+      <a href="mailto:statifyipb@gmail.com" class="font-manrope text-xs md:text-sm text-on-surface-variant hover:text-primary transition-colors">statifyipb@gmail.com</a>
     </div>
     <div class="flex flex-col gap-3">
-      <span class="text-slate-900 font-bold font-manrope text-sm">Find us:</span>
-      <p class="font-manrope text-xs md:text-sm text-slate-500 leading-relaxed">Jl. Raya Darmaga Kampus IPB, Babakan, Kec. Dramaga, Kabupaten Bogor, Jawa Barat 16680, Indonesia</p>
+      <span class="text-on-background font-bold font-manrope text-sm">Find us:</span>
+      <p class="font-manrope text-xs md:text-sm text-on-surface-variant leading-relaxed">Jl. Raya Darmaga Kampus IPB, Babakan, Kec. Dramaga, Kabupaten Bogor, Jawa Barat 16680, Indonesia</p>
     </div>
     <div class="flex flex-col gap-3">
-      <span class="text-slate-900 font-bold font-manrope text-sm">Socials</span>
+      <span class="text-on-background font-bold font-manrope text-sm">Socials</span>
       <div class="flex gap-3 items-center mt-1">
         <a href="https://www.instagram.com/statify.id/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
           <img src="../source/ig.png" alt="Instagram" class="h-8 w-8 object-cover rounded-md shadow-sm"/>
@@ -404,51 +398,30 @@
     const bar2 = document.getElementById('bar2');
     const bar3 = document.getElementById('bar3');
     let open = false;
-
     function openMenu() {
-      open = true;
-      menu.classList.add('open');
+      open = true; menu.classList.add('open');
       bar1.style.transform = 'translateY(7px) rotate(45deg)';
       bar2.style.opacity = '0';
       bar3.style.transform = 'translateY(-7px) rotate(-45deg)';
       btn.setAttribute('aria-label', 'Tutup menu');
     }
-
     function closeMenu() {
-      open = false;
-      menu.classList.remove('open');
-      bar1.style.transform = '';
-      bar2.style.opacity = '';
-      bar3.style.transform = '';
+      open = false; menu.classList.remove('open');
+      bar1.style.transform = ''; bar2.style.opacity = ''; bar3.style.transform = '';
       btn.setAttribute('aria-label', 'Buka menu');
     }
-
     btn.addEventListener('click', () => open ? closeMenu() : openMenu());
-
-    // Close when a link is tapped
-    menu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    // Close when clicking outside
-    document.addEventListener('click', (e) => {
-      if (open && !btn.contains(e.target) && !menu.contains(e.target)) {
-        closeMenu();
-      }
-    });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('click', (e) => { if (open && !btn.contains(e.target) && !menu.contains(e.target)) closeMenu(); });
   })();
 
   /* ── Scroll Reveal ── */
   (function () {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
       });
     }, { threshold: 0.10, rootMargin: '0px 0px -32px 0px' });
-
     document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => {
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight) { el.classList.add('visible'); }
