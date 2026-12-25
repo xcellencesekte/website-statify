@@ -4,24 +4,25 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Biru utama. #2C68B8 lolos kontras 5.6:1 untuk teks dan tombol;
-        // #3E83DB (biru lama) hanya untuk elemen dekoratif besar.
-        primary: "#2C68B8",
-        "primary-bright": "#3E83DB",
-        "primary-deep": "#1A4F96",
+        // Warna dan font mengikuti statify-design-tokens.css (tema putih).
+        // Biru utama #2E6EE2 lolos kontras 4.7:1 di atas putih. Di atas latar biru muda
+        // (primary-soft) pakai primary-deep #2459C9 untuk teks kecil.
+        primary: "#2E6EE2",
+        "primary-bright": "#5A95F2",
+        "primary-deep": "#2459C9",
         "primary-night": "#13396E",
-        "primary-soft": "#EBF3FF",
+        "primary-soft": "#EEF4FF",
         "primary-line": "#A3C8F2",
         "primary-on-dark": "#B0D7FF",
         "on-primary": "#FFFFFF",
 
         // Abu gelap merek (kartu statistik, CTA gelap)
-        ink: "#2D2E31",
+        ink: "#1A2540",
         "on-ink-muted": "#A8B8CC",
 
         // Kuning merek
-        secondary: "#FFD54F",
-        "on-secondary": "#2D2E31",
+        secondary: "#FCB040",
+        "on-secondary": "#1A2540",
         "on-secondary-muted": "#6B4700",
         "secondary-container": "#FFF3C4",
         "on-secondary-container": "#8A6200",
@@ -32,26 +33,26 @@ module.exports = {
         "tertiary-ink": "#9A5B00",
         star: "#A86400",
 
-        background: "#FDFDFD",
-        "on-background": "#1A1A1A",
-        surface: "#FDFDFD",
-        "on-surface": "#1A1A1A",
-        "on-surface-variant": "#4A4F5A",
+        background: "#FBFCFF",
+        "on-background": "#1A2540",
+        surface: "#FBFCFF",
+        "on-surface": "#1A2540",
+        "on-surface-variant": "#3A4663",
         "surface-container-lowest": "#FFFFFF",
         "surface-container-low": "#F4F7FB",
         "surface-container": "#EDF1F7",
         "surface-container-high": "#E3E9F2",
         outline: "#8A9AB5",
-        "outline-variant": "#CDD5E0",
+        "outline-variant": "#D3DCEB",
       },
       fontFamily: {
-        manrope: ["Manrope", "system-ui", "sans-serif"],
+        display: ["'Bebas Neue'", "'IBM Plex Sans'", "sans-serif"],
         sans: ["'IBM Plex Sans'", "system-ui", "sans-serif"],
         "body-md": ["'IBM Plex Sans'", "system-ui", "sans-serif"],
         "body-lg": ["'IBM Plex Sans'", "system-ui", "sans-serif"],
         "label-md": ["'IBM Plex Sans'", "system-ui", "sans-serif"],
-        "headline-md": ["Manrope", "system-ui", "sans-serif"],
-        "headline-lg": ["Manrope", "system-ui", "sans-serif"],
+        "headline-md": ["'Bebas Neue'", "'IBM Plex Sans'", "sans-serif"],
+        "headline-lg": ["'Bebas Neue'", "'IBM Plex Sans'", "sans-serif"],
       },
       fontSize: {
         "body-sm": ["14px", { lineHeight: "20px" }],

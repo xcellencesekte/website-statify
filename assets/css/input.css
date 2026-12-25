@@ -5,12 +5,52 @@
 
 /* ───────────── Dasar ───────────── */
 @layer base {
+  /* Token permukaan, bayangan, dan cahaya latar dari statify-design-tokens.css */
+  :root {
+    --sf-surface-light:
+      radial-gradient(120% 160% at 0% 0%, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0) 45%),
+      linear-gradient(135deg, #EEF4FF 0%, #DDE8FD 55%, #CCDDFB 100%);
+    /* Biru solid: bentuk sama dengan panduan (gradien 135° + kilau kiri atas), tetapi dimulai dari #2E6EE2,
+       bukan #5A95F2, supaya teks putih di atasnya tetap lolos kontras 4.5:1. */
+    --sf-surface-solid:
+      radial-gradient(120% 160% at 0% 0%, rgb(255 255 255 / 0.08) 0%, rgb(255 255 255 / 0) 45%),
+      linear-gradient(135deg, #2966D8 0%, #255FCF 50%, #2156C2 100%);
+    --sf-surface-white:
+      radial-gradient(120% 160% at 0% 0%, #FFFFFF 0%, rgb(255 255 255 / 0) 45%),
+      linear-gradient(135deg, #FFFFFF 0%, #F1F6FF 100%);
+    --sf-shadow-card: 0 13px 34px rgb(46 110 226 / 0.18), 0 0 0 1px rgb(46 110 226 / 0.16);
+    --sf-shadow-solid: 0 13px 34px rgb(46 110 226 / 0.32);
+    --sf-glow-blue: rgb(46 110 226 / 0.85) 0%, rgb(74 136 240 / 0.62) 25%, rgb(140 184 248 / 0.3) 50%, rgb(200 222 255 / 0.12) 72%, rgb(251 252 255 / 0) 100%;
+    --sf-glow-yellow: rgb(252 176 64 / 0.55) 0%, rgb(253 194 96 / 0.34) 32%, rgb(255 220 155 / 0.14) 62%, rgb(251 252 255 / 0) 100%;
+    --sf-glow-size-1: 620px; --sf-glow-size-2: 720px; --sf-glow-size-3: 460px; --sf-glow-size-4: 640px;
+  }
+  @media (max-width: 640px) {
+    :root { --sf-glow-size-1: 420px; --sf-glow-size-2: 520px; --sf-glow-size-3: 320px; --sf-glow-size-4: 440px; }
+  }
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; scrollbar-gutter: stable; }
   body {
     @apply bg-background text-on-background font-sans antialiased;
     overflow-x: hidden;
   }
+  /* Latar halaman: empat cahaya lembut di sudut layar (biru kanan atas & kiri bawah, kuning kiri atas & kanan bawah).
+     Menempel di layar (fixed), jadi panel terang yang memakainya tetap terlihat menyatu. */
+  body, .bg-glow {
+    background:
+      radial-gradient(circle var(--sf-glow-size-1) at 100% 0%, var(--sf-glow-blue)),
+      radial-gradient(circle var(--sf-glow-size-2) at 0% 100%, var(--sf-glow-blue)),
+      radial-gradient(circle var(--sf-glow-size-3) at 0% 0%, var(--sf-glow-yellow)),
+      radial-gradient(circle var(--sf-glow-size-4) at 100% 100%, var(--sf-glow-yellow)),
+      theme("colors.background");
+    background-attachment: fixed;
+  }
   h1, h2, h3 { text-wrap: balance; }
+  /* Judul besar: Bebas Neue, selalu kapital (statify-design-tokens.css) */
+  .font-display, .font-headline-md, .font-headline-lg {
+    font-weight: 400 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.95;
+  }
   p { text-wrap: pretty; }
 
   ::selection { @apply bg-secondary-container text-on-secondary-container; }
@@ -41,11 +81,11 @@
   .skip-link:focus { @apply translate-y-0; }
 
   /* Navigasi */
-  .site-nav { @apply sticky top-0 z-50 border-b border-outline-variant bg-white/95 shadow-sm backdrop-blur-md; }
+  .site-nav { @apply sticky top-0 z-50 border-b border-primary/[0.12] bg-background/80; backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px); }
   .nav-link { @apply pb-1 font-medium text-on-surface-variant transition-colors hover:text-on-background; }
   .nav-link[aria-current="page"] { @apply border-b-2 border-primary font-semibold text-primary; }
   .mobile-link {
-    @apply flex items-center gap-2 rounded-lg px-3 py-2.5 font-manrope text-sm font-semibold text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-background;
+    @apply flex items-center gap-2 rounded-lg px-3 py-2.5 font-sans text-sm font-semibold text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-background;
   }
   .mobile-link[aria-current="page"] { @apply bg-primary/10 font-bold text-primary; }
   #mobileMenu {
@@ -59,13 +99,24 @@
   [aria-expanded="true"] > .menu-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
   /* Tombol */
-  .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-3.5 font-manrope text-sm font-bold text-on-primary no-underline shadow-sm transition-all hover:bg-primary-deep active:scale-95;
+  /* Tombol pil: biru solid (utama) dan putih (kedua) */
+  .btn-primary, .btn-outline {
+    @apply inline-flex items-center justify-center gap-[13px] rounded-full px-[34px] py-[13px] font-sans text-base font-bold leading-[1.3] no-underline;
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
   }
-  .btn-outline {
-    @apply inline-flex items-center gap-2 rounded-lg border border-outline-variant px-7 py-3.5 font-manrope text-sm font-semibold text-on-surface no-underline transition-all hover:bg-surface-container;
-  }
-  .link-arrow { @apply inline-flex items-center gap-1 py-1.5 text-xs font-semibold text-primary hover:underline; }
+  .btn-primary { background: var(--sf-surface-solid); color: #fff; border: 1.5px solid rgb(255 255 255 / 0.45); box-shadow: var(--sf-shadow-solid); }
+  .btn-outline { background: var(--sf-surface-white); color: theme("colors.primary-deep"); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card); }
+  .btn-primary:hover, .btn-outline:hover { transform: translateY(-2px); }
+  .btn-primary:hover { filter: brightness(1.06); box-shadow: 0 21px 34px rgb(46 110 226 / 0.38); }
+  .btn-primary:active, .btn-outline:active { transform: translateY(0); }
+  .link-arrow { @apply inline-flex items-center gap-1 py-1.5 text-xs font-semibold text-primary-deep hover:underline; }
+
+  /* Kartu terang: semua kartu konten */
+  .sf-card { background: var(--sf-surface-light); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card); border-radius: 21px; }
+  /* Permukaan putih: chip, logo, dan isian di atas kartu */
+  .sf-white { background: var(--sf-surface-white); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card); }
+  /* Kotak biru untuk pesan penting */
+  .sf-callout { background: var(--sf-surface-solid); border: 1.5px solid rgb(255 255 255 / 0.45); box-shadow: var(--sf-shadow-solid); border-radius: 21px; color: #fff; }
 
   /* Judul bagian dengan penanda oranye */
   .section-title { @apply mb-8 flex items-center gap-4; }
@@ -87,7 +138,7 @@
 
   /* Hero beranda: teks + ilustrasi data animasi */
   .hero-section { @apply relative w-full overflow-hidden; }
-  .hero-section, .intro-bg {
+  .hero-section {
     @apply bg-primary-night;
     background-image:
       radial-gradient(ellipse 38% 55% at 4% 22%, rgb(34 211 238 / 0.5), transparent 62%),
@@ -95,6 +146,35 @@
       radial-gradient(ellipse 42% 75% at 76% 48%, rgb(59 130 246 / 0.55), transparent 68%),
       linear-gradient(120deg, #061935 0%, #0E2F63 45%, #1D55AB 100%);
   }
+  /* Hero beranda versi terang (statify-design-tokens.css): latar #FBFCFF dengan empat cahaya sudut.
+     Cahaya menempel di hero (bukan di layar), terkuat di sudut bawah, sehingga lengkungan putih
+     panel berikutnya terlihat jelas saat naik menutupinya. */
+  .hero-light, .intro-bg {
+    background:
+      radial-gradient(circle var(--sf-glow-size-1) at 100% 0%, var(--sf-glow-blue)),
+      radial-gradient(circle var(--sf-glow-size-2) at 0% 100%, var(--sf-glow-blue)),
+      radial-gradient(circle var(--sf-glow-size-3) at 0% 0%, var(--sf-glow-yellow)),
+      radial-gradient(circle var(--sf-glow-size-4) at 100% 100%, var(--sf-glow-yellow)),
+      theme("colors.background");
+  }
+  .hero-light .hero-title { @apply text-on-background; }
+  .hero-light .hero-pattern { background-image: radial-gradient(rgb(46 110 226 / 0.16) 1px, transparent 1px); }
+  .hero-light .hero-lead { @apply text-on-surface-variant; }
+  .hero-light .hero-lead strong { @apply text-on-background; }
+  .hero-light .hero-stat { background: var(--sf-surface-light); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card); border-radius: 21px; }
+  .hero-light .hero-stat dd { @apply text-primary-deep; }
+  .hero-light .hero-stat dt { @apply text-on-surface-variant; }
+  .hero-light .hero-stat.is-accent { background: var(--sf-surface-solid); border-color: rgb(255 255 255 / 0.45); box-shadow: var(--sf-shadow-solid); }
+  .hero-light .hero-stat.is-accent dd, .hero-light .hero-stat.is-accent dt { @apply text-white; }
+  .hero-light .hero-rating { @apply font-medium text-on-background; }
+  .hero-light .hv-glow {
+    background: radial-gradient(circle, rgb(255 255 255 / 1) 0%, rgb(200 222 255 / 0.9) 22%, rgb(140 184 248 / 0.5) 40%, rgb(90 149 242 / 0.18) 56%, transparent 68%);
+  }
+  .hero-light .hv-orbit circle { stroke: rgb(46 110 226 / 0.35); }
+  .hero-light .hv-orbit-arrow { stroke: rgb(46 110 226 / 0.6); }
+  .hero-light .hv-phone { background: theme("colors.ink"); box-shadow: 0 4cqw 8cqw rgb(26 37 64 / .28), 0 1cqw 2cqw rgb(46 110 226 / .2), inset 0 0 0 .35cqw rgb(255 255 255 / .1); }
+  .hero-light .hv-card { background: var(--sf-surface-white); box-shadow: 0 2.4cqw 6.3cqw rgb(46 110 226 / .22), 0 0 0 1px rgb(46 110 226 / .14); }
+
   .hero-pattern {
     @apply pointer-events-none absolute inset-0;
     background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
@@ -122,10 +202,18 @@
   .hero-grid { @apply relative z-[2] mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-10 md:px-8 lg:min-h-[min(calc(100svh-5rem),760px)] lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-16 lg:pt-8; }
   .hero-content { @apply max-w-[660px]; }
   .hero-title {
-    @apply mb-4 font-manrope font-bold text-white;
-    font-size: clamp(34px, 4.4vw, 56px);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+    @apply mb-5 font-display text-white;
+    font-size: clamp(52px, 6.4vw, 96px);
+    line-height: 0.92;
+  }
+  /* Gradien judul di latar terang */
+  .title-gradient { color: theme("colors.primary"); }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .title-gradient {
+      background: linear-gradient(100deg, #2159C9 0%, #2E6EE2 50%, #5C97F2 100%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
   }
   .hero-lead { @apply mb-7 max-w-[560px] text-white/85; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.65; }
   .hero-lead strong { @apply font-semibold text-white; }
@@ -161,7 +249,7 @@
   .hv-status-icons i { @apply block rounded-sm bg-on-background; width: .7cqw; }
   .hv-status-icons i:nth-child(1) { height: 1cqw; } .hv-status-icons i:nth-child(2) { height: 1.5cqw; } .hv-status-icons i:nth-child(3) { height: 2cqw; }
   .hv-chat-head { @apply flex items-center border-b border-outline-variant bg-white; gap: 2cqw; padding: 1.8cqw 3.4cqw; }
-  .hv-chat-head b { @apply block font-manrope text-on-background; font-size: 2.7cqw; }
+  .hv-chat-head b { @apply block font-sans text-on-background; font-size: 2.7cqw; }
   .hv-chat-head small { @apply flex items-center text-on-surface-variant; gap: .8cqw; font-size: 1.9cqw; }
   .hv-avatar { @apply relative flex-none rounded-full; width: 7.6cqw; height: 7.6cqw; box-shadow: 0 0 0 .4cqw theme("colors.primary-soft"); }
   .hv-avatar-img { @apply block h-full w-full rounded-full object-cover; }
@@ -169,11 +257,11 @@
   .hv-online { @apply inline-block rounded-full; width: 1.3cqw; height: 1.3cqw; background: #22A55B; }
   .hv-chat { @apply flex flex-1 flex-col justify-end overflow-hidden; gap: 1.5cqw; padding: 2.4cqw 2.8cqw 3cqw; }
   .hv-msg { max-width: 82%; padding: 1.6cqw 2.4cqw; border-radius: 3cqw; font-size: 2.25cqw; line-height: 1.4; }
-  .hv-msg.me { @apply self-end bg-primary text-white; border-bottom-right-radius: .8cqw; }
+  .hv-msg.me { @apply self-end bg-primary-deep text-white; border-bottom-right-radius: .8cqw; }
   .hv-msg.them { @apply self-start border border-outline-variant bg-white text-on-surface; border-bottom-left-radius: .8cqw; }
   .hv-file { @apply flex items-center; gap: 1.6cqw; }
   .hv-file b { @apply block font-semibold; font-size: 2.1cqw; }
-  .hv-file small { @apply block opacity-80; font-size: 1.8cqw; }
+  .hv-file small { @apply block opacity-95; font-size: 1.8cqw; }
   .hv-file-icon { @apply flex flex-none items-center justify-center rounded-md text-white; width: 5.4cqw; height: 5.4cqw; }
   .hv-file-icon .material-symbols-outlined { font-size: 3.4cqw; }
   .hv-file-icon.xlsx { background: #1E7A45; }
@@ -187,7 +275,7 @@
     box-shadow: 0 2.4cqw 5cqw rgb(4 12 30 / .35);
     font-size: 2.3cqw; line-height: 1.3;
   }
-  .hv-card b { @apply block font-manrope font-bold text-on-background; font-size: 2.8cqw; }
+  .hv-card b { @apply block font-sans font-bold text-on-background; font-size: 2.8cqw; }
   .hv-card small { @apply block text-on-surface-variant; font-size: 2cqw; margin-top: .4cqw; }
   .hv-tile { @apply flex flex-none items-center justify-center rounded-lg; width: 7cqw; height: 7cqw; }
   .hv-tile.round { @apply rounded-full; }
@@ -196,7 +284,7 @@
   .hv-c2 { right: 0; top: 2cqw; width: 29cqw; }
   .hv-card-label { @apply flex items-center border-b border-outline-variant text-on-surface-variant; gap: 1cqw; padding-bottom: 1.4cqw; font-size: 2cqw; font-weight: 600; }
   .hv-card-label .material-symbols-outlined { font-size: 2.8cqw; }
-  .hv-big { @apply block font-manrope font-extrabold text-on-background; font-size: 6.4cqw; letter-spacing: -0.03em; padding-top: 1.2cqw; }
+  .hv-big { @apply block font-sans font-extrabold text-on-background; font-size: 6.4cqw; letter-spacing: -0.03em; padding-top: 1.2cqw; }
   .hv-c3 { left: 2cqw; top: 62cqw; width: 26cqw; }
   .hv-c3 .hv-tile { margin-bottom: 1.6cqw; }
   .hv-c4 { @apply flex items-center; right: 1cqw; top: 80cqw; gap: 2cqw; }
@@ -222,29 +310,24 @@
   /* Kartu statistik */
   .stat-card { @apply flex flex-col items-center justify-center rounded-xl p-4 text-center transition-shadow hover:shadow-lg md:p-7; }
   .stat-number {
-    @apply font-manrope font-extrabold leading-none;
+    @apply font-sans font-extrabold leading-none;
     font-size: clamp(2rem, 4vw, 3.25rem);
     font-variant-numeric: tabular-nums;
   }
   .stat-label { @apply mt-2 text-center text-[13px] font-semibold leading-snug; }
 
   /* Mengapa Memilih Statify */
-  .why-photo { @apply relative aspect-[3/2] overflow-hidden rounded-2xl bg-surface-container-high shadow-xl ring-1 ring-white/10; }
-  .why-features { @apply mt-5 grid gap-3 sm:grid-cols-2; perspective: 900px; }
+  .why-photo { @apply relative aspect-[3/2] overflow-hidden rounded-[21px] bg-surface-container-high shadow-xl ring-1 ring-white/10; }
+  .why-features { @apply mt-[21px] grid gap-[13px] sm:grid-cols-2; perspective: 900px; }
   .why-feature {
-    @apply relative flex items-start gap-3 rounded-2xl border border-outline-variant/70 bg-white px-4 py-3.5;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.9),
-      0 1px 2px rgb(13 40 90 / 0.06),
-      0 12px 24px -14px rgb(13 40 90 / 0.35);
+    @apply relative flex items-start gap-[13px] rounded-[21px] px-[21px] py-[21px];
+    background: var(--sf-surface-light); border: 1.5px solid #fff;
+    box-shadow: 0 13px 34px rgb(14 40 110 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.5);
     transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s cubic-bezier(.16,1,.3,1);
   }
   .why-feature:hover {
     transform: translateY(-4px) rotateX(4deg);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.9),
-      0 2px 4px rgb(13 40 90 / 0.08),
-      0 22px 36px -16px rgb(13 40 90 / 0.45);
+    box-shadow: 0 21px 34px rgb(14 40 110 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.6);
   }
   /* Ikon timbul: gradien, kilau atas, tepi bawah gelap, bayangan berwarna */
   .why-icon {
@@ -259,27 +342,29 @@
     background: linear-gradient(to bottom, rgb(255 255 255 / 0.35), transparent);
   }
   .why-icon .material-symbols-outlined { @apply relative z-[1] text-[24px]; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25)); }
-  .why-icon.is-blue { --glow: rgb(44 104 184 / 0.65); color: #fff; background: linear-gradient(145deg, #6AA6F0 0%, #2C68B8 55%, #1A4F96 100%); }
-  .why-icon.is-yellow { --glow: rgb(230 170 0 / 0.6); color: theme("colors.ink"); background: linear-gradient(145deg, #FFEA9A 0%, #FFD54F 50%, #EDB100 100%); }
+  .why-icon.is-blue { --glow: rgb(44 104 184 / 0.65); color: #fff; background: linear-gradient(145deg, #5A95F2 0%, #2E6EE2 55%, #2459C9 100%); }
+  .why-icon.is-yellow { --glow: rgb(230 170 0 / 0.6); color: theme("colors.ink"); background: linear-gradient(145deg, #FFD894 0%, #FCB040 50%, #E8951A 100%); }
   .why-icon.is-orange { --glow: rgb(224 130 0 / 0.55); color: theme("colors.ink"); background: linear-gradient(145deg, #FFD9A0 0%, #FFB650 50%, #E48A12 100%); }
-  .why-icon.is-dark { --glow: rgb(20 20 24 / 0.6); color: theme("colors.secondary"); background: linear-gradient(145deg, #5A5D64 0%, #2D2E31 55%, #17181A 100%); }
+  .why-icon.is-dark { --glow: rgb(20 20 24 / 0.6); color: theme("colors.secondary"); background: linear-gradient(145deg, #4A5878 0%, #1A2540 55%, #0E1528 100%); }
   .why-icon.is-yellow .material-symbols-outlined, .why-icon.is-orange .material-symbols-outlined { filter: none; }
   .why-feature-title {
-    @apply block font-manrope text-[15px] font-bold leading-snug text-on-background;
+    @apply block font-sans text-[15px] font-bold leading-snug text-on-background;
   }
   .why-feature-desc { @apply mt-1 block text-[13px] leading-snug text-on-surface-variant; }
   @media (prefers-reduced-motion: reduce) { .why-feature, .why-feature:hover { transition: none; transform: none; } }
 
   /* Daftar metode (pengganti word cloud acak) */
   .method-cloud {
-    @apply flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1.5 rounded-2xl border border-outline-variant bg-white px-6 py-5 md:gap-x-5 md:px-10 md:py-6;
+    @apply flex flex-wrap items-baseline justify-center gap-x-[21px] gap-y-[8px] rounded-[21px] px-[21px] py-[21px] md:px-[55px] md:py-[34px];
+    background: var(--sf-surface-white); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card);
   }
-  .method-cloud li { @apply font-manrope font-bold leading-tight; }
+  .method-cloud li { @apply font-sans font-bold leading-tight; }
   .m-xl { font-size: clamp(20px, 2.4vw, 30px); }
   .m-lg { font-size: clamp(18px, 2vw, 25px); }
   .m-md { font-size: clamp(16px, 1.7vw, 21px); }
   .m-sm { font-size: clamp(15px, 1.4vw, 18px); }
   .m-xs { font-size: clamp(13px, 1.15vw, 15px); }
+  .method-cloud .m-xs.text-primary, .method-cloud .m-sm.text-primary, .method-cloud .m-md.text-primary { color: theme("colors.primary-deep"); }
 
   /* Marquee software: berjalan terus, berhenti saat hover, fokus, atau disentuh.
      Dengan "kurangi gerakan", tampil diam dalam satu deretan. */
@@ -295,7 +380,8 @@
   .marquee-outer.is-paused .marquee-track { animation-play-state: paused; }
   @keyframes marquee-scroll { to { transform: translateX(-50%); } }
   .tool-item {
-    @apply flex w-[92px] flex-none flex-col items-center gap-2 rounded-xl border border-outline-variant bg-white p-3 transition-shadow hover:shadow-md sm:w-[104px];
+    @apply flex w-[92px] flex-none flex-col items-center gap-[8px] rounded-[13px] p-[13px] sm:w-[104px];
+    background: var(--sf-surface-white); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card);
   }
   .tool-item img { @apply h-8 w-auto max-w-full object-contain sm:h-10; }
   .tool-item span { @apply text-center text-xs font-medium leading-[14px] text-on-surface; }
@@ -317,15 +403,17 @@
     .timeline-item:nth-child(even) { padding-left: calc(50% + 40px); text-align: left; }
   }
   .timeline-dot {
-    @apply absolute left-1 top-0 z-[1] flex h-8 w-8 items-center justify-center rounded-full border-[3px] border-background bg-primary font-manrope text-xs font-bold text-on-primary md:left-1/2 md:-translate-x-1/2;
+    background: var(--sf-surface-solid);
+    @apply absolute left-1 top-0 z-[1] flex h-[34px] w-[34px] items-center justify-center rounded-full border-[3px] border-background font-sans text-xs font-bold text-on-primary md:left-1/2 md:-translate-x-1/2;
     box-shadow: 0 0 0 2px theme("colors.primary-bright");
     font-variant-numeric: tabular-nums;
   }
   .timeline-dot.is-final { @apply bg-secondary text-on-secondary; }
   .timeline-card {
-    @apply inline-block w-full rounded-xl border border-outline-variant bg-white p-5 transition-all hover:border-primary/40 hover:shadow-md md:max-w-[90%] md:p-6;
+    @apply inline-block w-full rounded-[21px] p-[21px] md:max-w-[90%] md:p-[34px];
+    background: var(--sf-surface-light); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card);
   }
-  .chip { @apply rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary; }
+  .chip { @apply whitespace-nowrap rounded-full px-[13px] pb-[6px] pt-[4px] font-semibold text-on-background; background: var(--sf-surface-white); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card); }
 
   /* Kartu hak klien */
   .hak-card {
@@ -336,16 +424,19 @@
   /* Harga layanan */
   .price-from {
     @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1 text-[13px] font-bold text-white;
-    background: linear-gradient(135deg, theme("colors.primary"), theme("colors.primary-deep"));
+    background: var(--sf-surface-solid);
     font-variant-numeric: tabular-nums;
   }
   .service-card {
-    @apply flex flex-col gap-4 rounded-xl border border-outline-variant bg-white p-5 transition-all hover:border-primary/40 hover:shadow-md;
+    @apply flex flex-col gap-[13px] rounded-[21px] p-[21px] md:p-[34px];
+    background: var(--sf-surface-light); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card);
+    transition: transform .2s ease, box-shadow .2s ease;
   }
-  .icon-tile { @apply flex h-10 w-10 p-2.5 flex-shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary; }
+  .service-card:hover { transform: translateY(-2px); box-shadow: 0 21px 34px rgb(46 110 226 / 0.24), 0 0 0 1px rgb(46 110 226 / 0.2); }
+  .icon-tile { @apply flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-[13px] p-2.5 text-primary-deep; background: var(--sf-surface-white); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card); }
 
   /* FAQ dengan <details> bawaan: jalan tanpa JS dan ramah pembaca layar */
-  .faq-item { @apply overflow-hidden rounded-xl border border-outline-variant bg-white transition-colors hover:border-primary/40; }
+  .faq-item { @apply overflow-hidden rounded-[13px]; background: var(--sf-surface-white); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card); }
   .faq-item summary {
     @apply flex w-full cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left;
   }
@@ -362,15 +453,18 @@
   }
 
   /* Footer */
-  .site-footer { @apply border-t border-outline-variant bg-surface-container-low; }
-  .footer-heading { @apply font-manrope text-sm font-bold text-on-background; }
-  .footer-text { @apply font-manrope text-xs leading-relaxed text-on-surface-variant md:text-sm; }
+  .site-footer { @apply border-t border-primary/[0.12] bg-transparent; }
+  .footer-heading { @apply font-sans text-sm font-bold text-on-background; }
+  .footer-text { @apply font-sans text-xs leading-relaxed text-on-surface-variant md:text-sm; }
   .footer-contact {
-    @apply flex items-center gap-3 rounded-xl border border-outline-variant bg-white p-3 no-underline transition-all hover:border-primary/40 hover:shadow-md;
+    @apply flex items-center gap-[13px] rounded-[13px] p-[13px] no-underline;
+    background: var(--sf-surface-white); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card);
+    transition: transform .15s ease, box-shadow .15s ease;
   }
   .footer-contact-icon { @apply flex h-10 w-10 flex-none items-center justify-center rounded-full; }
-  .footer-contact-label { @apply block font-manrope text-sm font-bold text-on-background; }
-  .footer-contact-value { @apply block text-sm text-primary; overflow-wrap: anywhere; }
+  .footer-contact-label { @apply block font-sans text-sm font-bold text-on-background; }
+  .footer-contact-value { @apply block text-sm text-primary-deep; overflow-wrap: anywhere; }
+  .footer-contact:hover { transform: translateY(-2px); box-shadow: 0 21px 34px rgb(46 110 226 / 0.24), 0 0 0 1px rgb(46 110 226 / 0.2); }
 }
 
 /* ───────────── Panel bertumpuk beranda ─────────────
@@ -389,9 +483,24 @@
     box-shadow: 0 -18px 40px -20px rgb(11 20 36 / 0.35);
     overflow: clip;
   }
-  .panel-inner { @apply mx-auto max-w-7xl px-4 pb-16 pt-14 md:px-8 md:pb-20 md:pt-16; }
-  .why-inner { @apply w-full pb-14 pt-12 md:pb-16 md:pt-12; }
-  .tools-inner { @apply pb-20 pt-10 md:pb-24 md:pt-12; }
+  /* Panel terang yang naik menutupi hero terang: permukaan polos + tepi atas putih + bayangan biru */
+  .panel-light {
+    background: linear-gradient(to bottom, #FFFFFF 0%, theme("colors.background") 240px);
+  }
+  /* Panel biru solid (permukaan "solid blue" di panduan): kontras dengan panel terang sebelumnya */
+  .panel-blue {
+    background:
+      radial-gradient(70% 90% at 0% 0%, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0) 60%),
+      radial-gradient(60% 80% at 100% 100%, rgb(252 176 64 / 0.12) 0%, rgb(252 176 64 / 0) 60%),
+      linear-gradient(135deg, #2966D8 0%, #255FCF 50%, #2156C2 100%);
+  }
+  .stack-panel + .panel-light {
+    box-shadow: 0 -21px 55px -13px rgb(46 110 226 / 0.42), inset 0 1.5px 0 #fff;
+  }
+  .panel-inner { @apply mx-auto max-w-7xl px-4 pb-[55px] pt-[55px] md:px-8 md:pb-[89px] md:pt-[89px]; }
+  .why-inner { @apply w-full pb-[55px] pt-[55px] md:pb-[89px] md:pt-[89px]; }
+  /* +34px: panel berikutnya menutupi 32–40px bagian bawah panel ini */
+  .tools-inner { @apply pb-[89px] pt-[55px] md:pb-[123px] md:pt-[89px]; }
   .stack-panel::after {
     content: "";
     position: absolute; inset: 0; z-index: 5;
@@ -462,17 +571,17 @@
 /* ───────────── Halaman Guidelines ───────────── */
 @layer components {
   .btn-ghost-dark {
-    @apply inline-flex items-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 font-manrope text-sm font-semibold text-white no-underline transition-colors hover:bg-white/10;
+    @apply inline-flex items-center justify-center gap-[13px] rounded-full border-[1.5px] border-white/40 px-[34px] py-[13px] font-sans text-base font-bold leading-[1.3] text-white no-underline transition-colors hover:bg-white/10;
   }
-  .gl-hero .hero-title { @apply mb-3; font-size: clamp(34px, 4.4vw, 52px); }
+  .gl-hero .hero-title { @apply mb-3; font-size: clamp(48px, 6vw, 80px); }
 
-  .gl-layout { @apply mx-auto grid max-w-6xl gap-8 px-4 py-10 md:px-8 md:py-14 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12; }
+  .gl-layout { @apply mx-auto grid max-w-6xl gap-[34px] px-4 py-[34px] md:px-8 md:py-[55px] lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-[55px]; }
   .gl-content { @apply min-w-0; }
 
   /* Daftar isi: menempel di samping (desktop) atau di atas (HP) */
   .gl-toc { @apply sticky top-16 z-30 self-start md:top-20 lg:top-24; }
-  .gl-toc details { @apply rounded-xl border border-outline-variant bg-white/95 px-4 py-3 shadow-sm backdrop-blur lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none; }
-  .gl-toc summary { @apply cursor-pointer font-manrope text-sm font-bold text-on-background lg:mb-3 lg:cursor-default; }
+  .gl-toc details { @apply rounded-[13px] border border-primary/[0.12] bg-background/90 px-4 py-3 shadow-sm backdrop-blur lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none; }
+  .gl-toc summary { @apply cursor-pointer font-sans text-sm font-bold text-on-background lg:mb-3 lg:cursor-default; }
   .gl-toc ul ul { @apply mb-1; }
   .gl-toc a { @apply block border-l-2 border-outline-variant py-1.5 pl-3 text-sm text-on-surface-variant no-underline transition-colors hover:text-primary; }
   .gl-toc .toc-l2 { @apply mt-1 font-semibold; }
@@ -481,20 +590,20 @@
   .js .gl-toc #toc-links > li:not(.is-open) ul { display: none; }
   @media (min-width: 1024px) { .gl-toc #toc-links { max-height: calc(100vh - 9rem); overflow: auto; } }
 
-  .gl-bab { @apply mb-12 md:mb-16; }
+  .gl-bab { @apply mb-[55px] md:mb-[89px]; }
   .gl-bab:last-child { @apply mb-0; }
-  .gl-h2 { @apply mb-5 flex scroll-mt-28 items-center gap-3 font-manrope text-[24px] font-bold text-on-background md:text-[30px]; }
+  .gl-h2 { @apply mb-[21px] flex scroll-mt-28 items-center gap-3 font-display text-[36px] text-primary-deep md:text-[55px]; }
   .gl-h2::before { content: ""; @apply h-7 w-1.5 flex-shrink-0 rounded-full bg-tertiary md:h-8; }
-  .gl-h3 { @apply mb-3 scroll-mt-28 font-manrope text-lg font-bold text-primary-deep; }
+  .gl-h3 { @apply mb-3 scroll-mt-28 font-sans text-lg font-bold text-primary-deep; }
   .gl-card {
-    @apply mb-4 rounded-2xl border border-outline-variant/70 bg-white p-5 md:p-7;
-    box-shadow: 0 1px 2px rgb(13 40 90 / 0.05), 0 12px 28px -18px rgb(13 40 90 / 0.3);
+    @apply mb-[21px] rounded-[21px] p-[21px] md:p-[34px];
+    background: var(--sf-surface-light); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card);
   }
-  .gl-grid-2 { @apply mb-4 grid gap-4 md:grid-cols-2; }
+  .gl-grid-2 { @apply mb-[21px] grid gap-[21px] md:grid-cols-2; }
   .gl-grid-2 > .gl-card { @apply mb-0; }
   .gl-list { @apply space-y-2 text-sm leading-relaxed text-on-surface-variant md:text-[15px]; }
   .gl-list li { @apply relative pl-6; text-wrap: pretty; }
-  .gl-list li::before { content: ""; @apply absolute left-1 top-[0.6em] h-2 w-2 rounded-full bg-primary-bright; }
+  .gl-list li::before { content: ""; @apply absolute left-1 top-[0.6em] h-2 w-2 rounded-full bg-primary; }
   .gl-note { @apply mt-6 flex gap-3 border-t border-outline-variant pt-4 text-sm leading-relaxed text-on-surface-variant; }
   .gl-note .material-symbols-outlined { @apply mt-0.5 flex-none text-[20px] text-primary; }
   .gl-note ul { @apply space-y-1; }
@@ -507,13 +616,13 @@
   .alur-ket .is-statify::before { @apply border-secondary; }
   .alur { @apply m-0 grid list-none grid-cols-3 gap-x-0 gap-y-14 p-0 pb-24 pt-2; }
   .alur-step { @apply relative px-5 text-center text-[13px] leading-snug text-on-surface-variant; }
-  .alur-step b { @apply mb-1 mt-3 block font-manrope text-[15px] font-bold text-on-background; }
+  .alur-step b { @apply mb-1 mt-3 block font-sans text-[15px] font-bold text-on-background; }
   .alur-step:nth-child(4) { grid-area: 2 / 3; }
   .alur-step:nth-child(5) { grid-area: 2 / 2; }
   .alur-step:nth-child(6) { grid-area: 2 / 1; }
   .alur-node {
-    @apply relative z-[1] mx-auto flex h-[84px] w-[84px] items-center justify-center rounded-2xl border-[3px] bg-white text-on-background transition-all duration-300;
-    box-shadow: 0 1px 2px rgb(13 40 90 / 0.06), 0 12px 24px -14px rgb(13 40 90 / 0.35);
+    @apply relative z-[1] mx-auto flex h-[84px] w-[84px] items-center justify-center rounded-[21px] border-[3px] text-on-background transition-all duration-300;
+    background: var(--sf-surface-white); box-shadow: var(--sf-shadow-card);
   }
   .alur-node svg { @apply h-8 w-8; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .alur-node i { @apply absolute left-2 top-1 text-xs font-bold not-italic text-on-surface-variant; font-variant-numeric: tabular-nums; }
@@ -545,7 +654,7 @@
   }
 
   /* Pencarian tarif */
-  .cari { @apply relative flex items-stretch gap-1 rounded-full border border-outline-variant bg-white p-1 shadow-sm transition-colors; }
+  .cari { @apply relative flex items-stretch gap-1 rounded-full border-[1.5px] border-primary/25 bg-white p-1 transition-colors; }
   .cari.buka { @apply bg-surface-container-low; }
   .cari-seg { @apply block min-w-0 flex-1 cursor-pointer rounded-full border-0 bg-transparent px-5 py-2 text-left text-on-background; font: inherit; }
   .cari-seg.aktif { @apply bg-white shadow-md; }
@@ -554,10 +663,10 @@
   .cari-seg input { @apply block w-full border-0 bg-transparent p-0 text-sm outline-none placeholder:text-on-surface-variant; }
   .cari-seg input:focus-visible { outline: none; }
   .cari-seg span { @apply block truncate text-sm text-on-surface-variant; }
-  .cari-tombol { @apply flex h-12 min-w-12 items-center justify-center gap-2 self-center rounded-full border-0 bg-primary px-4 font-manrope text-sm font-bold text-white transition-colors hover:bg-primary-deep; }
+  .cari-tombol { @apply flex h-12 min-w-12 items-center justify-center gap-2 self-center rounded-full border-0 px-4 font-sans text-sm font-bold text-white; background: var(--sf-surface-solid); box-shadow: var(--sf-shadow-solid); }
   .cari-label { display: none; }
   .cari.buka .cari-label { display: inline; }
-  .cari-panel { @apply absolute inset-x-0 z-40 overflow-hidden rounded-2xl bg-white py-3 shadow-xl ring-1 ring-outline-variant; top: calc(100% + 10px); }
+  .cari-panel { @apply absolute inset-x-0 z-40 overflow-hidden rounded-[21px] bg-white py-3 shadow-xl ring-1 ring-outline-variant; top: calc(100% + 10px); }
   .cari-opsi { @apply max-h-[300px] overflow-auto px-3; }
   .cari-opsi p { @apply m-0 px-3 py-2.5 text-sm text-on-surface-variant; }
   .cari-opsi button { @apply flex w-full cursor-pointer justify-between gap-3 rounded-xl border-0 bg-transparent px-3 py-2.5 text-left text-sm text-on-background transition-colors hover:bg-secondary-wash; }
@@ -571,20 +680,20 @@
   /* Sorot kategori yang dituju dari tombol "Detail" di halaman Layanan */
   .price-group:target { animation: target-flash 2.4s ease-out; }
   @keyframes target-flash { 0%, 40% { background: theme("colors.secondary-wash"); box-shadow: 0 0 0 8px theme("colors.secondary-wash"); } 100% { background: transparent; box-shadow: 0 0 0 8px transparent; } }
-  .price-cat { @apply sticky top-16 z-[1] border-b-2 border-primary bg-white py-2 text-xs font-bold uppercase tracking-wide text-primary md:top-20 lg:static; }
-  .price-row { @apply flex items-baseline justify-between gap-4 rounded-md border-b border-outline-variant px-2 py-1.5 text-sm text-on-background transition-colors hover:bg-secondary-wash; }
-  .price-value { @apply whitespace-nowrap font-semibold; font-variant-numeric: tabular-nums; }
+  .price-cat { @apply sticky top-16 z-[1] border-b-2 border-primary bg-[#EEF4FF] px-2 py-2 text-[13px] font-bold uppercase tracking-wide text-primary-deep md:top-20 lg:static; }
+  .price-row { @apply flex items-baseline justify-between gap-4 rounded-md border-b-[1.5px] border-ink/[0.12] px-2 py-1.5 text-sm text-on-background transition-colors hover:bg-secondary-wash; }
+  .price-value { @apply whitespace-nowrap font-bold; font-variant-numeric: tabular-nums; }
 
   /* Kalkulator */
   .calc { @apply mt-5 grid gap-4 md:grid-cols-2; }
   .calc label { @apply mb-1.5 block text-sm font-semibold text-on-background; }
-  .gl-input { @apply w-full rounded-xl border border-outline-variant bg-white px-3.5 py-2.5 text-sm text-on-background transition-colors focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15; }
-  .calc-result { @apply rounded-xl bg-primary-soft p-4 text-sm text-on-surface-variant md:col-span-2; }
-  .calc-result output { @apply my-1 block font-manrope text-[28px] font-extrabold leading-tight text-primary; font-variant-numeric: tabular-nums; }
+  .gl-input { @apply w-full rounded-[13px] border-[1.5px] border-primary/25 bg-white px-[21px] py-[13px] text-base text-on-background transition-colors focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15; }
+  .calc-result { @apply rounded-[21px] p-[21px] text-sm text-white md:col-span-2; background: var(--sf-surface-solid); border: 1.5px solid rgb(255 255 255 / 0.45); box-shadow: var(--sf-shadow-solid); }
+  .calc-result output { @apply my-1 block font-sans text-[34px] font-bold leading-tight text-white; font-variant-numeric: tabular-nums; }
   .calc-result small { @apply block text-xs; }
 
   /* FAQ */
-  .gl-faq-group { @apply mb-3 mt-8 scroll-mt-28 font-manrope text-base font-bold text-primary-deep first:mt-0; }
+  .gl-faq-group { @apply mb-3 mt-8 scroll-mt-28 font-sans text-base font-bold text-primary-deep first:mt-0; }
   .faq-body { @apply max-w-prose px-5 pb-5 text-sm leading-relaxed text-on-surface-variant; }
   .faq-body p { @apply mb-2; }
   .faq-body ul { @apply mb-2 list-disc space-y-1 pl-5; }
@@ -603,7 +712,8 @@
   .diag-close .material-symbols-outlined { @apply text-[28px]; }
   .diag-progress { @apply relative h-4 flex-1 overflow-hidden rounded-full bg-surface-container; }
   .diag-progress-fill {
-    @apply absolute inset-y-0 left-0 rounded-full bg-primary-bright;
+    @apply absolute inset-y-0 left-0 rounded-full;
+    background: var(--sf-surface-solid);
     width: 0; transition: width .5s cubic-bezier(.16,1,.3,1);
     box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12);
   }
@@ -615,7 +725,7 @@
     .diag-step.is-entering { animation: diag-in .4s cubic-bezier(.16,1,.3,1); }
     @keyframes diag-in { from { opacity: 0; transform: translateX(24px); } }
   }
-  .diag-title { @apply mb-6 font-manrope text-[24px] font-extrabold leading-tight text-on-background md:text-[30px]; text-wrap: balance; }
+  .diag-title { @apply mb-6 font-sans text-[24px] font-extrabold leading-tight text-on-background md:text-[30px]; text-wrap: balance; }
   .diag-lead { @apply mx-auto max-w-md text-base leading-relaxed text-on-surface-variant; }
 
   /* Avatar "berbicara" */
@@ -628,15 +738,17 @@
   .diag-options { @apply m-0 grid gap-3 border-0 p-0; }
   .diag-options.is-grid { @apply sm:grid-cols-2; }
   .diag-option {
-    @apply flex cursor-pointer items-center gap-4 rounded-2xl border-2 border-b-4 border-outline-variant bg-white px-4 py-3.5 transition-colors hover:bg-surface-container-low;
+    @apply flex cursor-pointer items-center gap-[13px] rounded-[21px] border-2 border-white px-[21px] py-[13px] transition-transform;
+    background: var(--sf-surface-white); box-shadow: var(--sf-shadow-card);
   }
-  .diag-option:active { @apply border-b-2; transform: translateY(2px); }
+  .diag-option:hover { transform: translateY(-2px); }
+  .diag-option:active { transform: translateY(0); }
   .diag-option input, .diag-paket input { @apply sr-only; }
-  .diag-option:has(input:checked), .diag-paket:has(input:checked) { @apply border-primary-bright bg-primary-soft; }
+  .diag-option:has(input:checked), .diag-paket:has(input:checked) { @apply border-primary; background: var(--sf-surface-light); }
   .diag-option:has(input:focus-visible), .diag-paket:has(input:focus-visible) { outline: 2px solid theme("colors.primary"); outline-offset: 3px; }
-  .diag-option-icon { @apply flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-primary-soft text-primary; }
-  .diag-option:has(input:checked) .diag-option-icon { @apply bg-primary-bright text-white; }
-  .diag-option-text b { @apply block font-manrope text-[15px] font-bold leading-snug text-on-background; }
+  .diag-option-icon { @apply flex h-11 w-11 flex-none items-center justify-center rounded-[13px] bg-primary-soft text-primary-deep; }
+  .diag-option:has(input:checked) .diag-option-icon { @apply text-white; background: var(--sf-surface-solid); }
+  .diag-option-text b { @apply block font-sans text-[15px] font-bold leading-snug text-on-background; }
   .diag-option-text small { @apply mt-0.5 block text-[13px] leading-snug text-on-surface-variant; }
   .diag-option.is-compact { @apply mt-3; }
 
@@ -644,30 +756,33 @@
   .diag-other { @apply mt-4; }
   .diag-other[hidden] { display: none; }
   .diag-methods { @apply m-0 border-0 p-0; }
-  .diag-group { @apply mb-2 mt-5 text-xs font-bold uppercase tracking-wide text-primary first:mt-0; }
+  .diag-group { @apply mb-2 mt-5 text-[13px] font-bold uppercase tracking-wide text-primary-deep first:mt-0; }
   .diag-checks { @apply grid gap-2 sm:grid-cols-2; }
   .diag-check {
-    @apply flex cursor-pointer items-center gap-3 rounded-xl border-2 border-b-[3px] border-outline-variant bg-white px-3 py-2.5 text-sm transition-colors hover:bg-surface-container-low;
+    @apply flex cursor-pointer items-center gap-3 rounded-[13px] border-2 border-white px-[13px] py-2.5 text-sm;
+    background: var(--sf-surface-white); box-shadow: var(--sf-shadow-card);
   }
   .diag-check input { @apply sr-only; }
   .diag-check-box { @apply flex h-5 w-5 flex-none items-center justify-center rounded-md border-2 border-outline bg-white text-transparent transition-colors; }
   .diag-check-box .material-symbols-outlined { @apply text-[16px]; }
   .diag-check-name { @apply min-w-0 flex-1 font-medium leading-snug text-on-background; }
   .diag-check-price { @apply flex-none text-[13px] font-semibold text-on-surface-variant; font-variant-numeric: tabular-nums; }
-  .diag-check:has(input:checked) { @apply border-primary-bright bg-primary-soft; }
+  .diag-check:has(input:checked) { @apply border-primary; background: var(--sf-surface-light); }
   .diag-check:has(input:checked) .diag-check-box { @apply border-primary bg-primary text-white; }
-  .diag-check:has(input:checked) .diag-check-price { @apply text-primary; }
+  .diag-check:has(input:checked) .diag-check-price { @apply text-primary-deep; }
+  .diag-paket:has(input:checked) .diag-paket-price { @apply text-primary-deep; }
   .diag-check:has(input:focus-visible) { outline: 2px solid theme("colors.primary"); outline-offset: 2px; }
 
   /* Pilihan paket Basic vs Deluxe */
   .diag-pakets { @apply m-0 grid gap-3 border-0 p-0 sm:grid-cols-2; }
-  .diag-paket { @apply flex cursor-pointer flex-col rounded-2xl border-2 border-b-4 border-outline-variant bg-white p-4 transition-colors hover:bg-surface-container-low md:p-5; }
-  .diag-paket:active { @apply border-b-2; transform: translateY(2px); }
-  .diag-paket.is-featured { @apply border-primary/40; }
+  .diag-paket { @apply flex cursor-pointer flex-col rounded-[21px] border-2 border-white p-[21px] transition-transform md:p-[34px]; background: var(--sf-surface-white); box-shadow: var(--sf-shadow-card); }
+  .diag-paket:hover { transform: translateY(-2px); }
+  .diag-paket:active { transform: translateY(0); }
+  .diag-paket.is-featured { box-shadow: var(--sf-shadow-card), 0 0 0 3px rgb(252 176 64 / 0.6); }
   .diag-paket-head { @apply mb-3 block border-b border-outline-variant pb-3; }
-  .diag-paket-head b { @apply block font-manrope text-xl font-extrabold text-on-background; }
+  .diag-paket-head b { @apply block font-sans text-xl font-extrabold text-on-background; }
   .diag-paket-head small { @apply block text-[13px] text-on-surface-variant; }
-  .diag-paket-price { @apply mt-2 block font-manrope text-base font-extrabold text-primary; font-variant-numeric: tabular-nums; }
+  .diag-paket-price { @apply mt-2 block font-sans text-base font-bold text-primary-deep; font-variant-numeric: tabular-nums; }
   .diag-paket-calc { @apply mt-0.5 block text-xs text-on-surface-variant; }
   .diag-paket ul { @apply space-y-1.5 text-[13px] leading-snug; }
   .diag-paket li { @apply flex items-start gap-2; }
@@ -687,7 +802,7 @@
   .diag-field-err[hidden] { display: none; }
   .diag-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .diag-field input, .diag-field textarea {
-    @apply block w-full rounded-2xl border-2 border-outline-variant bg-surface-container-low px-4 py-3 text-base text-on-background transition-colors placeholder:text-on-surface-variant focus:border-primary-bright focus:bg-white focus:outline-none;
+    @apply block w-full rounded-[13px] border-[1.5px] border-primary/25 bg-white px-[21px] py-[13px] text-base text-on-background transition-shadow placeholder:text-on-surface-variant focus:border-primary focus:outline-none;
   }
 
   /* Pembuka & hasil */
@@ -696,7 +811,7 @@
   .diag-intro { @apply flex min-h-full flex-col items-center justify-center pb-6; }
   .diag-avatar-lg { @apply mx-auto h-36 w-36 rounded-full object-cover ring-4 ring-primary-soft md:h-40 md:w-40; }
   .diag-bubble-lg {
-    @apply relative mx-auto mb-7 max-w-md rounded-2xl border-2 border-outline-variant bg-white px-6 py-4 font-manrope text-lg font-bold leading-snug text-on-background md:text-xl;
+    @apply relative mx-auto mb-7 max-w-md rounded-2xl border-2 border-outline-variant bg-white px-6 py-4 font-sans text-lg font-bold leading-snug text-on-background md:text-xl;
     text-wrap: balance;
   }
   .diag-bubble-lg::after { content: ""; @apply absolute -bottom-[9px] left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-b-2 border-r-2 border-outline-variant bg-white; }
@@ -706,17 +821,17 @@
   }
 
   /* Cek jawaban */
-  .diag-review { @apply divide-y divide-outline-variant rounded-2xl border-2 border-b-4 border-outline-variant; }
+  .diag-review { @apply divide-y divide-ink/[0.12] rounded-[21px] px-[13px]; background: var(--sf-surface-white); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card); }
   .diag-review li { @apply flex items-center justify-between gap-4 px-4 py-3; }
   .diag-review span { @apply block text-xs font-semibold uppercase tracking-wide text-on-surface-variant; }
   .diag-review b { @apply mt-0.5 block text-[15px] font-semibold text-on-background; overflow-wrap: anywhere; }
-  .diag-edit { @apply flex-none rounded-xl border-2 border-outline-variant bg-white px-3.5 py-1.5 font-manrope text-sm font-bold text-primary transition-colors hover:bg-primary-soft; }
+  .diag-edit { @apply flex-none rounded-full px-[21px] py-1.5 font-sans text-sm font-bold text-primary-deep; background: var(--sf-surface-white); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card); }
   .diag-result-icon { @apply mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft text-primary; }
   .diag-result-icon .material-symbols-outlined { @apply text-[36px]; }
-  .diag-estimate { @apply mx-auto mt-6 max-w-md rounded-2xl bg-primary-soft px-5 py-4 text-sm text-on-surface-variant; }
-  .diag-estimate small { @apply block text-xs font-semibold uppercase tracking-wide text-primary; }
-  .diag-estimate b { @apply my-1 block font-manrope text-[26px] font-extrabold leading-tight text-primary; font-variant-numeric: tabular-nums; }
-  .diag-summary { @apply mx-auto mt-5 max-w-md divide-y divide-outline-variant rounded-2xl border-2 border-outline-variant text-left text-sm; }
+  .diag-estimate { @apply mx-auto mt-6 max-w-md rounded-[21px] px-[21px] py-[21px] text-sm text-white; background: var(--sf-surface-solid); border: 1.5px solid rgb(255 255 255 / 0.45); box-shadow: var(--sf-shadow-solid); }
+  .diag-estimate small { @apply block text-xs font-semibold uppercase tracking-wide text-white; }
+  .diag-estimate b { @apply my-1 block font-sans text-[34px] font-bold leading-tight text-white; font-variant-numeric: tabular-nums; }
+  .diag-summary { @apply mx-auto mt-5 max-w-md divide-y divide-ink/[0.12] rounded-[21px] text-left text-sm; background: var(--sf-surface-white); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card); }
   .diag-summary div { @apply flex justify-between gap-4 px-4 py-2.5; }
   .diag-summary dt { @apply text-on-surface-variant; }
   .diag-summary dd { @apply text-right font-semibold text-on-background; }
@@ -731,17 +846,20 @@
   .diag-bottom { @apply flex-none border-t-2 border-surface-container bg-white; }
   .diag-bottom-inner { @apply mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-4 md:py-5; }
   .diag-btn {
-    @apply ml-auto inline-flex min-w-[140px] items-center justify-center gap-2 rounded-2xl border-0 bg-primary px-6 py-3.5 font-manrope text-[15px] font-extrabold text-white transition-transform;
-    box-shadow: 0 4px 0 theme("colors.primary-night");
+    @apply ml-auto inline-flex min-w-[140px] items-center justify-center gap-2 rounded-full px-[34px] py-[13px] font-sans text-base font-bold leading-[1.3] text-white;
+    background: var(--sf-surface-solid); border: 1.5px solid rgb(255 255 255 / 0.45); box-shadow: var(--sf-shadow-solid);
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
   }
-  .diag-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
-  .diag-btn:disabled { @apply cursor-not-allowed bg-surface-container text-on-surface-variant; box-shadow: 0 4px 0 theme("colors.outline-variant"); }
-  .diag-btn.is-ghost { @apply ml-0 border-2 border-outline-variant bg-white text-on-surface-variant; box-shadow: 0 4px 0 theme("colors.outline-variant"); }
+  .diag-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+  .diag-btn:active:not(:disabled) { transform: translateY(0); }
+  .diag-btn:disabled { @apply cursor-not-allowed text-on-surface-variant; background: theme("colors.surface-container"); border-color: transparent; box-shadow: none; }
+  .diag-btn.is-ghost { @apply ml-0 text-primary-deep; background: var(--sf-surface-white); border: 1.5px solid #fff; box-shadow: var(--sf-shadow-card); }
   .diag-btn[hidden] { display: none; }
   .diag-btn.is-wide { @apply w-full sm:ml-auto sm:w-auto sm:min-w-[200px]; }
 
   .diag-toast {
-    @apply fixed bottom-6 left-1/2 z-[120] w-[min(92vw,460px)] -translate-x-1/2 rounded-2xl bg-ink px-5 py-4 text-center text-sm font-medium text-white shadow-2xl;
+    @apply fixed bottom-6 left-1/2 z-[120] w-[min(92vw,460px)] -translate-x-1/2 rounded-[21px] px-5 py-4 text-center text-sm font-medium text-white shadow-2xl;
+    background: var(--sf-surface-solid); border: 1.5px solid rgb(255 255 255 / 0.45);
   }
 }
 @media (prefers-reduced-motion: reduce) { .diag-progress-fill { transition: none; } .diag-option:active, .diag-paket:active, .diag-btn:active { transform: none; } }
