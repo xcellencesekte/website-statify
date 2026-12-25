@@ -51,6 +51,12 @@
       other: 'Sebutkan analisis yang Anda butuhkan', otherPh: 'Mis. analisis survival, meta-analisis' },
     { id: 'metode', type: 'methods', q: 'Metode apa saja yang Anda perlukan?', say: 'Pilih satu atau lebih. Harga yang tertera adalah harga per analisis.',
       skip: function (a) { return !METODE[a.analisis]; } },
+    { id: 'software', q: 'Perlu software tertentu?', say: 'Kalau dosen atau kantor mewajibkan software tertentu, pilih di sini.',
+      options: [['bebas', 'Bebas, ikut rekomendasi konsultan', 'task_alt'], ['spss', 'SPSS', 'analytics'],
+                ['r', 'R / RStudio', 'code'], ['python', 'Python', 'smart_toy'], ['smartpls', 'SmartPLS / AMOS', 'hub'],
+                ['excel', 'Microsoft Excel', 'description'], ['eviews', 'EViews / Stata', 'timeline'],
+                ['lainnya', 'Lainnya', 'more_horiz']],
+      other: 'Sebutkan software yang Anda perlukan', otherPh: 'Mis. Minitab, SAS, MATLAB' },
     { id: 'paket', type: 'paket', q: 'Paket mana yang Anda perlukan?', say: 'Basic untuk konsultasi, Deluxe kalau analisisnya kami kerjakan.' },
     { id: 'tenggat', q: 'Kapan hasilnya dibutuhkan?', say: 'Pengerjaan normal 5 hari kerja.', skip: function (a) { return a.paket === 'basic'; },
       options: [['normal', '5 hari kerja atau lebih', 'event_available', 'Tarif normal'],
@@ -186,6 +192,7 @@
     var rows = [['Keperluan', label('tujuan', answers.tujuan), 'tujuan'], ['Kondisi data', label('data', answers.data), 'data'],
                 ['Analisis', label('analisis', answers.analisis), 'analisis']];
     if (METODE[answers.analisis] && metodeTerpilih().length) rows.push(['Metode', metodeTerpilih().join(', '), 'metode']);
+    rows.push(['Software', label('software', answers.software), 'software']);
     rows.push(['Paket', label('paket', answers.paket), 'paket']);
     if (answers.tenggat && answers.paket !== 'basic') rows.push(['Tenggat', label('tenggat', answers.tenggat), 'tenggat']);
     if (lengkap) {
@@ -321,6 +328,7 @@
       nama: (answers.nama || '').trim(), hp: (answers.hp || '').trim(), instansi: (answers.instansi || '').trim(),
       keperluan: label('tujuan', answers.tujuan), data: label('data', answers.data),
       analisis: label('analisis', answers.analisis), metode: METODE[answers.analisis] ? metodeTerpilih().join(', ') : '',
+      software: label('software', answers.software),
       paket: label('paket', answers.paket), tenggat: answers.paket === 'basic' ? '' : label('tenggat', answers.tenggat),
       estimasi: estimasi() * 1000, jumlah: METODE[answers.analisis] ? r.n : '', cerita: (answers.cerita || '').trim(),
       website: honeypot

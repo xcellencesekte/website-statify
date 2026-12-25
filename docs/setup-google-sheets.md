@@ -72,6 +72,7 @@ Selama `data-endpoint` kosong, website tetap berjalan dan hanya mengirim lewat W
 | Estimasi (Rp), Jumlah analisis | Estimasi biaya awal dari website |
 | Cerita singkat | Isian opsional pengunjung |
 | Status | Otomatis "Baru". Ubah manual menjadi "Diproses" atau "Selesai" |
+| Software | Software yang diminta klien (atau "Bebas, ikut rekomendasi konsultan") |
 
 Tips: untuk kolom Status, buat dropdown lewat **Data → Validasi data** berisi Baru, Diproses, Selesai.
 

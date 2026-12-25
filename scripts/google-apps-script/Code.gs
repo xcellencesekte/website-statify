@@ -22,7 +22,7 @@ const ADMIN_WA = '';                          // contoh: '6281234567890' (pisahk
 
 const HEADERS = [
   'Waktu', 'Nama', 'Nomor HP/WhatsApp', 'Instansi/Kampus', 'Keperluan', 'Kondisi data',
-  'Analisis', 'Metode', 'Paket', 'Tenggat', 'Estimasi (Rp)', 'Jumlah analisis', 'Cerita singkat', 'Status'
+  'Analisis', 'Metode', 'Paket', 'Tenggat', 'Estimasi (Rp)', 'Jumlah analisis', 'Cerita singkat', 'Status', 'Software'
 ];
 
 /** Menerima order dari website (dikirim sebagai JSON dalam text/plain). */
@@ -48,7 +48,7 @@ function doPost(e) {
       new Date(), nama, "'" + hp, instansi,
       clean_(d.keperluan, 120), clean_(d.data, 80), clean_(d.analisis, 160), clean_(d.metode, 500),
       clean_(d.paket, 40), clean_(d.tenggat, 60),
-      Number(d.estimasi) || '', Number(d.jumlah) || '', clean_(d.cerita, 400), 'Baru'
+      Number(d.estimasi) || '', Number(d.jumlah) || '', clean_(d.cerita, 400), 'Baru', clean_(d.software, 80)
     ];
 
     const lock = LockService.getScriptLock();
@@ -94,17 +94,20 @@ function sheet_() {
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#EBF3FF');
     sh.setFrozenRows(1);
     sh.getRange('A:A').setNumberFormat('dd/MM/yyyy HH:mm');
+  } else if (sh.getLastColumn() < HEADERS.length) {
+    // Sheet lama: tambahkan judul kolom baru (mis. Software) tanpa mengubah data yang sudah ada.
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#EBF3FF');
   }
   return sh;
 }
 
 function kirimEmail_(row, hp) {
-  const [waktu, nama, , instansi, keperluan, data, analisis, metode, paket, tenggat, estimasi, jumlah, cerita] = row;
+  const [waktu, nama, , instansi, keperluan, data, analisis, metode, paket, tenggat, estimasi, jumlah, cerita, , software] = row;
   const wa = waKlien_(hp);
 
   const baris = [
     ['Nama', nama], ['Nomor HP/WhatsApp', hp], ['Instansi/Kampus', instansi], ['Keperluan', keperluan],
-    ['Kondisi data', data], ['Analisis', analisis], ['Metode', metode], ['Paket', paket], ['Tenggat', tenggat],
+    ['Kondisi data', data], ['Analisis', analisis], ['Metode', metode], ['Software', software], ['Paket', paket], ['Tenggat', tenggat],
     ['Estimasi', estimasi ? 'Mulai dari Rp' + Number(estimasi).toLocaleString('id-ID') + (jumlah ? ' (' + jumlah + ' analisis)' : '') : '-'],
     ['Cerita singkat', cerita || '-']
   ].filter(function (r) { return r[1]; });
@@ -138,7 +141,7 @@ function waKlien_(hp) {
 }
 
 function kirimWhatsApp_(row, hp) {
-  const [, nama, , instansi, keperluan, , analisis, metode, paket, tenggat, estimasi, jumlah] = row;
+  const [, nama, , instansi, keperluan, , analisis, metode, paket, tenggat, estimasi, jumlah, , , software] = row;
   const lines = [
     '*Order baru dari website Statify*',
     '',
@@ -149,6 +152,7 @@ function kirimWhatsApp_(row, hp) {
     'Analisis: ' + (analisis || '-'),
   ];
   if (metode) lines.push('Metode: ' + metode);
+  if (software) lines.push('Software: ' + software);
   lines.push('Paket: ' + (paket || '-'));
   if (tenggat) lines.push('Tenggat: ' + tenggat);
   if (estimasi) lines.push('Estimasi: mulai dari Rp' + Number(estimasi).toLocaleString('id-ID') + (jumlah ? ' (' + jumlah + ' analisis)' : ''));
@@ -158,7 +162,7 @@ function kirimWhatsApp_(row, hp) {
 
 /** Pesan otomatis dari WA Business ke klien: perkenalan + konfirmasi order. */
 function kirimKonfirmasiKlien_(row, hp) {
-  const [, nama, , , keperluan, , analisis, metode, paket, tenggat, estimasi, jumlah] = row;
+  const [, nama, , , keperluan, , analisis, metode, paket, tenggat, estimasi, jumlah, , , software] = row;
   const lines = [
     'Halo Kak ' + nama + ', terima kasih sudah mengisi diagnosis awal di website Statify.',
     '',
@@ -167,6 +171,7 @@ function kirimKonfirmasiKlien_(row, hp) {
     '- Analisis: ' + (analisis || '-')
   ];
   if (metode) lines.push('- Metode: ' + metode);
+  if (software) lines.push('- Software: ' + software);
   lines.push('- Paket: ' + (paket || '-'));
   if (tenggat) lines.push('- Tenggat: ' + tenggat);
   if (estimasi) lines.push('- Estimasi awal: mulai dari Rp' + Number(estimasi).toLocaleString('id-ID') + (jumlah ? ' (' + jumlah + ' analisis)' : ''));
