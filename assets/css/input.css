@@ -229,7 +229,7 @@
   .stat-label { @apply mt-2 text-center text-[13px] font-semibold leading-snug; }
 
   /* Mengapa Memilih Statify */
-  .why-photo { @apply relative aspect-[3/2] overflow-hidden rounded-2xl bg-surface-container-high shadow-xl ring-1 ring-outline-variant; }
+  .why-photo { @apply relative aspect-[3/2] overflow-hidden rounded-2xl bg-surface-container-high shadow-xl ring-1 ring-white/10; }
   .why-features { @apply mt-5 grid gap-3 sm:grid-cols-2; perspective: 900px; }
   .why-feature {
     @apply relative flex items-start gap-3 rounded-2xl border border-outline-variant/70 bg-white px-4 py-3.5;
@@ -391,12 +391,7 @@
   }
   .panel-inner { @apply mx-auto max-w-7xl px-4 pb-16 pt-14 md:px-8 md:pb-20 md:pt-16; }
   .why-inner { @apply w-full pb-14 pt-12 md:pb-16 md:pt-12; }
-  .tools-inner { @apply pb-12 pt-10 md:pb-12 md:pt-12; }
-  /* Tinggi panel = tinggi layar - menu - 1rem, jadi lengkungan panel berikutnya
-     selalu mengintip ±56px (1rem + 2.5rem tumpang tindih) di layar mana pun. */
-  @media (min-width: 768px) {
-    .why-panel { display: flex; flex-direction: column; justify-content: center; min-height: min(calc(100svh - 6rem), 760px); }
-  }
+  .tools-inner { @apply pb-20 pt-10 md:pb-24 md:pt-12; }
   .stack-panel::after {
     content: "";
     position: absolute; inset: 0; z-index: 5;
