@@ -373,7 +373,7 @@
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
   }
-  .marquee-track { @apply flex w-max gap-3 py-2 sm:gap-6; animation: marquee-scroll 28s linear infinite; }
+  .marquee-track { @apply flex w-max gap-3 py-2 sm:gap-6; animation: marquee-scroll 37s linear infinite; }
   .marquee-outer:hover .marquee-track,
   .marquee-outer:focus-within .marquee-track,
   .marquee-outer:active .marquee-track,
@@ -604,6 +604,9 @@
   .gl-list { @apply space-y-2 text-sm leading-relaxed text-on-surface-variant md:text-[15px]; }
   .gl-list li { @apply relative pl-6; text-wrap: pretty; }
   .gl-list li::before { content: ""; @apply absolute left-1 top-[0.6em] h-2 w-2 rounded-full bg-primary; }
+  /* Grid logo software di Guidelines (memakai gaya .tool-item dari beranda) */
+  .gl-alat { @apply my-[21px] grid list-none grid-cols-3 gap-[13px] p-0 sm:grid-cols-4 lg:grid-cols-6; }
+  .gl-alat .tool-item { @apply w-auto; }
   .gl-note { @apply mt-6 flex gap-3 border-t border-outline-variant pt-4 text-sm leading-relaxed text-on-surface-variant; }
   .gl-note .material-symbols-outlined { @apply mt-0.5 flex-none text-[20px] text-primary; }
   .gl-note ul { @apply space-y-1; }

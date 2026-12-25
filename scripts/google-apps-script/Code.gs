@@ -22,7 +22,7 @@ const ADMIN_WA = '';                          // contoh: '6281234567890' (pisahk
 
 const HEADERS = [
   'Waktu', 'Nama', 'Nomor HP/WhatsApp', 'Instansi/Kampus', 'Keperluan', 'Kondisi data',
-  'Analisis', 'Metode', 'Paket', 'Tenggat', 'Estimasi (Rp)', 'Jumlah analisis', 'Cerita singkat', 'Status', 'Software'
+  'Analisis', 'Metode', 'Paket', 'Tenggat', 'Estimasi (Rp)', 'Jumlah analisis', 'Cerita penelitian', 'Status', 'Software', 'Profesi', 'Departemen/Prodi', 'Sudah coba analisis'
 ];
 
 /** Menerima order dari website (dikirim sebagai JSON dalam text/plain). */
@@ -48,7 +48,8 @@ function doPost(e) {
       new Date(), nama, "'" + hp, instansi,
       clean_(d.keperluan, 120), clean_(d.data, 80), clean_(d.analisis, 160), clean_(d.metode, 500),
       clean_(d.paket, 40), clean_(d.tenggat, 60),
-      Number(d.estimasi) || '', Number(d.jumlah) || '', clean_(d.cerita, 400), 'Baru', clean_(d.software, 80)
+      Number(d.estimasi) || '', Number(d.jumlah) || '', clean_(d.cerita, 600), 'Baru', clean_(d.software, 80),
+      clean_(d.profesi, 80), clean_(d.prodi, 80), clean_(d.coba, 200)
     ];
 
     const lock = LockService.getScriptLock();
@@ -102,14 +103,13 @@ function sheet_() {
 }
 
 function kirimEmail_(row, hp) {
-  const [waktu, nama, , instansi, keperluan, data, analisis, metode, paket, tenggat, estimasi, jumlah, cerita, , software] = row;
+  const [waktu, nama, , instansi, keperluan, data, analisis, metode, paket, tenggat, estimasi, jumlah, cerita, , software, profesi, prodi, coba] = row;
   const wa = waKlien_(hp);
 
   const baris = [
-    ['Nama', nama], ['Nomor HP/WhatsApp', hp], ['Instansi/Kampus', instansi], ['Keperluan', keperluan],
-    ['Kondisi data', data], ['Analisis', analisis], ['Metode', metode], ['Software', software], ['Paket', paket], ['Tenggat', tenggat],
+    ['Nama', nama], ['Nomor HP/WhatsApp', hp], ['Profesi', profesi], ['Instansi/Kampus', instansi], ['Departemen/Prodi', prodi],
+    ['Keperluan', keperluan], ['Cerita penelitian', cerita], ['Kondisi data', data], ['Sudah coba analisis', coba], ['Analisis', analisis], ['Metode', metode], ['Software', software], ['Paket', paket], ['Tenggat', tenggat],
     ['Estimasi', estimasi ? 'Mulai dari Rp' + Number(estimasi).toLocaleString('id-ID') + (jumlah ? ' (' + jumlah + ' analisis)' : '') : '-'],
-    ['Cerita singkat', cerita || '-']
   ].filter(function (r) { return r[1]; });
 
   const html =

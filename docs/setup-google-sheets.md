@@ -70,9 +70,11 @@ Selama `data-endpoint` kosong, website tetap berjalan dan hanya mengirim lewat W
 | Keperluan, Kondisi data, Analisis, Metode | Jawaban diagnosis |
 | Paket, Tenggat | Pilihan paket dan tenggat |
 | Estimasi (Rp), Jumlah analisis | Estimasi biaya awal dari website |
-| Cerita singkat | Isian opsional pengunjung |
+| Cerita penelitian | Latar belakang, data, dan tujuan penelitian (wajib diisi) |
 | Status | Otomatis "Baru". Ubah manual menjadi "Diproses" atau "Selesai" |
 | Software | Software yang diminta klien (atau "Bebas, ikut rekomendasi konsultan") |
+| Profesi, Departemen/Prodi | Profesi pengunjung; prodi diisi untuk mahasiswa dan dosen |
+| Sudah coba analisis | Belum / Sudah coba / Sudah ada hasil, beserta ceritanya |
 
 Tips: untuk kolom Status, buat dropdown lewat **Data → Validasi data** berisi Baru, Diproses, Selesai.
 

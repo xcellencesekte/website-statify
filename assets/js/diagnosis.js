@@ -30,15 +30,28 @@
 
   var STEPS = [
     { id: 'intro1', type: 'intro', say: 'Halo! Saya konsultan virtual Statify.', btn: 'Lanjut' },
-    { id: 'intro2', type: 'intro', say: 'Saya akan menanyakan beberapa hal singkat, kurang dari 1 menit. Setelah itu, saya beri rekomendasi layanan dan perkiraan biayanya untuk Anda.', btn: 'Mulai' },
-    { id: 'tujuan', q: 'Untuk keperluan apa analisis Anda?', say: 'Halo! Kita mulai dari sini dulu ya.',
-      options: [['skripsi', 'Skripsi', 'school'], ['tesis', 'Tesis', 'menu_book'], ['disertasi', 'Disertasi', 'history_edu'],
+    { id: 'intro2', type: 'intro', say: 'Saya akan menanyakan beberapa hal singkat, sekitar 2 menit. Setelah itu, saya beri rekomendasi layanan dan perkiraan biayanya untuk Anda.', btn: 'Mulai' },
+    { id: 'profesi', q: 'Apa profesi Anda saat ini?', say: 'Kita mulai dari kenalan dulu ya.',
+      options: [['s1', 'Mahasiswa sarjana', 'school'], ['pasca', 'Mahasiswa pascasarjana', 'history_edu'],
+                ['dosen', 'Dosen atau pengajar', 'menu_book'], ['profesional', 'Profesional', 'business_center'],
+                ['lainnya', 'Lainnya', 'more_horiz']],
+      other: 'Sebutkan profesi Anda', otherPh: 'Mis. peneliti lepas, guru' },
+    { id: 'instansi', type: 'instansi', q: 'Dari instansi mana?', say: 'Supaya konsultan kami paham konteks penelitian Anda.' },
+    { id: 'tujuan', q: 'Untuk keperluan apa analisis Anda?', say: 'Proyeknya untuk apa?',
+      options: [['tugas', 'Tugas kuliah', 'assignment'], ['skripsi', 'Skripsi', 'school'], ['tesis', 'Tesis', 'menu_book'], ['disertasi', 'Disertasi', 'history_edu'],
                 ['riset', 'Riset atau jurnal', 'article'], ['bisnis', 'Bisnis atau instansi', 'business_center'],
                 ['lainnya', 'Lainnya', 'more_horiz']],
-      other: 'Sebutkan keperluan Anda', otherPh: 'Mis. tugas kuliah, laporan magang' },
+      other: 'Sebutkan keperluan Anda', otherPh: 'Mis. laporan magang, lomba' },
+    { id: 'cerita', type: 'cerita', q: 'Jelaskan penelitian Anda', say: 'Ceritakan singkat saja, tidak perlu lengkap.' },
     { id: 'data', q: 'Bagaimana kondisi data Anda?', say: 'Data yang rapi bikin analisis lebih cepat.',
       options: [['siap', 'Data sudah siap dianalisis', 'database'], ['rapikan', 'Data ada, tapi perlu dirapikan', 'cleaning_services', 'Bisa dibantu lewat layanan Data Cleaning'],
                 ['belum', 'Data belum ada', 'assignment', 'Kami bisa bantu rancang survei dan sampling']] },
+    { id: 'coba', q: 'Sudah coba menganalisis datanya?', say: 'Tidak apa-apa kalau belum, kami mulai dari awal.',
+      skip: function (a) { return a.data === 'belum'; },
+      options: [['belum', 'Belum', 'schedule'], ['coba', 'Sudah coba', 'science', 'Tapi belum yakin hasilnya benar'],
+                ['hasil', 'Sudah ada hasil', 'task_alt', 'Perlu dicek atau dijelaskan']],
+      other: 'Ceritakan singkat hasil atau kendalanya', detail: 'Ceritakan singkat hasil atau kendalanya', detailHide: ['belum'],
+      detailPh: { coba: 'Mis. hasil uji asumsi tidak terpenuhi', hasil: 'Mis. sudah ada output SmartPLS, perlu interpretasi' } },
     { id: 'analisis', q: 'Analisis apa yang Anda butuhkan?', say: 'Belum tahu juga tidak apa-apa, nanti kami bantu pilihkan.',
       options: [['uji', 'Uji statistik dan korelasi', 'science', 'Uji T, ANOVA, Chi-Square, dan lainnya', 100],
                 ['regresi', 'Regresi', 'trending_up', 'Linear, logistik, data panel', 200],
@@ -62,7 +75,7 @@
       options: [['normal', '5 hari kerja atau lebih', 'event_available', 'Tarif normal'],
                 ['cepat', '2–4 hari kerja', 'schedule', 'Tambah 20% per hari percepatan'],
                 ['kilat', '1 hari kerja', 'bolt', '2 kali tarif normal']] },
-    { id: 'nama', type: 'form', q: 'Terakhir, lengkapi data diri Anda', say: 'Supaya konsultan kami bisa menghubungi Anda.' },
+    { id: 'nama', type: 'form', q: 'Terakhir, kami hubungi ke mana?', say: 'Konsultan kami akan menghubungi Anda lewat WhatsApp.' },
     { id: 'review', type: 'review', q: 'Cek jawaban Anda', say: 'Pastikan semuanya sudah benar. Anda masih bisa mengubahnya.' },
     { id: 'hasil', type: 'result' }
   ];
@@ -80,6 +93,12 @@
     if (val === 'lainnya') return 'Lainnya: ' + String(answers[stepId + '_lain'] || '').trim();
     var o = st && st.options && st.options.filter(function (x) { return x[0] === val; })[0];
     return o ? o[1] : '';
+  };
+  var perluProdi = function () { return ['s1', 'pasca', 'dosen'].indexOf(answers.profesi) !== -1; };
+  var labelCoba = function () {
+    if (!answers.coba || answers.data === 'belum') return '';
+    var t = label('coba', answers.coba);
+    return isi('coba_lain') && answers.coba !== 'belum' ? t + ': ' + answers.coba_lain.trim() : t;
   };
   var metodeTerpilih = function () {
     var list = (answers.metode || []).slice();
@@ -189,8 +208,13 @@
     return s;
   }
   function ringkasan(lengkap) {
-    var rows = [['Keperluan', label('tujuan', answers.tujuan), 'tujuan'], ['Kondisi data', label('data', answers.data), 'data'],
-                ['Analisis', label('analisis', answers.analisis), 'analisis']];
+    var rows = [['Profesi', label('profesi', answers.profesi), 'profesi'],
+                ['Instansi/Kampus', (answers.instansi || '').trim(), 'instansi']];
+    if (perluProdi()) rows.push(['Departemen/Program studi', (answers.prodi || '').trim(), 'instansi']);
+    rows.push(['Keperluan', label('tujuan', answers.tujuan), 'tujuan'], ['Cerita penelitian', (answers.cerita || '').trim(), 'cerita'],
+              ['Kondisi data', label('data', answers.data), 'data']);
+    if (labelCoba()) rows.push(['Sudah coba analisis', labelCoba(), 'coba']);
+    rows.push(['Analisis', label('analisis', answers.analisis), 'analisis']);
     if (METODE[answers.analisis] && metodeTerpilih().length) rows.push(['Metode', metodeTerpilih().join(', '), 'metode']);
     rows.push(['Software', label('software', answers.software), 'software']);
     rows.push(['Paket', label('paket', answers.paket), 'paket']);
@@ -198,8 +222,6 @@
     if (lengkap) {
       rows.push(['Nama', (answers.nama || '').trim(), 'nama']);
       rows.push(['Nomor HP/WhatsApp', (answers.hp || '').trim(), 'nama']);
-      rows.push(['Instansi/Kampus', (answers.instansi || '').trim(), 'nama']);
-      if (answers.cerita && answers.cerita.trim()) rows.push(['Cerita singkat', answers.cerita.trim(), 'nama']);
     }
     return rows;
   }
@@ -248,13 +270,17 @@
       h = bubble(st.say) + '<h2 id="diag-title" class="diag-title">' + esc(st.q) + '</h2>';
       if (st.type === 'paket') h += paketHtml();
       else if (st.type === 'methods') h += metodeHtml();
-      else if (st.type === 'form') {
+      else if (st.type === 'instansi') {
+        h += '<div class="diag-fields"><label class="diag-field"><span>Instansi/Kampus</span><input type="text" name="instansi" autocomplete="organization" maxlength="80" placeholder="Mis. IPB University" value="' + esc(answers.instansi || '') + '"/></label>' +
+          (perluProdi() ? '<label class="diag-field"><span>Departemen/Program studi</span><input type="text" name="prodi" maxlength="80" placeholder="Mis. Statistika dan Sains Data" value="' + esc(answers.prodi || '') + '"/></label>' : '') +
+          '</div>';
+      } else if (st.type === 'cerita') {
+        h += '<label class="diag-field"><span>Latar belakangnya apa? Datanya seperti apa? Tujuannya apa?</span>' +
+          '<textarea name="cerita" rows="5" maxlength="600" placeholder="Mis. Saya meneliti pengaruh kualitas layanan terhadap kepuasan pelanggan. Data dari kuesioner 150 responden, tujuannya menguji hubungan antarvariabel.">' + esc(answers.cerita || '') + '</textarea></label>';
+      } else if (st.type === 'form') {
         h += '<div class="diag-fields"><label class="diag-field"><span>Nama</span><input type="text" name="nama" autocomplete="name" maxlength="60" placeholder="Nama Anda" value="' + esc(answers.nama || '') + '"/></label>' +
           '<label class="diag-field"><span>Nomor HP/WhatsApp</span><input type="tel" name="hp" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="08xxxxxxxxxx" value="' + esc(answers.hp || '') + '"/>' +
           '<small class="diag-field-err" id="hp-err"' + (digits(answers.hp).length >= 9 && !hpValid(answers.hp) ? '' : ' hidden') + '>Periksa lagi nomornya. Contoh: 081234567890</small></label>' +
-          '<label class="diag-field"><span>Instansi/Kampus</span><input type="text" name="instansi" autocomplete="organization" maxlength="80" placeholder="Mis. IPB University" value="' + esc(answers.instansi || '') + '"/></label>' +
-          '<label class="diag-field"><span>Ceritakan singkat topik atau kebutuhan Anda <em>(opsional)</em></span>' +
-          '<textarea name="cerita" rows="3" maxlength="400" placeholder="Mis. pengaruh kualitas layanan terhadap kepuasan pelanggan">' + esc(answers.cerita || '') + '</textarea></label>' +
           '<label class="diag-hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"/></label></div>' +
           '<p class="diag-fine">Dengan menyimpan, Anda bersedia dihubungi Statify lewat WhatsApp di nomor ini. Data Anda hanya kami gunakan untuk menindaklanjuti konsultasi dan tidak dibagikan ke pihak lain.</p>';
       } else {
@@ -279,7 +305,9 @@
 
   function stepValid(st) {
     if (st.type === 'intro' || st.type === 'review' || st.type === 'result') return true;
-    if (st.type === 'form') return isi('nama') && hpValid(answers.hp) && isi('instansi');
+    if (st.type === 'form') return isi('nama') && hpValid(answers.hp);
+    if (st.type === 'instansi') return isi('instansi') && (!perluProdi() || isi('prodi'));
+    if (st.type === 'cerita') return isi('cerita');
     if (st.type === 'methods') return (answers.metode || []).length > 0 || isi('metode_lain');
     if (answers[st.id] === 'lainnya') return isi(st.id + '_lain');
     return !!answers[st.id];
@@ -326,6 +354,7 @@
     var r = rincianMetode();
     return {
       nama: (answers.nama || '').trim(), hp: (answers.hp || '').trim(), instansi: (answers.instansi || '').trim(),
+      profesi: label('profesi', answers.profesi), prodi: perluProdi() ? (answers.prodi || '').trim() : '', coba: labelCoba(),
       keperluan: label('tujuan', answers.tujuan), data: label('data', answers.data),
       analisis: label('analisis', answers.analisis), metode: METODE[answers.analisis] ? metodeTerpilih().join(', ') : '',
       software: label('software', answers.software),
@@ -350,7 +379,6 @@
                  '- Nomor HP/WhatsApp: ' + (answers.hp || '').trim()];
     ringkasan(false).forEach(function (r) { lines.push('- ' + r[0] + ': ' + r[1]); });
     lines.push('- Estimasi biaya: mulai dari ' + rupiah(estimasi()));
-    if (answers.cerita && answers.cerita.trim()) lines.push('- Cerita singkat: ' + answers.cerita.trim());
     lines.push('', 'Mohon info lebih lanjut ya. Terima kasih!');
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   }
@@ -430,7 +458,7 @@
   form.addEventListener('input', function (e) {
     var n = e.target.name;
     if (n === 'website') { honeypot = e.target.value; return; }
-    if (['nama', 'cerita', 'hp', 'instansi', 'tujuan_lain', 'analisis_lain', 'metode_lain'].indexOf(n) !== -1) {
+    if (['nama', 'cerita', 'hp', 'instansi', 'prodi', 'metode_lain'].indexOf(n) !== -1 || /_lain$/.test(n)) {
       answers[n] = e.target.value;
       if (n === 'hp') { var err = document.getElementById('hp-err'); if (err) err.hidden = !answers.hp || hpValid(answers.hp) || digits(answers.hp).length < 9; }
       updateNext();
