@@ -1,809 +1,417 @@
 <!DOCTYPE html>
-<html class="light" lang="id">
+<html lang="id">
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800;900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "primary":            "#3E83DB",
-            "on-primary":         "#ffffff",
-            "primary-container":  "#2D2E31",
-            "on-primary-container": "#FFD54F",
-            "primary-fixed":      "#d0e4f9",
-            "primary-fixed-dim":  "#a3c8f2",
-            "on-primary-fixed":   "#0a1f3d",
-            "on-primary-fixed-variant": "#1e4a82",
-            "inverse-primary":    "#a3c8f2",
-            "secondary":          "#FFD54F",
-            "on-secondary":       "#2D2E31",
-            "secondary-container":"#FFF3C4",
-            "on-secondary-container": "#8a6200",
-            "secondary-fixed":    "#FFE082",
-            "secondary-fixed-dim":"#FFD54F",
-            "on-secondary-fixed": "#3d2a00",
-            "on-secondary-fixed-variant": "#6b4700",
-            "tertiary":           "#FFB650",
-            "on-tertiary":        "#ffffff",
-            "tertiary-container": "#FFF0D6",
-            "on-tertiary-container": "#FFB650",
-            "tertiary-fixed":     "#FFE0B2",
-            "tertiary-fixed-dim": "#FFB650",
-            "on-tertiary-fixed":  "#3d1f00",
-            "on-tertiary-fixed-variant": "#7a3e00",
-            "background":         "#FDFDFD",
-            "on-background":      "#1a1a1a",
-            "surface":            "#FDFDFD",
-            "on-surface":         "#1a1a1a",
-            "surface-variant":    "#EEF2F8",
-            "on-surface-variant": "#4a4f5a",
-            "surface-dim":        "#dde3eb",
-            "surface-bright":     "#FDFDFD",
-            "surface-tint":       "#3E83DB",
-            "surface-container-lowest": "#ffffff",
-            "surface-container-low":    "#f4f7fb",
-            "surface-container":        "#edf1f7",
-            "surface-container-high":   "#e3e9f2",
-            "surface-container-highest":"#d8e0ec",
-            "outline":            "#8a9ab5",
-            "outline-variant":    "#cdd5e0",
-            "inverse-surface":    "#2D2E31",
-            "inverse-on-surface": "#f0f4fa",
-            "error":              "#ba1a1a",
-            "on-error":           "#ffffff",
-            "error-container":    "#ffdad6",
-            "on-error-container": "#93000a",
-          },
-          "borderRadius": {
-            "DEFAULT": "0.125rem",
-            "lg": "0.25rem",
-            "xl": "0.5rem",
-            "full": "0.75rem"
-          },
-          "spacing": {
-            "margin-desktop": "40px",
-            "container-max": "1280px",
-            "margin-mobile": "16px",
-            "stack-lg": "48px",
-            "base": "8px",
-            "stack-sm": "12px",
-            "gutter": "24px",
-            "stack-md": "24px"
-          },
-          "fontFamily": {
-            "body-md": ["Inter"],
-            "label-sm": ["Inter"],
-            "body-sm": ["Inter"],
-            "label-md": ["Inter"],
-            "headline-md": ["Manrope"],
-            "headline-lg": ["Manrope"],
-            "display-xl": ["Manrope"],
-            "body-lg": ["Inter"]
-          },
-          "fontSize": {
-            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-            "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
-            "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
-            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-            "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
-          }
-        }
-      }
-    }
+  <title>Jasa Olah Data &amp; Konsultasi Statistik Skripsi, Tesis | Statify</title>
+  <meta name="description" content="Jasa olah data dan konsultasi statistik untuk skripsi, tesis, dan riset: SPSS, SEM-PLS, regresi, machine learning. Mulai Rp 75.000, tanpa DP, revisi gratis."/>
+  <link rel="canonical" href="https://website-statify-omega.vercel.app/"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <link rel="icon" type="image/png" href="/source/logo.png"/>
+  <link rel="apple-touch-icon" href="/source/logo.png"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Statify"/>
+  <meta property="og:locale" content="id_ID"/>
+  <meta property="og:title" content="Jasa Olah Data &amp; Konsultasi Statistik Skripsi, Tesis | Statify"/>
+  <meta property="og:description" content="Jasa olah data dan konsultasi statistik untuk skripsi, tesis, dan riset: SPSS, SEM-PLS, regresi, machine learning. Mulai Rp 75.000, tanpa DP, revisi gratis."/>
+  <meta property="og:url" content="https://website-statify-omega.vercel.app/"/>
+  <meta property="og:image" content="https://website-statify-omega.vercel.app/source/img/og-image.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Jasa Olah Data &amp; Konsultasi Statistik Skripsi, Tesis | Statify"/>
+  <meta name="twitter:description" content="Jasa olah data dan konsultasi statistik untuk skripsi, tesis, dan riset: SPSS, SEM-PLS, regresi, machine learning. Mulai Rp 75.000, tanpa DP, revisi gratis."/>
+  <meta name="twitter:image" content="https://website-statify-omega.vercel.app/source/img/og-image.jpg"/>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Statify",
+  "url": "https://website-statify-omega.vercel.app/",
+  "logo": "https://website-statify-omega.vercel.app/source/logo.png",
+  "image": "https://website-statify-omega.vercel.app/source/img/og-image.jpg",
+  "description": "Jasa olah data dan konsultasi statistik untuk skripsi, tesis, dan riset: SPSS, SEM-PLS, regresi, machine learning. Mulai Rp 75.000, tanpa DP, revisi gratis.",
+  "telephone": "+6281911115565",
+  "email": "statifyconsultant@gmail.com",
+  "areaServed": "ID",
+  "priceRange": "Rp 75.000+",
+  "sameAs": [
+    "https://www.instagram.com/statify.id/",
+    "https://id.linkedin.com/company/statifyipb"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Raya Darmaga Kampus IPB, Babakan",
+    "addressLocality": "Kec. Dramaga, Kabupaten Bogor",
+    "addressRegion": "Jawa Barat",
+    "postalCode": "16680",
+    "addressCountry": "ID"
+  }
+}
   </script>
-  <style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-    body {
-      background-color: #FDFDFD;
-      color: #1a1a1a;
-      overflow-x: hidden;
-    }
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
-    }
-
-    /* ── Scroll Reveal ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @media (min-width: 768px) {
-      .reveal.reveal-left  { transform: translateX(-40px); }
-      .reveal.reveal-right { transform: translateX(40px); }
-    }
-    .reveal.reveal-scale { transform: scale(0.94); }
-    .reveal.visible { opacity: 1; transform: none; }
-    .reveal-stagger > * {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-stagger.visible > *:nth-child(1) { transition-delay: 0.05s; }
-    .reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.15s; }
-    .reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.25s; }
-    .reveal-stagger.visible > *:nth-child(4) { transition-delay: 0.35s; }
-    .reveal-stagger.visible > * { opacity: 1; transform: none; }
-
-    /* ── Hero ── */
-    .hero-section {
-      position: relative;
-      width: 100%;
-      min-height: 520px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    @media (min-width: 768px) { .hero-section { min-height: 600px; } }
-
-    .hero-bg-slider {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-    }
-    .hero-bg-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
-      will-change: transform;
-    }
-    .hero-bg-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-    }
-    .hero-bg-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-      user-select: none;
-    }
-    /* Overlay diperkuat agar teks lebih terbaca */
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65); /* sebelumnya rgba(8, 22, 46, 0.58) */
-      z-index: 1;
-    }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 64px 24px 88px;
-      max-width: 780px; /* sedikit lebih lebar untuk judul satu baris */
-      margin: 0 auto;
-    }
-    /* Judul utama dipaksa satu baris */
-    .hero-title {
-      font-family: 'Manrope', sans-serif;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      color: #ffffff;
-      white-space: nowrap;
-      font-size: clamp(24px, 5vw, 48px);
-      margin-bottom: 20px;
-    }
-    .hero-dots {
-      position: absolute;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 8px;
-      z-index: 3;
-    }
-    .hero-dot {
-      height: 3px;
-      width: 32px;
-      border-radius: 2px;
-      background: rgba(255,255,255,0.35);
-      transition: background 0.3s, width 0.3s;
-      cursor: pointer;
-      border: none;
-      padding: 0;
-    }
-    .hero-dot.active {
-      background: #ffffff;
-      width: 48px;
-    }
-
-    /* ── Non-hero sliders ── */
-    .slider-wrapper {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      cursor: grab;
-    }
-    .slider-wrapper.dragging { cursor: grabbing; }
-    .slider-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      will-change: transform;
-    }
-    .slider-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      position: relative;
-    }
-    .slider-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-      user-select: none;
-    }
-    .slider-dot {
-      width: 48px;
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(255,255,255,0.4);
-      transition: background 0.3s;
-      cursor: pointer;
-      border: none;
-      padding: 0;
-    }
-    .slider-dot.active { background: #ffffff; }
-    .slider-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.85);
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s, opacity 0.2s;
-      z-index: 10;
-      opacity: 0;
-    }
-    .slider-wrapper:hover .slider-btn { opacity: 1; }
-    @media (hover: none) { .slider-btn { opacity: 0.7; } }
-    .slider-btn:hover { background: #ffffff; }
-    .slider-btn-prev { left: 12px; }
-    .slider-btn-next { right: 12px; }
-
-    /* ── Marquee ── */
-    .marquee-outer {
-      overflow: hidden;
-      position: relative;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-    }
-    .marquee-track {
-      display: flex;
-      gap: 12px;
-      width: max-content;
-      animation: marquee-scroll 22s linear infinite;
-    }
-    @media (min-width: 640px) { .marquee-track { gap: 24px; animation-duration: 28s; } }
-    .marquee-track:hover { animation-play-state: paused; }
-    @keyframes marquee-scroll {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-item {
-      flex: 0 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      background: #ffffff;
-      border: 1px solid #cdd5e0;
-      border-radius: 12px;
-      width: 90px;
-      transition: box-shadow 0.2s, transform 0.2s;
-      cursor: default;
-    }
-    @media (min-width: 640px) { .marquee-item { width: 110px; padding: 16px; gap: 12px; } }
-    .marquee-item:hover { box-shadow: 0 8px 24px rgba(62,131,219,0.15); transform: translateY(-3px); }
-    .marquee-item img { height: 32px; width: auto; object-fit: contain; }
-    @media (min-width: 640px) { .marquee-item img { height: 40px; } }
-    .marquee-item span { font-size: 12px; line-height: 14px; letter-spacing: 0.05em; font-weight: 500; text-align: center; color: #1a1a1a; }
-
-    /* ── Mobile Menu ── */
-    #mobileMenu {
-      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-    }
-    #mobileMenu.open { max-height: 400px; opacity: 1; }
-    #bar1, #bar2, #bar3 { transition: transform 0.3s ease, opacity 0.3s ease; }
-
-    /* ── Stats ── */
-    .stat-number {
-      font-family: 'Manrope', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2rem, 4vw, 3.25rem);
-      line-height: 1;
-      color: #FFD54F;
-    }
-    .stat-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      color: #a8b8cc;
-      margin-top: 8px;
-      font-weight: 600;
-      text-align: center;
-      line-height: 1.4;
-    }
-
-    /* ── Word Cloud ── */
-    .word-cloud-container {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px 16px;
-      padding: 36px 28px;
-      background: #ffffff;
-      border: 1px solid #cdd5e0;
-      border-radius: 16px;
-    }
-    .word-cloud-item {
-      font-family: 'Manrope', sans-serif;
-      font-weight: 700;
-      line-height: 1.2;
-      cursor: default;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-      white-space: nowrap;
-    }
-    .word-cloud-item:hover { transform: scale(1.08); opacity: 0.8; }
-  </style>
+<!-- partial:head-assets -->
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=analytics,arrow_back,arrow_forward,article,assignment,biotech,bolt,business_center,chat,chat_bubble,check,chevron_left,chevron_right,cleaning_services,close,code,database,description,edit_note,event_available,expand_more,group_work,help,history_edu,home,hub,image_search,info,mail,menu_book,model_training,more_horiz,payments,person,play_arrow,receipt_long,schedule,school,science,search,search_insights,send,shield,smart_toy,star,star_half,task_alt,timeline,trending_up,video_call&display=block"/>
+  <link rel="stylesheet" href="../assets/css/site.css"/>
+  <script src="../assets/js/site.js" defer></script>
+<!-- /partial:head-assets -->
+  <script src="../assets/js/diagnosis.js" defer></script>
+  <script>
+    /* Animasi pembuka: sekali per sesi, tidak untuk "kurangi gerakan". Pengaman 9 detik jika JS gagal. */
+    (function () {
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('statifyIntro')) return;
+        var h = document.documentElement;
+        h.classList.add('intro');
+        setTimeout(function () { h.classList.remove('intro'); }, 9000);
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body class="font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<body data-page="home">
+<div class="intro-overlay" aria-hidden="true"><div class="intro-bg"></div></div>
 
-<!-- ── NAV ── -->
-<nav class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant shadow-sm">
-  <div class="flex justify-between items-center w-full px-4 md:px-8 h-16 md:h-20 max-w-7xl mx-auto">
-    <a href="#" class="flex items-center gap-2 min-w-0">
-      <img src="../source/logo.png" alt="Statify" class="h-20 md:h-32 w-auto object-contain flex-shrink-0"/>
+<!-- partial:nav -->
+<a href="#main" class="skip-link">Lewati ke konten utama</a>
+<nav class="site-nav" aria-label="Navigasi utama">
+  <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 md:h-20 md:px-8">
+    <a href="../homepage_desktop/index.html" class="flex min-w-0 items-center gap-2" aria-label="Statify, ke beranda">
+      <img src="../source/logo.png" alt="" width="380" height="218" class="h-20 w-auto flex-shrink-0 object-contain md:h-32"/>
     </a>
-    <div class="hidden md:flex items-center gap-8 font-manrope text-sm font-semibold tracking-tight">
-      <a class="text-primary border-b-2 border-primary pb-1" href="../homepage_desktop/index.html">Home</a>
-      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../guidelines_desktop/index.html">Guidelines</a>
-      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a>
-      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../kontak_desktop/index.html">Kontak</a>
+    <div class="hidden items-center gap-8 font-manrope text-sm tracking-tight md:flex">
+      <a class="nav-link" data-page="home" aria-current="page" href="../homepage_desktop/index.html">Home</a>
+      <a class="nav-link" data-page="guidelines" href="../guidelines_desktop/index.html">Guidelines</a>
+      <a class="nav-link" data-page="layanan" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a>
     </div>
     <div class="flex items-center gap-2">
-      <a href="https://wa.me/6285165693476"
-         class="bg-primary text-on-primary px-4 py-2 md:px-6 md:py-2.5 rounded font-manrope text-xs md:text-sm font-bold tracking-tight hover:opacity-90 active:scale-95 transition-all block text-center no-underline whitespace-nowrap flex-shrink-0">
-        Konsultasikan
-      </a>
-      <button id="mobileMenuBtn"
-              class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] rounded-lg hover:bg-surface-container transition-colors flex-shrink-0"
-              aria-label="Buka menu">
-        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar1"></span>
-        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar2"></span>
-        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar3"></span>
+      <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu"
+              class="flex h-11 w-11 flex-shrink-0 flex-col items-center justify-center gap-[5px] rounded-lg transition-colors hover:bg-surface-container md:hidden">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
       </button>
     </div>
   </div>
-  <div id="mobileMenu" class="md:hidden border-t border-outline-variant bg-white px-4 py-0">
-    <div class="py-3 space-y-1">
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-primary bg-primary/10 font-manrope" href="../homepage_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">home</span>Home
-      </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../guidelines_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">menu_book</span>Guidelines
-      </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../layanan_biaya_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">payments</span>Layanan &amp; Biaya
-      </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../kontak_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">mail</span>Kontak
-      </a>
+  <div id="mobileMenu" class="border-t border-outline-variant bg-white px-4 md:hidden">
+    <div class="space-y-1 py-3">
+      <a class="mobile-link" data-page="home" aria-current="page" href="../homepage_desktop/index.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>Home</a>
+      <a class="mobile-link" data-page="guidelines" href="../guidelines_desktop/index.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>Guidelines</a>
+      <a class="mobile-link" data-page="layanan" href="../layanan_biaya_desktop/index.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>Layanan &amp; Biaya</a>
     </div>
   </div>
 </nav>
+<!-- /partial:nav -->
 
-<!-- ── HERO — foto sebagai background, teks center ── -->
-<section class="hero-section">
-  <div class="hero-bg-slider">
-    <div class="hero-bg-track" id="heroBgTrack">
-      <div class="hero-bg-slide"><img src="../source/gambar 1.jpg" alt="Statify team 1" draggable="false"/></div>
-      <div class="hero-bg-slide"><img src="../source/gambar 2.jpg" alt="Statify team 2" draggable="false"/></div>
-      <div class="hero-bg-slide"><img src="../source/gambar 3.jpg" alt="Statify team 3" draggable="false"/></div>
+<main id="main" class="stack">
+
+<!-- ── HERO: teks + ilustrasi analisis data animasi ── -->
+<section class="hero-section stack-panel on-dark" aria-labelledby="hero-title">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <h1 id="hero-title" class="hero-title">
+        Konsultan Data <span class="text-primary-on-dark">Profesional</span>
+      </h1>
+      <p class="hero-lead">
+        Jasa <strong>pengolahan data</strong> untuk skripsi, tesis, riset, dan bisnis, mulai dari <strong>uji statistika klasik</strong> hingga <strong>Machine Learning &amp; Artificial Intelligence</strong>. Berpengalaman selama <strong>2 tahun</strong>, kami telah mendampingi <strong>50+ klien</strong> dengan tingkat kepuasan mencapai <strong>4,7/5</strong>.
+      </p>
+      <div class="hero-cta">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScTGQ4U348geWzZTMVluSYOjl6X_DPiG_EQVkS_xFrVJbFqxw/viewform" class="btn-primary" data-diag-open>
+          Mulai Analisis Sekarang
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+      <div class="hero-proof">
+        <dl class="hero-stats">
+          <div class="hero-stat">
+            <dt>Tahun<br/>Pengalaman</dt>
+            <dd class="stat-number" data-target="2" data-suffix="+">2+</dd>
+          </div>
+          <div class="hero-stat is-accent">
+            <dt>Klien<br/>Terlayani</dt>
+            <dd class="stat-number" data-target="50" data-suffix="+">50+</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Skor<br/>Kepuasan</dt>
+            <dd class="stat-number" data-target="4.7" data-suffix="/5" data-decimal="1">4.7/5</dd>
+          </div>
+        </dl>
+        <p class="hero-rating">
+          <span class="flex gap-0.5 text-secondary" role="img" aria-label="Rating 4,7 dari 5 bintang">
+            <span class="material-symbols-outlined icon-fill" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined icon-fill" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined icon-fill" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined icon-fill" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined icon-fill" aria-hidden="true">star_half</span>
+          </span>
+          rata-rata kepuasan klien
+        </p>
+      </div>
     </div>
-  </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv">
+        <div class="hv-glow"></div>
+        <svg class="hv-orbit" viewBox="0 0 100 100" focusable="false">
+          <circle cx="50" cy="50" r="46" />
+          <path class="hv-orbit-arrow" d="M50 2.6 l2.2 1.4 l-2.2 1.4" />
+          <path class="hv-orbit-arrow" d="M50 97.4 l-2.2 -1.4 l2.2 -1.4" />
+        </svg>
 
-  <!-- Overlay lebih gelap agar teks kontras -->
-  <div class="hero-overlay"></div>
+        <!-- HP dengan percakapan konsultasi -->
+        <div class="hv-phone">
+          <div class="hv-screen">
+            <div class="hv-status"><span>9:41</span><span class="hv-status-icons"><i></i><i></i><i></i></span></div>
+            <div class="hv-chat-head">
+              <span class="hv-avatar">
+                <img src="../source/img/konsultan-avatar.webp" alt="" width="160" height="160" decoding="async" class="hv-avatar-img"/>
+                <i class="hv-avatar-dot"></i>
+              </span>
+              <span>
+                <b>Statify</b>
+                <small><i class="hv-online"></i>Konsultan statistik · online</small>
+              </span>
+            </div>
+            <div class="hv-chat">
+              <p class="hv-msg me">Halo kak, mau konsultasi SEM-PLS untuk skripsi.</p>
+              <p class="hv-msg them">Boleh, kirim data dan modelnya ya. Kami cek dulu.</p>
+              <p class="hv-msg me hv-file">
+                <span class="hv-file-icon xlsx"><span class="material-symbols-outlined">description</span></span>
+                <span><b>data_kuesioner.xlsx</b><small>128 KB</small></span>
+              </p>
+              <p class="hv-msg them">Semua indikator valid dan reliabel. Laporannya kami kirim hari ini.</p>
+              <p class="hv-msg them hv-file">
+                <span class="hv-file-icon pdf"><span class="material-symbols-outlined">description</span></span>
+                <span><b>Laporan_SEM-PLS.pdf</b><small>2,4 MB</small></span>
+              </p>
+              <p class="hv-msg them hv-typing"><i></i><i></i><i></i></p>
+            </div>
+          </div>
+        </div>
 
-  <div class="hero-content reveal">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full w-fit mb-5"
-         style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);">
-      <span class="material-symbols-outlined text-[18px]" style="color:#FFD54F;">verified</span>
-      <span class="text-label-sm uppercase" style="color:#FFD54F; letter-spacing:0.08em;">Konsultan Data Terpercaya</span>
+        <!-- Kartu melayang: hasil yang diterima klien -->
+        <div class="hv-card hv-c1">
+          <span class="hv-tile bg-primary-soft text-primary"><span class="material-symbols-outlined">description</span></span>
+          <span><b>Laporan analisis</b><small>Word &amp; PDF</small></span>
+        </div>
+        <div class="hv-card hv-c2">
+          <span class="hv-card-label"><span class="material-symbols-outlined">code</span>Sintaks analisis</span>
+          <span class="hv-big">.R .sps</span>
+        </div>
+        <div class="hv-card hv-c3">
+          <span class="hv-tile round bg-secondary text-on-secondary"><span class="material-symbols-outlined">edit_note</span></span>
+          <b>Revisi gratis</b>
+          <small>7 hari setelah hasil diterima</small>
+        </div>
+        <div class="hv-card hv-c4">
+          <span class="hv-tile round bg-primary text-white"><span class="material-symbols-outlined icon-fill">play_arrow</span></span>
+          <span><b>Rekaman meeting</b><small>Penjelasan hasil analisis</small></span>
+        </div>
+      </div>
     </div>
-    <!-- Judul satu baris penuh -->
-    <h1 class="hero-title">
-      Jasa Analisis dan <span style="color:#7ab8f5;">Konsultasi Data</span>.
-    </h1>
-    <p class="font-body-lg mb-8 mx-auto"
-       style="color: rgba(255,255,255,0.82); max-width:560px; font-size: clamp(14px, 1.5vw, 18px); line-height:1.7;">
-      Statify adalah penyedia jasa analisis data, data science, dan konsultasi statistik yang membantu perusahaan dan peneliti dalam pengolahan data serta pengambilan keputusan berbasis data.
-    </p>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLScTGQ4U348geWzZTMVluSYOjl6X_DPiG_EQVkS_xFrVJbFqxw/viewform"
-       class="inline-flex items-center gap-2 no-underline font-label-md hover:opacity-90 active:scale-95 transition-all"
-       style="background:#3E83DB; color:#ffffff; padding:14px 28px; border-radius:8px;">
-      Mulai Analisis Sekarang
-      <span class="material-symbols-outlined">arrow_forward</span>
-    </a>
-  </div>
-
-  <div class="hero-dots" id="heroDots">
-    <button class="hero-dot active" data-index="0" aria-label="Slide 1"></button>
-    <button class="hero-dot" data-index="1" aria-label="Slide 2"></button>
-    <button class="hero-dot" data-index="2" aria-label="Slide 3"></button>
   </div>
 </section>
 
-<main class="max-w-7xl mx-auto px-4 md:px-8">
+<!-- Panel 2: Mengapa Memilih Statify -->
+<section class="stack-panel why-panel bg-background" aria-labelledby="why-title">
+  <div class="panel-inner why-inner">
 
-  <div class="h-px w-full bg-outline-variant my-8 md:my-12 reveal"></div>
-
-  <!-- Mengapa Memilih Statify? -->
-  <section class="py-12 md:py-20 space-y-16 md:space-y-24">
-
-    <div class="text-center space-y-3 max-w-2xl mx-auto reveal">
-      <h2 class="font-headline-lg text-[22px] md:text-[32px] font-semibold text-on-background">Mengapa Memilih Statify?</h2>
-      <p class="text-on-surface-variant text-sm md:text-base">Kami menggabungkan ketelitian akademis dengan efisiensi industri untuk memberikan hasil yang dapat dipertanggungjawabkan.</p>
+    <div class="mx-auto mb-8 max-w-3xl space-y-2 text-center reveal">
+      <h2 id="why-title" class="font-headline-lg text-[26px] font-bold text-on-background md:text-[34px]">Mengapa Memilih Statify?</h2>
+      <p class="text-[15px] text-on-surface-variant md:text-base">Kami tidak hanya mengolah angka. Kami memastikan Anda paham setiap hasil dan bisa mempertanggungjawabkannya.</p>
     </div>
 
-    <!-- Alasan 1: Good Collaboration -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-      <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high shadow-xl border border-outline-variant reveal reveal-left">
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+      <div class="why-photo reveal"
+           aria-roledescription="carousel" aria-label="Foto sesi kolaborasi Statify">
         <div class="slider-wrapper" id="collabSliderWrapper">
           <div class="slider-track" id="collabSliderTrack">
-            <div class="slider-slide"><img src="../source/collab_1.png" alt="Sesi Kolaborasi Statify 1" draggable="false"/></div>
-            <div class="slider-slide"><img src="../source/collab_2.png" alt="Sesi Kolaborasi Statify 2" draggable="false"/></div>
-            <div class="slider-slide"><img src="../source/collab_3.png" alt="Sesi Kolaborasi Statify 3" draggable="false"/></div>
+            <div class="slider-slide" role="group" aria-roledescription="slide" aria-label="1 dari 3"><img src="../source/img/collab-1-972.webp" srcset="../source/img/collab-1-640.webp 640w, ../source/img/collab-1-972.webp 972w" sizes="(min-width: 1024px) 600px, 100vw" width="972" height="686" alt="Konsultan Statify berdiskusi dengan klien tentang data penelitian" loading="lazy" decoding="async" draggable="false"/></div>
+            <div class="slider-slide" role="group" aria-roledescription="slide" aria-label="2 dari 3"><img src="../source/img/collab-2-1064.webp" srcset="../source/img/collab-2-640.webp 640w, ../source/img/collab-2-1064.webp 1064w" sizes="(min-width: 1024px) 600px, 100vw" width="1064" height="702" alt="Sesi kolaborasi tim Statify bersama klien" loading="lazy" decoding="async" draggable="false"/></div>
+            <div class="slider-slide" role="group" aria-roledescription="slide" aria-label="3 dari 3"><img src="../source/img/collab-3-1066.webp" srcset="../source/img/collab-3-640.webp 640w, ../source/img/collab-3-1066.webp 1066w" sizes="(min-width: 1024px) 600px, 100vw" width="1066" height="702" alt="Pendampingan analisis data oleh tim Statify" loading="lazy" decoding="async" draggable="false"/></div>
           </div>
-          <button class="slider-btn slider-btn-prev" id="colBtnPrev" aria-label="Previous">
-            <span class="material-symbols-outlined text-slate-800" style="font-size:20px">chevron_left</span>
+          <button type="button" class="slider-btn left-3" id="colBtnPrev" aria-label="Foto sebelumnya">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
           </button>
-          <button class="slider-btn slider-btn-next" id="colBtnNext" aria-label="Next">
-            <span class="material-symbols-outlined text-slate-800" style="font-size:20px">chevron_right</span>
+          <button type="button" class="slider-btn right-3" id="colBtnNext" aria-label="Foto berikutnya">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
           </button>
         </div>
-        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-20" id="collabSliderDots">
-          <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
-          <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
-          <button class="slider-dot" data-index="2" aria-label="Slide 3"></button>
+        <div class="slide-dots absolute bottom-3 left-1/2 z-20 -translate-x-1/2" id="collabSliderDots">
+          <button type="button" class="slide-dot" aria-label="Tampilkan foto 1" aria-current="true"></button>
+          <button type="button" class="slide-dot" aria-label="Tampilkan foto 2"></button>
+          <button type="button" class="slide-dot" aria-label="Tampilkan foto 3"></button>
         </div>
       </div>
 
-      <div class="space-y-5 reveal reveal-right">
-        <h3 class="font-headline-lg text-[22px] md:text-[30px] font-bold text-on-background leading-tight">
-          Better Collaboration, <br>
-          <span class="text-primary">Hasil yang Maksimal.</span>
+      <div class="reveal">
+        <h3 class="font-headline-lg text-[22px] font-bold leading-tight text-on-background md:text-[30px]">
+          Better Collaboration, <span class="text-primary">Hasil Maksimal.</span>
         </h3>
-        <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">
-          Kami percaya bahwa analisis data terbaik lahir dari komunikasi yang jelas dan kerja sama yang solid. Karena itu, tim Statify selalu melibatkan klien secara aktif di setiap tahap proyek agar hasil yang diperoleh benar-benar sesuai kebutuhan penelitian.
+        <p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-on-surface-variant md:text-[15px]">
+          Analisis terbaik lahir dari komunikasi yang jelas. Karena itu, kami melibatkan Anda di setiap tahap, dari memilih metode hingga membaca hasil, agar analisisnya benar-benar sesuai kebutuhan penelitian Anda.
         </p>
-        <ul class="space-y-3 pt-1">
-          <li class="flex items-start gap-3">
-            <div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <span class="material-symbols-outlined text-primary" style="font-size:16px">check</span>
-            </div>
-            <span class="text-body-sm text-on-surface-variant">Komunikasi real-time melalui WhatsApp &amp; platform kolaboratif</span>
+        <ul class="why-features" data-stagger>
+          <li class="why-feature">
+            <span class="why-icon is-blue" aria-hidden="true"><span class="material-symbols-outlined">chat</span></span>
+            <span><span class="why-feature-title">Konsultasi via WhatsApp</span><span class="why-feature-desc">Diskusi langsung dengan konsultan secara real-time di setiap tahap.</span></span>
           </li>
-          <li class="flex items-start gap-3">
-            <div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <span class="material-symbols-outlined text-primary" style="font-size:16px">check</span>
-            </div>
-            <span class="text-body-sm text-on-surface-variant">Revisi dan konsultasi lanjutan tanpa biaya tambahan</span>
+          <li class="why-feature">
+            <span class="why-icon is-yellow" aria-hidden="true"><span class="material-symbols-outlined">edit_note</span></span>
+            <span><span class="why-feature-title">Revisi gratis 7 hari</span><span class="why-feature-desc">Revisi dan konsultasi lanjutan tanpa biaya tambahan.</span></span>
           </li>
-          <li class="flex items-start gap-3">
-            <div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <span class="material-symbols-outlined text-primary" style="font-size:16px">check</span>
-            </div>
-            <span class="text-body-sm text-on-surface-variant">Laporan mudah dipahami, bukan sekadar output teknis mentah</span>
+          <li class="why-feature">
+            <span class="why-icon is-orange" aria-hidden="true"><span class="material-symbols-outlined">video_call</span></span>
+            <span><span class="why-feature-title">Penjelasan via virtual meeting</span><span class="why-feature-desc">Hasil dijelaskan sampai Anda benar-benar paham.</span></span>
+          </li>
+          <li class="why-feature">
+            <span class="why-icon is-dark" aria-hidden="true"><span class="material-symbols-outlined">description</span></span>
+            <span><span class="why-feature-title">Laporan siap pakai</span><span class="why-feature-desc">Word &amp; PDF, sintaks, dan output analisis lengkap.</span></span>
           </li>
         </ul>
       </div>
     </div>
 
-    <!-- Alasan 2: Statistik Portofolio -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-      <div class="space-y-5 reveal reveal-left order-2 lg:order-1">
-        <h3 class="font-headline-lg text-[22px] md:text-[30px] font-bold text-on-background leading-tight">
-          Pengalaman Nyata, <br>
-          <span class="text-primary">Hasil yang Terpercaya.</span>
-        </h3>
-        <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">
-          Setiap proyek yang kami kerjakan merupakan bentuk komitmen kami terhadap hasil yang berkualitas dan kepuasan klien. Mulai dari penelitian akademik hingga analisis data profesional, Statify telah membantu berbagai klien mendapatkan insight yang relevan dan bermanfaat dari data mereka.
-        </p>
-      </div>
+  </div>
+</section>
 
-      <div class="reveal reveal-right order-1 lg:order-2">
-        <div class="grid grid-cols-3 gap-4 md:gap-5">
-          <div class="bg-primary-container border-0 rounded-xl p-4 md:p-7 text-center hover:shadow-lg transition-shadow flex flex-col items-center justify-center">
-            <div class="stat-number" data-target="2" data-suffix="+">0</div>
-            <div class="stat-label">Tahun<br/>Pengalaman</div>
-          </div>
-          <div class="rounded-xl p-4 md:p-7 text-center hover:shadow-lg transition-shadow flex flex-col items-center justify-center" style="background:#FFD54F;">
-            <div class="stat-number" style="color:#2D2E31;" data-target="50" data-suffix="+">0</div>
-            <div class="stat-label" style="color:#5a4800;">Klien<br/>Terlayani</div>
-          </div>
-          <div class="bg-primary-container border-0 rounded-xl p-4 md:p-7 text-center hover:shadow-lg transition-shadow flex flex-col items-center justify-center">
-            <div class="stat-number" data-target="4.7" data-suffix="/5" data-decimal="1">0</div>
-            <div class="stat-label">Skor<br/>Kepuasan</div>
-          </div>
-        </div>
-        <div class="mt-5 flex items-center justify-center gap-1">
-          <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star</span>
-          <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star</span>
-          <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star</span>
-          <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star</span>
-          <span class="material-symbols-outlined text-amber-400" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;font-size:22px;">star_half</span>
-          <span class="text-body-sm text-on-surface-variant ml-2">rata-rata kepuasan klien</span>
-        </div>
-      </div>
+<!-- Panel 3: Metode Analisis + Software & Tools -->
+<section class="stack-panel bg-ink on-dark" aria-labelledby="method-title">
+  <div class="panel-inner tools-inner">
+    <div class="mx-auto mb-5 max-w-3xl space-y-1.5 text-center reveal">
+      <h2 id="method-title" class="font-headline-md text-[22px] font-bold text-white md:text-[28px]">Metode Analisis yang Telah Kami Kerjakan</h2>
+      <p class="text-sm text-on-ink-muted md:text-base">Beragam metode statistik dan analisis data yang kami kuasai dan terapkan untuk klien.</p>
     </div>
-
-    <!-- Word Cloud -->
     <div class="reveal">
-      <div class="text-center space-y-2 mb-8">
-        <h3 class="font-headline-md text-[18px] md:text-[22px] font-semibold text-on-background">Metode Analisis yang Telah Kami Kerjakan</h3>
-        <p class="text-on-surface-variant text-sm">Beragam metode statistik dan analisis data yang kami kuasai dan terapkan untuk klien</p>
-      </div>
-      <div class="word-cloud-container" id="wordCloud"></div>
+      <ul class="method-cloud reveal" data-stagger>
+        <li class="m-md text-on-surface-variant">Analisis Multivariat</li>
+        <li class="m-xl text-primary">Anova dan Uji Lanjut</li>
+        <li class="m-lg text-primary-deep">Machine Learning</li>
+        <li class="m-xs text-primary">Korelasi</li>
+        <li class="m-lg text-tertiary-ink">SEM PLS</li>
+        <li class="m-sm text-on-surface-variant">Uji Validitas &amp; Reliabilitas</li>
+        <li class="m-lg text-primary">Regresi Data Panel</li>
+        <li class="m-md text-tertiary-ink">Sentiment Analysis</li>
+        <li class="m-md text-primary-deep">ARIMA</li>
+        <li class="m-xs text-on-surface-variant">Chi-Square</li>
+        <li class="m-sm text-primary-deep">Regresi Logistik</li>
+        <li class="m-sm text-primary">GWR</li>
+        <li class="m-xs text-on-surface-variant">Rancangan Percobaan</li>
+        <li class="m-sm text-primary">Computer Vision</li>
+        <li class="m-sm text-on-surface-variant">Time Series</li>
+        <li class="m-sm text-tertiary-ink">SEM AMOS</li>
+        <li class="m-xs text-on-surface-variant">Analisis Faktor</li>
+        <li class="m-xs text-primary">VECM</li>
+        <li class="m-xs text-tertiary-ink">Analisis Deskriptif</li>
+        <li class="m-xs text-primary-deep">Analisis Klaster</li>
+        <li class="m-xs text-on-surface-variant">Non-Parametrik</li>
+        <li class="m-xs text-primary">RSM</li>
+        <li class="m-xs text-on-surface-variant">Uji Beda T-Test</li>
+      </ul>
     </div>
-
-  </section>
-
-  <!-- Software & Tools Section -->
-  <section class="py-12 md:py-20 border-t border-outline-variant">
-    <div class="text-center space-y-3 max-w-2xl mx-auto mb-10 md:mb-16 reveal">
-      <h2 class="font-headline-lg text-[22px] md:text-[32px] font-semibold text-on-background">Software &amp; Tools yang Kami Kuasai</h2>
-      <p class="text-on-surface-variant text-sm md:text-base">Kami menggunakan berbagai perangkat lunak dan bahasa pemrograman standar industri untuk memberikan analisis yang akurat dan mendalam.</p>
+    <div class="mx-auto mb-5 mt-10 max-w-3xl space-y-1.5 text-center reveal">
+      <h2 id="tools-title" class="font-headline-md text-[22px] font-bold text-white md:text-[28px]">Software &amp; Tools yang Kami Kuasai</h2>
+      <p class="text-sm text-on-ink-muted md:text-base">Perangkat lunak dan bahasa pemrograman standar industri untuk analisis yang akurat dan mendalam.</p>
     </div>
-    <div class="marquee-outer reveal">
-      <div class="marquee-track" id="marqueeTrack">
-        <div class="marquee-item"><img src="../source/Rstudio.png" alt="RStudio"/><span>RStudio</span></div>
-        <div class="marquee-item"><img src="../source/python.png" alt="Python"/><span>Python</span></div>
-        <div class="marquee-item"><img src="../source/excel.png" alt="Excel"/><span>Excel</span></div>
-        <div class="marquee-item"><img src="../source/spss.png" alt="SPSS"/><span>SPSS</span></div>
-        <div class="marquee-item"><img src="../source/stata.png" alt="Stata"/><span>Stata</span></div>
-        <div class="marquee-item"><img src="../source/SAS.png" alt="SAS"/><span>SAS</span></div>
-        <div class="marquee-item"><img src="../source/my sql.png" alt="MySQL"/><span>MySQL</span></div>
-        <div class="marquee-item"><img src="../source/Power BI.png" alt="Power BI"/><span>Power BI</span></div>
-        <div class="marquee-item"><img src="../source/tableau.png" alt="Tableau"/><span>Tableau</span></div>
-        <div class="marquee-item"><img src="../source/Rstudio.png" alt="RStudio"/><span>RStudio</span></div>
-        <div class="marquee-item"><img src="../source/python.png" alt="Python"/><span>Python</span></div>
-        <div class="marquee-item"><img src="../source/excel.png" alt="Excel"/><span>Excel</span></div>
-        <div class="marquee-item"><img src="../source/spss.png" alt="SPSS"/><span>SPSS</span></div>
-        <div class="marquee-item"><img src="../source/stata.png" alt="Stata"/><span>Stata</span></div>
-        <div class="marquee-item"><img src="../source/SAS.png" alt="SAS"/><span>SAS</span></div>
-        <div class="marquee-item"><img src="../source/my sql.png" alt="MySQL"/><span>MySQL</span></div>
-        <div class="marquee-item"><img src="../source/Power BI.png" alt="Power BI"/><span>Power BI</span></div>
-        <div class="marquee-item"><img src="../source/tableau.png" alt="Tableau"/><span>Tableau</span></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer id="kontak" class="bg-slate-50 border-t border-outline-variant">
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-8 py-12 px-4 md:px-8 max-w-7xl mx-auto">
-    <div class="space-y-4">
-      <img src="../source/logo.png" alt="Statify" class="h-20 md:h-32 w-auto object-contain"/>
-      <p class="font-manrope text-xs md:text-sm text-on-surface-variant">© 2026 Statify Data Consulting. All rights reserved.</p>
-    </div>
-    <div class="flex flex-col gap-3">
-      <span class="text-on-background font-bold font-manrope text-sm">Call us:</span>
-      <a href="tel:+6285165693476" class="font-manrope text-xs md:text-sm text-on-surface-variant hover:text-primary transition-colors">+62-8516-5693-476</a>
-      <a href="mailto:statifyipb@gmail.com" class="font-manrope text-xs md:text-sm text-on-surface-variant hover:text-primary transition-colors">statifyipb@gmail.com</a>
-    </div>
-    <div class="flex flex-col gap-3">
-      <span class="text-on-background font-bold font-manrope text-sm">Find us:</span>
-      <p class="font-manrope text-xs md:text-sm text-on-surface-variant leading-relaxed">
-        Jl. Raya Darmaga Kampus IPB, Babakan, Kec. Dramaga, Kabupaten Bogor, Jawa Barat 16680, Indonesia
-      </p>
-    </div>
-    <div class="flex flex-col gap-3">
-      <span class="text-on-background font-bold font-manrope text-sm">Socials</span>
-      <div class="flex gap-3 items-center mt-1">
-        <a href="https://www.instagram.com/statify.id/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-          <img src="../source/ig.png" alt="Instagram" class="h-8 w-8 object-cover rounded-md shadow-sm"/>
-        </a>
-        <a href="https://id.linkedin.com/company/statifyipb" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-          <img src="../source/ldn.png" alt="LinkedIn" class="h-8 w-8 object-contain rounded-md shadow-sm"/>
-        </a>
+    <div class="reveal">
+      <div class="marquee-outer" id="marqueeOuter">
+        <ul class="marquee-track">
+          <li class="tool-item"><img src="../source/img/tool-rstudio.webp" alt="" width="104" height="80" loading="lazy" decoding="async"/><span>RStudio</span></li>
+          <li class="tool-item"><img src="../source/img/tool-python.webp" alt="" width="80" height="80" loading="lazy" decoding="async"/><span>Python</span></li>
+          <li class="tool-item"><img src="../source/img/tool-excel.webp" alt="" width="86" height="80" loading="lazy" decoding="async"/><span>Excel</span></li>
+          <li class="tool-item"><img src="../source/img/tool-spss.webp" alt="" width="80" height="80" loading="lazy" decoding="async"/><span>SPSS</span></li>
+          <li class="tool-item"><img src="../source/img/tool-stata.webp" alt="" width="301" height="80" loading="lazy" decoding="async"/><span>Stata</span></li>
+          <li class="tool-item"><img src="../source/img/tool-sas.webp" alt="" width="193" height="80" loading="lazy" decoding="async"/><span>SAS</span></li>
+          <li class="tool-item"><img src="../source/img/tool-mysql.webp" alt="" width="81" height="80" loading="lazy" decoding="async"/><span>MySQL</span></li>
+          <li class="tool-item"><img src="../source/img/tool-powerbi.webp" alt="" width="60" height="80" loading="lazy" decoding="async"/><span>Power BI</span></li>
+          <li class="tool-item"><img src="../source/img/tool-tableau.webp" alt="" width="80" height="80" loading="lazy" decoding="async"/><span>Tableau</span></li>
+          <li class="tool-item" aria-hidden="true"><img src="../source/img/tool-rstudio.webp" alt="" width="104" height="80" loading="lazy" decoding="async"/><span>RStudio</span></li>
+          <li class="tool-item" aria-hidden="true"><img src="../source/img/tool-python.webp" alt="" width="80" height="80" loading="lazy" decoding="async"/><span>Python</span></li>
+          <li class="tool-item" aria-hidden="true"><img src="../source/img/tool-excel.webp" alt="" width="86" height="80" loading="lazy" decoding="async"/><span>Excel</span></li>
+          <li class="tool-item" aria-hidden="true"><img src="../source/img/tool-spss.webp" alt="" width="80" height="80" loading="lazy" decoding="async"/><span>SPSS</span></li>
+          <li class="tool-item" aria-hidden="true"><img src="../source/img/tool-stata.webp" alt="" width="301" height="80" loading="lazy" decoding="async"/><span>Stata</span></li>
+          <li class="tool-item" aria-hidden="true"><img src="../source/img/tool-sas.webp" alt="" width="193" height="80" loading="lazy" decoding="async"/><span>SAS</span></li>
+          <li class="tool-item" aria-hidden="true"><img src="../source/img/tool-mysql.webp" alt="" width="81" height="80" loading="lazy" decoding="async"/><span>MySQL</span></li>
+          <li class="tool-item" aria-hidden="true"><img src="../source/img/tool-powerbi.webp" alt="" width="60" height="80" loading="lazy" decoding="async"/><span>Power BI</span></li>
+          <li class="tool-item" aria-hidden="true"><img src="../source/img/tool-tableau.webp" alt="" width="80" height="80" loading="lazy" decoding="async"/><span>Tableau</span></li>
+        </ul>
       </div>
     </div>
   </div>
+</section>
+
+</main>
+
+<!-- Diagnosis awal: dibuka oleh tombol [data-diag-open], diisi oleh diagnosis.js -->
+<!-- data-endpoint: URL Web App Google Apps Script (lihat docs/setup-google-sheets.md). Kosong = hanya kirim via WhatsApp. -->
+<dialog id="diagnosis" class="diag" aria-labelledby="diag-title" data-endpoint="https://script.google.com/macros/s/AKfycbylDC3EJTK_gbJ1r_u2g8EntoLozCaKcBTdT-yAutUig1yYGtDQjtHhm3rDaycM_UrI/exec">
+  <div class="diag-shell">
+    <header class="diag-top">
+      <button type="button" class="diag-close" data-diag-close aria-label="Tutup dan kembali ke beranda">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+      <div class="diag-progress" role="progressbar" aria-label="Progres diagnosis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="diag-progress-fill"></span>
+      </div>
+    </header>
+    <form class="diag-body" id="diag-form" novalidate>
+      <div class="diag-step" id="diag-step" aria-live="polite"></div>
+    </form>
+    <footer class="diag-bottom">
+      <div class="diag-bottom-inner">
+        <button type="button" class="diag-btn is-ghost" id="diag-back">Kembali</button>
+        <button type="button" class="diag-btn" id="diag-next">Lanjut</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+<div class="diag-toast" id="diag-toast" role="status" aria-live="polite" hidden></div>
+
+<!-- partial:footer -->
+<footer class="site-footer" id="kontak">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:px-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+    <div>
+      <img src="../source/logo.png" alt="Statify" width="380" height="218" loading="lazy" decoding="async" class="-my-4 -ml-3 h-24 w-auto object-contain"/>
+      <p class="footer-text max-w-xs">Jasa pengolahan dan analisis data untuk skripsi, tesis, riset, dan bisnis.</p>
+    </div>
+
+    <div>
+      <h2 class="footer-heading mb-4">Hubungi Kami</h2>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        <li>
+          <a href="https://wa.me/6281911115565" class="footer-contact">
+            <span class="footer-contact-icon bg-secondary-container" aria-hidden="true"><img src="../source/img/whatsapp.webp" alt="" width="22" height="22" loading="lazy" decoding="async"/></span>
+            <span><span class="footer-contact-label">WhatsApp</span><span class="footer-contact-value">+62-819-1111-5565</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:statifyconsultant@gmail.com" class="footer-contact">
+            <span class="footer-contact-icon bg-ink" aria-hidden="true"><img src="../source/img/gmail.webp" alt="" width="22" height="22" loading="lazy" decoding="async"/></span>
+            <span><span class="footer-contact-label">Email</span><span class="footer-contact-value">statifyconsultant@gmail.com</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/statify.id/" target="_blank" rel="noopener noreferrer" class="footer-contact">
+            <span class="footer-contact-icon bg-surface-container" aria-hidden="true"><img src="../source/img/ig.webp" alt="" width="20" height="20" loading="lazy" decoding="async"/></span>
+            <span><span class="footer-contact-label">Instagram</span><span class="footer-contact-value">@statify.id</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://id.linkedin.com/company/statifyipb" target="_blank" rel="noopener noreferrer" class="footer-contact">
+            <span class="footer-contact-icon bg-surface-container" aria-hidden="true"><img src="../source/img/linkedin.webp" alt="" width="20" height="20" loading="lazy" decoding="async"/></span>
+            <span><span class="footer-contact-label">LinkedIn</span><span class="footer-contact-value">Statify IPB</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="border-t border-outline-variant">
+    <p class="footer-text mx-auto max-w-7xl px-4 py-5 md:px-8">© 2026 Statify Data Consulting. All rights reserved.</p>
+  </div>
 </footer>
+<!-- /partial:footer -->
 
-<script>
-  /* ── Mobile Menu ── */
-  (function () {
-    const btn = document.getElementById('mobileMenuBtn');
-    const menu = document.getElementById('mobileMenu');
-    const bar1 = document.getElementById('bar1');
-    const bar2 = document.getElementById('bar2');
-    const bar3 = document.getElementById('bar3');
-    let open = false;
-    function openMenu() {
-      open = true; menu.classList.add('open');
-      bar1.style.transform = 'translateY(7px) rotate(45deg)';
-      bar2.style.opacity = '0';
-      bar3.style.transform = 'translateY(-7px) rotate(-45deg)';
-      btn.setAttribute('aria-label', 'Tutup menu');
-    }
-    function closeMenu() {
-      open = false; menu.classList.remove('open');
-      bar1.style.transform = ''; bar2.style.opacity = ''; bar3.style.transform = '';
-      btn.setAttribute('aria-label', 'Buka menu');
-    }
-    btn.addEventListener('click', () => open ? closeMenu() : openMenu());
-    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-    document.addEventListener('click', (e) => { if (open && !btn.contains(e.target) && !menu.contains(e.target)) closeMenu(); });
-  })();
-
-  /* ── Scroll Reveal ── */
-  (function () {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => {
-      observer.observe(el);
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight) el.classList.add('visible');
-    });
-  })();
-
-  /* ── Stats Counter ── */
-  (function () {
-    const statEls = document.querySelectorAll('.stat-number[data-target]');
-    function animateCounter(el) {
-      const target = parseFloat(el.dataset.target);
-      const suffix = el.dataset.suffix || '';
-      const decimals = parseInt(el.dataset.decimal || '0');
-      const duration = 1400;
-      const start = performance.now();
-      function tick(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 4);
-        el.textContent = (eased * target).toFixed(decimals) + suffix;
-        if (progress < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) { animateCounter(entry.target); observer.unobserve(entry.target); } });
-    }, { threshold: 0.4 });
-    statEls.forEach(el => observer.observe(el));
-  })();
-
-  /* ── Word Cloud ── */
-  (function () {
-    const words = [
-      { text: 'Anova dan Uji Lanjut', size: 34, color: '#3E83DB' },
-      { text: 'Regresi Data Panel',   size: 28, color: '#2a6abf' },
-      { text: 'SEM PLS',              size: 26, color: '#FFB650' },
-      { text: 'Regresi',              size: 24, color: '#3E83DB' },
-      { text: 'Analisis Multivariat', size: 21, color: '#4a4f5a' },
-      { text: 'Time Series',          size: 20, color: '#4a4f5a' },
-      { text: 'Regresi Logistik',     size: 20, color: '#2a6abf' },
-      { text: 'Non-Parametrik',       size: 17, color: '#8a9ab5' },
-      { text: 'Korelasi',             size: 17, color: '#3E83DB' },
-      { text: 'Uji Beda T-Test',      size: 16, color: '#4a4f5a' },
-      { text: 'Analisis Deskriptif',  size: 16, color: '#FFB650' },
-      { text: 'Rancangan Percobaan',  size: 15, color: '#8a9ab5' },
-    ];
-    words.sort(() => Math.random() - 0.5);
-    const container = document.getElementById('wordCloud');
-    words.forEach(w => {
-      const span = document.createElement('span');
-      span.className = 'word-cloud-item';
-      span.textContent = w.text;
-      span.style.fontSize = w.size + 'px';
-      span.style.color = w.color;
-      container.appendChild(span);
-    });
-  })();
-
-  /* ── Hero background slider ── */
-  (function () {
-    const track = document.getElementById('heroBgTrack');
-    const dots = document.querySelectorAll('#heroDots .hero-dot');
-    let current = 0;
-    const total = 3;
-    let autoTimer = null;
-    function goTo(i) {
-      current = (i + total) % total;
-      track.style.transform = `translateX(-${current * 100}%)`;
-      dots.forEach((d, j) => d.classList.toggle('active', j === current));
-    }
-    function startAuto() { stopAuto(); autoTimer = setInterval(() => goTo(current + 1), 5000); }
-    function stopAuto() { if (autoTimer) clearInterval(autoTimer); }
-    dots.forEach(dot => dot.addEventListener('click', () => { goTo(parseInt(dot.dataset.index)); startAuto(); }));
-    startAuto();
-  })();
-
-  /* ── Slider factory ── */
-  function makeSlider({ trackId, wrapperId, dotsSelector, prevId, nextId, total }) {
-    const track   = document.getElementById(trackId);
-    const wrapper = document.getElementById(wrapperId);
-    const dots    = document.querySelectorAll(dotsSelector);
-    const btnPrev = document.getElementById(prevId);
-    const btnNext = document.getElementById(nextId);
-    let current = 0, autoTimer = null, dragStartX = 0, isDragging = false, dragDelta = 0;
-    function goTo(i) {
-      current = (i + total) % total;
-      track.style.transform = `translateX(-${current * 100}%)`;
-      dots.forEach((d, j) => d.classList.toggle('active', j === current));
-    }
-    function next() { goTo(current + 1); }
-    function prev() { goTo(current - 1); }
-    function startAuto() { stopAuto(); autoTimer = setInterval(next, 5000); }
-    function stopAuto()  { if (autoTimer) clearInterval(autoTimer); }
-    btnNext.addEventListener('click', () => { next(); startAuto(); });
-    btnPrev.addEventListener('click', () => { prev(); startAuto(); });
-    dots.forEach(dot => dot.addEventListener('click', () => { goTo(parseInt(dot.dataset.index)); startAuto(); }));
-    wrapper.addEventListener('mousedown', (e) => { isDragging = true; dragStartX = e.clientX; wrapper.classList.add('dragging'); stopAuto(); e.preventDefault(); });
-    window.addEventListener('mousemove', (e) => {
-      if (!isDragging) return;
-      dragDelta = e.clientX - dragStartX;
-      track.style.transition = 'none';
-      track.style.transform = `translateX(${-(current * 100) + (dragDelta / wrapper.offsetWidth) * 100}%)`;
-    });
-    window.addEventListener('mouseup', () => {
-      if (!isDragging) return;
-      isDragging = false; wrapper.classList.remove('dragging'); track.style.transition = '';
-      if (dragDelta < -50) next(); else if (dragDelta > 50) prev(); else goTo(current);
-      dragDelta = 0; startAuto();
-    });
-    wrapper.addEventListener('touchstart', (e) => { dragStartX = e.touches[0].clientX; stopAuto(); }, { passive: true });
-    wrapper.addEventListener('touchmove', (e) => {
-      dragDelta = e.touches[0].clientX - dragStartX;
-      track.style.transition = 'none';
-      track.style.transform = `translateX(${-(current * 100) + (dragDelta / wrapper.offsetWidth) * 100}%)`;
-    }, { passive: true });
-    wrapper.addEventListener('touchend', () => {
-      track.style.transition = '';
-      if (dragDelta < -50) next(); else if (dragDelta > 50) prev(); else goTo(current);
-      dragDelta = 0; startAuto();
-    });
-    startAuto();
-  }
-
-  makeSlider({ trackId: 'collabSliderTrack', wrapperId: 'collabSliderWrapper', dotsSelector: '#collabSliderDots .slider-dot', prevId: 'colBtnPrev', nextId: 'colBtnNext', total: 3 });
-</script>
 </body>
 </html>

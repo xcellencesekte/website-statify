@@ -3,431 +3,717 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "primary":            "#3E83DB",
-            "on-primary":         "#ffffff",
-            "primary-container":  "#2D2E31",
-            "on-primary-container": "#FFD54F",
-            "primary-fixed":      "#d0e4f9",
-            "primary-fixed-dim":  "#a3c8f2",
-            "on-primary-fixed":   "#0a1f3d",
-            "on-primary-fixed-variant": "#1e4a82",
-            "inverse-primary":    "#a3c8f2",
-
-            "secondary":          "#FFD54F",
-            "on-secondary":       "#2D2E31",
-            "secondary-container":"#FFF3C4",
-            "on-secondary-container": "#8a6200",
-            "secondary-fixed":    "#FFE082",
-            "secondary-fixed-dim":"#FFD54F",
-            "on-secondary-fixed": "#3d2a00",
-            "on-secondary-fixed-variant": "#6b4700",
-
-            "tertiary":           "#FFB650",
-            "on-tertiary":        "#ffffff",
-            "tertiary-container": "#FFF0D6",
-            "on-tertiary-container": "#FFB650",
-
-            "background":         "#FDFDFD",
-            "on-background":      "#1a1a1a",
-            "surface":            "#FDFDFD",
-            "on-surface":         "#1a1a1a",
-            "surface-variant":    "#EEF2F8",
-            "on-surface-variant": "#4a4f5a",
-            "surface-dim":        "#dde3eb",
-            "surface-bright":     "#FDFDFD",
-            "surface-tint":       "#3E83DB",
-            "surface-container-lowest": "#ffffff",
-            "surface-container-low":    "#f4f7fb",
-            "surface-container":        "#edf1f7",
-            "surface-container-high":   "#e3e9f2",
-            "surface-container-highest":"#d8e0ec",
-
-            "outline":            "#8a9ab5",
-            "outline-variant":    "#cdd5e0",
-            "inverse-surface":    "#2D2E31",
-            "inverse-on-surface": "#f0f4fa",
-            "error":              "#ba1a1a",
-            "on-error":           "#ffffff",
-            "error-container":    "#ffdad6",
-            "on-error-container": "#93000a",
-          },
-          fontFamily: {
-            "body-md": ["Inter"], "label-sm": ["Inter"], "body-sm": ["Inter"],
-            "label-md": ["Inter"], "headline-md": ["Manrope"], "headline-lg": ["Manrope"],
-            "display-xl": ["Manrope"], "body-lg": ["Inter"]
-          },
-          fontSize: {
-            "body-md": ["16px", {lineHeight:"24px", fontWeight:"400"}],
-            "label-sm": ["12px", {lineHeight:"14px", letterSpacing:"0.05em", fontWeight:"500"}],
-            "body-sm": ["14px", {lineHeight:"20px", fontWeight:"400"}],
-            "label-md": ["14px", {lineHeight:"16px", letterSpacing:"0.02em", fontWeight:"600"}],
-            "headline-md": ["24px", {lineHeight:"32px", fontWeight:"600"}],
-            "headline-lg": ["32px", {lineHeight:"40px", letterSpacing:"-0.01em", fontWeight:"600"}],
-            "display-xl": ["48px", {lineHeight:"56px", letterSpacing:"-0.02em", fontWeight:"700"}],
-            "body-lg": ["18px", {lineHeight:"28px", fontWeight:"400"}]
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-    body { background-color: #FDFDFD; color: #1a1a1a; overflow-x: hidden; }
-
-    /* ── Mobile Menu ── */
-    #mobileMenu {
-      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
-      max-height: 0; opacity: 0; overflow: hidden;
-    }
-    #mobileMenu.open { max-height: 400px; opacity: 1; }
-    #bar1, #bar2, #bar3 { transition: transform 0.3s ease, opacity 0.3s ease; }
-
-    /* ── Scroll Reveal ── */
-    .reveal {
-      opacity: 0; transform: translateY(28px);
-      transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
-    }
-    @media (min-width: 768px) {
-      .reveal.reveal-left  { transform: translateX(-36px); }
-      .reveal.reveal-right { transform: translateX(36px); }
-    }
-    .reveal.visible { opacity: 1; transform: none; }
-    .reveal-stagger > * {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1);
-    }
-    .reveal-stagger.visible > *:nth-child(1) { transition-delay: 0.05s; }
-    .reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.12s; }
-    .reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.19s; }
-    .reveal-stagger.visible > *:nth-child(4) { transition-delay: 0.26s; }
-    .reveal-stagger.visible > *:nth-child(5) { transition-delay: 0.33s; }
-    .reveal-stagger.visible > *:nth-child(6) { transition-delay: 0.40s; }
-    .reveal-stagger.visible > *:nth-child(7) { transition-delay: 0.47s; }
-    .reveal-stagger.visible > * { opacity: 1; transform: none; }
-
-    /* ── Timeline — updated to blue/yellow palette ── */
-    .timeline { position: relative; }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 20px; top: 0; bottom: 0; width: 2px;
-      background: linear-gradient(to bottom, #3E83DB, #FFD54F);
-    }
-    @media (min-width: 768px) {
-      .timeline::before { left: 50%; transform: translateX(-1px); }
-    }
-    .timeline-item {
-      position: relative;
-      padding-left: 56px;
-      padding-bottom: 40px;
-    }
-    @media (min-width: 768px) {
-      .timeline-item { padding-left: 0; padding-bottom: 48px; }
-      .timeline-item:nth-child(odd)  { padding-right: calc(50% + 40px); text-align: right; }
-      .timeline-item:nth-child(even) { padding-left:  calc(50% + 40px); text-align: left; }
-    }
-    .timeline-dot {
-      position: absolute;
-      left: 12px; top: 6px;
-      width: 18px; height: 18px;
-      border-radius: 50%;
-      background: #3E83DB;
-      border: 3px solid #FDFDFD;
-      box-shadow: 0 0 0 2px #3E83DB;
-      z-index: 1;
-    }
-    @media (min-width: 768px) {
-      .timeline-dot { left: 50%; transform: translateX(-50%); }
-    }
-    .timeline-item:last-child { padding-bottom: 0; }
-
-    /* ── Hak Klien — blue gradient ── */
-    .hak-card {
-      background: linear-gradient(135deg, #3E83DB 0%, #1e5db0 100%);
-      border-radius: 16px;
-      padding: 32px;
-      color: white;
-    }
-    @media (min-width: 640px) { .hak-card { padding: 40px; } }
-  </style>
+  <title>Guidelines: Alur, Tarif &amp; Ketentuan Layanan | Statify</title>
+  <meta name="description" content="Panduan layanan Statify: alur pemesanan 6 langkah, daftar tarif lengkap per metode analisis, biaya mendesak, ketentuan revisi 7 hari, dan FAQ."/>
+  <link rel="canonical" href="https://website-statify-omega.vercel.app/guidelines"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <link rel="icon" type="image/png" href="/source/logo.png"/>
+  <link rel="apple-touch-icon" href="/source/logo.png"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Statify"/>
+  <meta property="og:locale" content="id_ID"/>
+  <meta property="og:title" content="Guidelines: Alur, Tarif &amp; Ketentuan Layanan | Statify"/>
+  <meta property="og:description" content="Panduan layanan Statify: alur pemesanan 6 langkah, daftar tarif lengkap per metode analisis, biaya mendesak, ketentuan revisi 7 hari, dan FAQ."/>
+  <meta property="og:url" content="https://website-statify-omega.vercel.app/guidelines"/>
+  <meta property="og:image" content="https://website-statify-omega.vercel.app/source/img/og-image.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Guidelines: Alur, Tarif &amp; Ketentuan Layanan | Statify"/>
+  <meta name="twitter:description" content="Panduan layanan Statify: alur pemesanan 6 langkah, daftar tarif lengkap per metode analisis, biaya mendesak, ketentuan revisi 7 hari, dan FAQ."/>
+  <meta name="twitter:image" content="https://website-statify-omega.vercel.app/source/img/og-image.jpg"/>
+<!-- partial:head-assets -->
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=analytics,arrow_back,arrow_forward,article,assignment,biotech,bolt,business_center,chat,chat_bubble,check,chevron_left,chevron_right,cleaning_services,close,code,database,description,edit_note,event_available,expand_more,group_work,help,history_edu,home,hub,image_search,info,mail,menu_book,model_training,more_horiz,payments,person,play_arrow,receipt_long,schedule,school,science,search,search_insights,send,shield,smart_toy,star,star_half,task_alt,timeline,trending_up,video_call&display=block"/>
+  <link rel="stylesheet" href="../assets/css/site.css"/>
+  <script src="../assets/js/site.js" defer></script>
+<!-- /partial:head-assets -->
+  <script src="../assets/js/guidelines.js" defer></script>
 </head>
-<body class="font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
-
-<!-- ── NAVBAR ── -->
-<nav class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant shadow-sm">
-  <div class="flex justify-between items-center w-full px-4 md:px-8 h-16 md:h-20 max-w-7xl mx-auto">
-    <a href="#" class="flex items-center gap-2 min-w-0">
-      <img src="../source/logo.png" alt="Statify" class="h-20 md:h-32 w-auto object-contain flex-shrink-0"/>
+<body data-page="guidelines">
+<!-- partial:nav -->
+<a href="#main" class="skip-link">Lewati ke konten utama</a>
+<nav class="site-nav" aria-label="Navigasi utama">
+  <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 md:h-20 md:px-8">
+    <a href="../homepage_desktop/index.html" class="flex min-w-0 items-center gap-2" aria-label="Statify, ke beranda">
+      <img src="../source/logo.png" alt="" width="380" height="218" class="h-20 w-auto flex-shrink-0 object-contain md:h-32"/>
     </a>
-    <div class="hidden md:flex items-center gap-8 font-manrope text-sm font-semibold tracking-tight">
-      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../homepage_desktop/index.html">Home</a>
-      <a class="text-primary border-b-2 border-primary pb-1" href="../guidelines_desktop/index.html">Guidelines</a>
-      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a>
-      <a class="text-on-surface-variant font-medium hover:text-on-background transition-colors" href="../kontak_desktop/index.html">Kontak</a>
+    <div class="hidden items-center gap-8 font-manrope text-sm tracking-tight md:flex">
+      <a class="nav-link" data-page="home" href="../homepage_desktop/index.html">Home</a>
+      <a class="nav-link" data-page="guidelines" aria-current="page" href="../guidelines_desktop/index.html">Guidelines</a>
+      <a class="nav-link" data-page="layanan" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a>
     </div>
     <div class="flex items-center gap-2">
-      <a href="https://wa.me/6285165693476"
-         class="bg-primary text-on-primary px-4 py-2 md:px-6 md:py-2.5 rounded font-manrope text-xs md:text-sm font-bold tracking-tight hover:opacity-90 active:scale-95 transition-all block text-center no-underline whitespace-nowrap flex-shrink-0">
-        Konsultasikan
-      </a>
-      <button id="mobileMenuBtn"
-              class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] rounded-lg hover:bg-surface-container transition-colors flex-shrink-0"
-              aria-label="Buka menu">
-        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar1"></span>
-        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar2"></span>
-        <span class="block w-5 h-[2px] bg-on-background rounded" id="bar3"></span>
+      <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu"
+              class="flex h-11 w-11 flex-shrink-0 flex-col items-center justify-center gap-[5px] rounded-lg transition-colors hover:bg-surface-container md:hidden">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
       </button>
     </div>
   </div>
-  <div id="mobileMenu" class="md:hidden border-t border-outline-variant bg-white px-4 py-0">
-    <div class="py-3 space-y-1">
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../homepage_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">home</span>Home
-      </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-primary bg-primary/10 font-manrope" href="../guidelines_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">menu_book</span>Guidelines
-      </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../layanan_biaya_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">payments</span>Layanan &amp; Biaya
-      </a>
-      <a class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors font-manrope" href="../kontak_desktop/index.html">
-        <span class="material-symbols-outlined text-[18px]">mail</span>Kontak
-      </a>
+  <div id="mobileMenu" class="border-t border-outline-variant bg-white px-4 md:hidden">
+    <div class="space-y-1 py-3">
+      <a class="mobile-link" data-page="home" href="../homepage_desktop/index.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>Home</a>
+      <a class="mobile-link" data-page="guidelines" aria-current="page" href="../guidelines_desktop/index.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>Guidelines</a>
+      <a class="mobile-link" data-page="layanan" href="../layanan_biaya_desktop/index.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>Layanan &amp; Biaya</a>
     </div>
   </div>
 </nav>
+<!-- /partial:nav -->
 
-<!-- ── MAIN ── -->
-<main class="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-16">
+<main id="main">
 
-  <!-- Header -->
-  <header class="mb-12 md:mb-20 flex flex-col md:flex-row justify-between items-center gap-8 reveal">
-    <div class="max-w-2xl">
-      <h1 class="font-manrope text-[32px] md:text-[48px] font-bold leading-tight text-primary mb-4">Guidelines &amp; Protokol</h1>
-      <p class="text-base md:text-lg text-on-surface-variant leading-relaxed">
-        Standar operasional prosedur kami dirancang untuk menjamin integritas data dan kepuasan klien melalui proses yang transparan dan terukur.
-      </p>
+<header class="hero-section on-dark gl-hero" aria-labelledby="gl-title">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div class="relative z-[2] mx-auto max-w-3xl px-4 py-10 text-center md:py-12">
+    <h1 id="gl-title" class="hero-title">Guidelines</h1>
+    <p class="hero-lead mx-auto !mb-6">Alur layanan, tarif, dan ketentuan revisi di Statify.</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a class="btn-primary" href="#tarif">Daftar tarif <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a class="btn-ghost-dark" href="#alur">Alur pemesanan</a>
     </div>
-    <div class="flex-shrink-0 w-full md:w-2/5 max-w-[400px]">
-      <div class="aspect-square rounded-xl overflow-hidden shadow-lg">
-        <img src="../source/gambar%206.JPG" alt="Guidelines & Protokol" class="w-full h-full object-cover"/>
+  </div>
+</header>
+
+<div class="gl-layout">
+  <nav class="gl-toc" aria-label="Daftar isi">
+    <details id="toc" open>
+      <summary>Daftar isi</summary>
+      <ul id="toc-links">
+        <li><a class="toc-l2" href="#kebijakan">Kebijakan umum</a>
+          <ul>
+            <li><a class="toc-l3" href="#privasi">Privasi dan integritas</a></li>
+            <li><a class="toc-l3" href="#syarat">Data dan pengembalian dana</a></li>
+          </ul>
+        </li>
+        <li><a class="toc-l2" href="#alur">Alur layanan</a></li>
+        <li><a class="toc-l2" href="#harga">Harga dan pembayaran</a>
+          <ul>
+            <li><a class="toc-l3" href="#tarif">Daftar tarif</a></li>
+            <li><a class="toc-l3" href="#faktor">Faktor harga</a></li>
+            <li><a class="toc-l3" href="#bayar">Pembayaran</a></li>
+            <li><a class="toc-l3" href="#mendesak">Biaya mendesak</a></li>
+            <li><a class="toc-l3" href="#software">Software</a></li>
+          </ul>
+        </li>
+        <li><a class="toc-l2" href="#revisi">Revisi dan evaluasi</a>
+          <ul>
+            <li><a class="toc-l3" href="#hak">Hak Anda (paket Deluxe)</a></li>
+            <li><a class="toc-l3" href="#evaluasi">Evaluasi</a></li>
+          </ul>
+        </li>
+        <li><a class="toc-l2" href="#faq">FAQ</a>
+          <ul>
+            <li><a class="toc-l3" href="#faq-metode-di-luar-daftar">Metode di luar daftar</a></li>
+            <li><a class="toc-l3" href="#faq-data-dan-eksplorasi">Data dan eksplorasi</a></li>
+            <li><a class="toc-l3" href="#faq-statistik-dan-pemodelan">Statistik dan pemodelan</a></li>
+            <li><a class="toc-l3" href="#faq-percobaan-dan-survei">Percobaan dan survei</a></li>
+            <li><a class="toc-l3" href="#faq-machine-learning-teks-dan-citra">Machine learning, teks, dan citra</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </nav>
+
+  <div class="gl-content">
+
+  <section class="gl-bab" aria-labelledby="kebijakan">
+    <h2 class="gl-h2" id="kebijakan">Kebijakan umum</h2>
+    <div class="gl-card reveal">
+      <h3 class="gl-h3" id="privasi">Privasi dan integritas</h3>
+      <ul class="gl-list">
+        <li>Data mentah, laporan, dan hasil analisis Anda kami rahasiakan.</li>
+        <li>Anda dapat meminta Non-Disclosure Agreement (NDA) jika diperlukan.</li>
+        <li>Kami tidak memanipulasi atau memalsukan data, termasuk jika hasilnya tidak sesuai harapan.</li>
+      </ul>
+    </div>
+    <div class="gl-card reveal">
+      <h3 class="gl-h3" id="syarat">Data dan pengembalian dana</h3>
+      <ul class="gl-list">
+        <li>Berikan data yang lengkap dan bersih sebelum analisis.</li>
+        <li>Jika kualitas data buruk, pembersihan data dapat dilakukan dengan biaya tambahan.</li>
+        <li>Tidak ada pengembalian dana, kecuali terjadi kegagalan layanan yang kritis.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="gl-bab" aria-labelledby="alur">
+    <h2 class="gl-h2" id="alur">Alur layanan</h2>
+    <div class="gl-card reveal">
+      <p class="text-sm text-on-surface-variant md:text-[15px]">Alur ini untuk paket Deluxe (analisis kami kerjakan). Paket Basic berisi konsultasi dan rekaman meeting.</p>
+      <p class="alur-ket"><span class="is-anda">Anda</span><span class="is-statify">Statify</span></p>
+      <ol class="alur">
+      <li class="alur-step is-anda">
+        <div class="alur-node" aria-hidden="true"><i>1</i><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg></div>
+        <div><b>Isi formulir</b>Di website Statify.</div>
+      </li>
+      <li class="alur-step is-statify">
+        <div class="alur-node" aria-hidden="true"><i>2</i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg></div>
+        <div><b>CP menghubungi Anda</b>Pesanan diterima, lalu kami carikan konsultan yang paling sesuai.</div>
+      </li>
+      <li class="alur-step is-berdua">
+        <div class="alur-node" aria-hidden="true"><i>3</i><svg viewBox="0 0 24 24"><path d="M8 4H5v17h14V4h-3M8 3h8v4H8zM8 14l3 3 5-6"/></svg></div>
+        <div><b>Meet pertama</b>Konsultan chat Anda, lalu cek apakah data cocok dengan metode yang diminta.</div>
+      </li>
+      <li class="alur-step is-statify">
+        <div class="alur-node" aria-hidden="true"><i>4</i><svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></svg></div>
+        <div><b>Proses analisis</b>Sesuai hasil meet dan tenggat.</div>
+      </li>
+      <li class="alur-step is-berdua">
+        <div class="alur-node" aria-hidden="true"><i>5</i><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg></div>
+        <div><b>Nota dan pembayaran</b>CP mengabari analisis selesai dan mengirim nota. Anda membayar.</div>
+      </li>
+      <li class="alur-step is-berdua">
+        <div class="alur-node" aria-hidden="true"><i>6</i><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></div>
+        <div><b>Hasil dan interpretasi</b>Laporan (Word dan PDF), sintaks, output, penjelasan lewat Zoom, dan rekaman meeting.</div>
+        <span class="alur-revisi">Revisi: maks. 7 hari, khusus kesalahan analisis</span>
+      </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="gl-bab" aria-labelledby="harga">
+    <h2 class="gl-h2" id="harga">Harga dan pembayaran</h2>
+    <div class="gl-card reveal">
+      <h3 class="gl-h3" id="tarif">Daftar tarif</h3>
+      <div class="cari" id="cari">
+        <label class="cari-seg" for="cari-analisis"><b>Analisis</b>
+          <input id="cari-analisis" type="search" placeholder="Mis. regresi" autocomplete="off"/>
+        </label>
+        <button type="button" class="cari-seg" id="pilih-kategori" aria-haspopup="listbox" aria-expanded="false"><b>Kategori</b><span id="nama-kategori">Semua kategori</span></button>
+        <button type="button" class="cari-tombol" id="cari-tombol" aria-label="Cari">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span><span class="cari-label">Cari</span>
+        </button>
+        <div class="cari-panel" id="cari-panel" hidden><div class="cari-opsi" id="cari-opsi"></div></div>
+      </div>
+      <div id="daftar-tarif" class="daftar-tarif">
+        <section class="price-group" id="tarif-konsultasi-eksplorasi-dan-visualisasi" data-kategori="Konsultasi, eksplorasi, dan visualisasi" aria-label="Konsultasi, eksplorasi, dan visualisasi">
+          <h4 class="price-cat">Konsultasi, eksplorasi, dan visualisasi</h4>
+          <ul>
+          <li class="price-row" data-nama="Konsultasi Data"><span>Konsultasi Data</span><span class="price-value">Rp75.000</span></li>
+          <li class="price-row" data-nama="Konsultasi Metode"><span>Konsultasi Metode</span><span class="price-value">Rp75.000</span></li>
+          <li class="price-row" data-nama="Konsultasi Hasil"><span>Konsultasi Hasil</span><span class="price-value">Rp75.000</span></li>
+          <li class="price-row" data-nama="Exploratory Data Analysis (EDA)"><span>Exploratory Data Analysis (EDA)</span><span class="price-value">Rp150.000</span></li>
+          <li class="price-row" data-nama="Visualisasi Data"><span>Visualisasi Data</span><span class="price-value">Rp250.000</span></li>
+          <li class="price-row" data-nama="Eksplorasi Spasial"><span>Eksplorasi Spasial</span><span class="price-value">Rp200.000</span></li>
+          <li class="price-row" data-nama="Dashboarding"><span>Dashboarding</span><span class="price-value">Rp650.000</span></li>
+          <li class="price-row" data-nama="Data Cleaning &amp; Preprocessing"><span>Data Cleaning &amp; Preprocessing</span><span class="price-value">Rp200.000</span></li>
+          </ul>
+        </section>
+        <section class="price-group" id="tarif-uji-statistik-dan-korelasi" data-kategori="Uji statistik dan korelasi" aria-label="Uji statistik dan korelasi">
+          <h4 class="price-cat">Uji statistik dan korelasi</h4>
+          <ul>
+          <li class="price-row" data-nama="Uji T (One-Sample / Independent / Paired)"><span>Uji T (One-Sample / Independent / Paired)</span><span class="price-value">Rp150.000</span></li>
+          <li class="price-row" data-nama="ANOVA One-Way*"><span>ANOVA One-Way*</span><span class="price-value">Rp150.000</span></li>
+          <li class="price-row" data-nama="ANOVA Two-Way*"><span>ANOVA Two-Way*</span><span class="price-value">Rp200.000</span></li>
+          <li class="price-row" data-nama="Repeated Measures ANOVA"><span>Repeated Measures ANOVA</span><span class="price-value">Rp200.000</span></li>
+          <li class="price-row" data-nama="ANCOVA"><span>ANCOVA</span><span class="price-value">Rp200.000</span></li>
+          <li class="price-row" data-nama="MANOVA*"><span>MANOVA*</span><span class="price-value">Rp300.000</span></li>
+          <li class="price-row" data-nama="MANCOVA"><span>MANCOVA</span><span class="price-value">Rp300.000</span></li>
+          <li class="price-row" data-nama="Uji Lanjut"><span>Uji Lanjut</span><span class="price-value">Rp100.000</span></li>
+          <li class="price-row" data-nama="Uji Chi-Square"><span>Uji Chi-Square</span><span class="price-value">Rp100.000</span></li>
+          <li class="price-row" data-nama="Uji Mann-Whitney"><span>Uji Mann-Whitney</span><span class="price-value">Rp125.000</span></li>
+          <li class="price-row" data-nama="Uji Wilcoxon"><span>Uji Wilcoxon</span><span class="price-value">Rp125.000</span></li>
+          <li class="price-row" data-nama="Uji Kruskal-Wallis"><span>Uji Kruskal-Wallis</span><span class="price-value">Rp125.000</span></li>
+          <li class="price-row" data-nama="Uji Friedman"><span>Uji Friedman</span><span class="price-value">Rp125.000</span></li>
+          <li class="price-row" data-nama="Uji McNemar"><span>Uji McNemar</span><span class="price-value">Rp125.000</span></li>
+          <li class="price-row" data-nama="Uji Cochran"><span>Uji Cochran</span><span class="price-value">Rp125.000</span></li>
+          <li class="price-row" data-nama="Korelasi Pearson"><span>Korelasi Pearson</span><span class="price-value">Rp100.000</span></li>
+          <li class="price-row" data-nama="Korelasi Spearman"><span>Korelasi Spearman</span><span class="price-value">Rp100.000</span></li>
+          <li class="price-row" data-nama="Uji Validitas &amp; Reliabilitas"><span>Uji Validitas &amp; Reliabilitas</span><span class="price-value">Rp150.000</span></li>
+          </ul>
+        </section>
+        <section class="price-group" id="tarif-regresi-dan-analisis-jalur" data-kategori="Regresi dan analisis jalur" aria-label="Regresi dan analisis jalur">
+          <h4 class="price-cat">Regresi dan analisis jalur</h4>
+          <ul>
+          <li class="price-row" data-nama="Regresi Linear Sederhana"><span>Regresi Linear Sederhana</span><span class="price-value">Rp200.000</span></li>
+          <li class="price-row" data-nama="Regresi Linear Berganda"><span>Regresi Linear Berganda</span><span class="price-value">Rp300.000</span></li>
+          <li class="price-row" data-nama="Regresi Nonlinear"><span>Regresi Nonlinear</span><span class="price-value">Rp350.000</span></li>
+          <li class="price-row" data-nama="Regresi Logistik Biner"><span>Regresi Logistik Biner</span><span class="price-value">Rp300.000</span></li>
+          <li class="price-row" data-nama="Regresi Logistik Multinomial"><span>Regresi Logistik Multinomial</span><span class="price-value">Rp400.000</span></li>
+          <li class="price-row" data-nama="Regresi Data Panel"><span>Regresi Data Panel</span><span class="price-value">Rp400.000</span></li>
+          <li class="price-row" data-nama="Analisis Jalur (Path Analysis)"><span>Analisis Jalur (Path Analysis)</span><span class="price-value">Rp300.000</span></li>
+          <li class="price-row" data-nama="Lasso / Ridge Regression"><span>Lasso / Ridge Regression</span><span class="price-value">Rp350.000</span></li>
+          </ul>
+        </section>
+        <section class="price-group" id="tarif-multivariat-dan-sem" data-kategori="Multivariat dan SEM" aria-label="Multivariat dan SEM">
+          <h4 class="price-cat">Multivariat dan SEM</h4>
+          <ul>
+          <li class="price-row" data-nama="PCA &amp; Analisis Biplot"><span>PCA &amp; Analisis Biplot</span><span class="price-value">Rp300.000</span></li>
+          <li class="price-row" data-nama="Analisis Faktor"><span>Analisis Faktor</span><span class="price-value">Rp250.000</span></li>
+          <li class="price-row" data-nama="Analisis Klaster"><span>Analisis Klaster</span><span class="price-value">Rp250.000</span></li>
+          <li class="price-row" data-nama="Analisis Klaster Longitudinal"><span>Analisis Klaster Longitudinal</span><span class="price-value">Rp450.000</span></li>
+          <li class="price-row" data-nama="Analisis Diskriminan"><span>Analisis Diskriminan</span><span class="price-value">Rp250.000</span></li>
+          <li class="price-row" data-nama="Analisis Korespondensi"><span>Analisis Korespondensi</span><span class="price-value">Rp250.000</span></li>
+          <li class="price-row" data-nama="Multidimensional Scaling (MDS)"><span>Multidimensional Scaling (MDS)</span><span class="price-value">Rp350.000</span></li>
+          <li class="price-row" data-nama="Analisis Korelasi Kanonik"><span>Analisis Korelasi Kanonik</span><span class="price-value">Rp300.000</span></li>
+          <li class="price-row" data-nama="SEM PLS"><span>SEM PLS</span><span class="price-value">Rp450.000</span></li>
+          <li class="price-row" data-nama="SEM AMOS"><span>SEM AMOS</span><span class="price-value">Rp450.000</span></li>
+          </ul>
+        </section>
+        <section class="price-group" id="tarif-analisis-percobaan" data-kategori="Analisis percobaan" aria-label="Analisis percobaan">
+          <h4 class="price-cat">Analisis percobaan</h4>
+          <ul>
+          <li class="price-row" data-nama="Analisis Percobaan Satu Faktor (RAL/RAKL/RBSL)"><span>Analisis Percobaan Satu Faktor (RAL/RAKL/RBSL)</span><span class="price-value">Rp150.000</span></li>
+          <li class="price-row" data-nama="Analisis Percobaan Faktorial"><span>Analisis Percobaan Faktorial</span><span class="price-value">Rp200.000</span></li>
+          <li class="price-row" data-nama="Response Surface Methodology (RSM)"><span>Response Surface Methodology (RSM)</span><span class="price-value">Rp300.000</span></li>
+          </ul>
+        </section>
+        <section class="price-group" id="tarif-deret-waktu-dan-spasial" data-kategori="Deret waktu dan spasial" aria-label="Deret waktu dan spasial">
+          <h4 class="price-cat">Deret waktu dan spasial</h4>
+          <ul>
+          <li class="price-row" data-nama="ARIMA"><span>ARIMA</span><span class="price-value">Rp300.000</span></li>
+          <li class="price-row" data-nama="ARIMAX"><span>ARIMAX</span><span class="price-value">Rp400.000</span></li>
+          <li class="price-row" data-nama="SARIMA"><span>SARIMA</span><span class="price-value">Rp400.000</span></li>
+          <li class="price-row" data-nama="SARIMAX"><span>SARIMAX</span><span class="price-value">Rp500.000</span></li>
+          <li class="price-row" data-nama="ARIMA-GARCH"><span>ARIMA-GARCH</span><span class="price-value">Rp450.000</span></li>
+          <li class="price-row" data-nama="ARIMA Intervensi"><span>ARIMA Intervensi</span><span class="price-value">Rp400.000</span></li>
+          <li class="price-row" data-nama="VAR"><span>VAR</span><span class="price-value">Rp400.000</span></li>
+          <li class="price-row" data-nama="VECM"><span>VECM</span><span class="price-value">Rp450.000</span></li>
+          <li class="price-row" data-nama="VARX"><span>VARX</span><span class="price-value">Rp500.000</span></li>
+          <li class="price-row" data-nama="VARMAX"><span>VARMAX</span><span class="price-value">Rp550.000</span></li>
+          <li class="price-row" data-nama="BSTS (Bayesian Structural Time Series)"><span>BSTS (Bayesian Structural Time Series)</span><span class="price-value">Rp500.000</span></li>
+          <li class="price-row" data-nama="Regresi Spasial"><span>Regresi Spasial</span><span class="price-value">Rp300.000</span></li>
+          <li class="price-row" data-nama="GWR (Geographically Weighted Regression)"><span>GWR (Geographically Weighted Regression)</span><span class="price-value">Rp400.000</span></li>
+          <li class="price-row" data-nama="GWPR / GTWR"><span>GWPR / GTWR</span><span class="price-value">Rp550.000</span></li>
+          </ul>
+        </section>
+        <section class="price-group" id="tarif-machine-learning" data-kategori="Machine learning" aria-label="Machine learning">
+          <h4 class="price-cat">Machine learning</h4>
+          <ul>
+          <li class="price-row" data-nama="Predictive Modeling for Regression Tasks"><span>Predictive Modeling for Regression Tasks</span><span class="price-value">Rp500.000</span></li>
+          <li class="price-row" data-nama="Predictive Classification Modeling"><span>Predictive Classification Modeling</span><span class="price-value">Rp500.000</span></li>
+          <li class="price-row" data-nama="Time Series Machine Learning"><span>Time Series Machine Learning</span><span class="price-value">Rp700.000</span></li>
+          </ul>
+        </section>
+        <section class="price-group" id="tarif-analisis-teks-nlp" data-kategori="Analisis teks (NLP)" aria-label="Analisis teks (NLP)">
+          <h4 class="price-cat">Analisis teks (NLP)</h4>
+          <ul>
+          <li class="price-row" data-nama="Sentiment Analysis"><span>Sentiment Analysis</span><span class="price-value">Rp500.000</span></li>
+          <li class="price-row" data-nama="Topic Modeling"><span>Topic Modeling</span><span class="price-value">Rp550.000</span></li>
+          <li class="price-row" data-nama="Text Classification"><span>Text Classification</span><span class="price-value">Rp550.000</span></li>
+          <li class="price-row" data-nama="Named Entity Recognition (NER)"><span>Named Entity Recognition (NER)</span><span class="price-value">Rp600.000</span></li>
+          <li class="price-row" data-nama="Transformer-based NLP (BERT / IndoBERT / Fine-tuning)"><span>Transformer-based NLP (BERT / IndoBERT / Fine-tuning)</span><span class="price-value">Rp650.000</span></li>
+          </ul>
+        </section>
+        <section class="price-group" id="tarif-computer-vision" data-kategori="Computer vision" aria-label="Computer vision">
+          <h4 class="price-cat">Computer vision</h4>
+          <ul>
+          <li class="price-row" data-nama="Image Classification"><span>Image Classification</span><span class="price-value">Rp600.000</span></li>
+          <li class="price-row" data-nama="Object Detection"><span>Object Detection</span><span class="price-value">Rp800.000</span></li>
+          <li class="price-row" data-nama="Object Segmentation"><span>Object Segmentation</span><span class="price-value">Rp900.000</span></li>
+          <li class="price-row" data-nama="Visual Feature Representation Analysis"><span>Visual Feature Representation Analysis</span><span class="price-value">Rp650.000</span></li>
+          <li class="price-row" data-nama="Advanced Computer Vision Modeling"><span>Advanced Computer Vision Modeling</span><span class="price-value">Custom Quote</span></li>
+          </ul>
+        </section>
+        <section class="price-group" id="tarif-survei-dan-sampling" data-kategori="Survei dan sampling" aria-label="Survei dan sampling">
+          <h4 class="price-cat">Survei dan sampling</h4>
+          <ul>
+          <li class="price-row" data-nama="Perancangan Survei"><span>Perancangan Survei</span><span class="price-value">Rp200.000</span></li>
+          <li class="price-row" data-nama="Stratified Sampling"><span>Stratified Sampling</span><span class="price-value">Rp200.000</span></li>
+          <li class="price-row" data-nama="Cluster Sampling"><span>Cluster Sampling</span><span class="price-value">Rp200.000</span></li>
+          </ul>
+        </section>
+        <section class="price-group" id="tarif-survival-dan-meta-analisis" data-kategori="Survival dan meta-analisis" aria-label="Survival dan meta-analisis">
+          <h4 class="price-cat">Survival dan meta-analisis</h4>
+          <ul>
+          <li class="price-row" data-nama="Kaplan-Meier"><span>Kaplan-Meier</span><span class="price-value">Rp250.000</span></li>
+          <li class="price-row" data-nama="Regresi Cox"><span>Regresi Cox</span><span class="price-value">Rp300.000</span></li>
+          <li class="price-row" data-nama="Meta-Analisis Dasar"><span>Meta-Analisis Dasar</span><span class="price-value">Rp400.000</span></li>
+          <li class="price-row" data-nama="Meta-Analisis Lanjut / Network Meta-Analysis"><span>Meta-Analisis Lanjut / Network Meta-Analysis</span><span class="price-value">Rp600.000</span></li>
+          </ul>
+        </section>
+        <section class="price-group" id="tarif-data-scraping-dan-pelatihan" data-kategori="Data scraping dan pelatihan" aria-label="Data scraping dan pelatihan">
+          <h4 class="price-cat">Data scraping dan pelatihan</h4>
+          <ul>
+          <li class="price-row" data-nama="Data Scraping Web Statis"><span>Data Scraping Web Statis</span><span class="price-value">Rp200.000</span></li>
+          <li class="price-row" data-nama="Data Scraping Web Dinamis / Kompleks"><span>Data Scraping Web Dinamis / Kompleks</span><span class="price-value">Rp300.000</span></li>
+          <li class="price-row" data-nama="Pelatihan &amp; Workshop"><span>Pelatihan &amp; Workshop</span><span class="price-value">Custom Quote (mulai Rp500.000)</span></li>
+          <li class="price-row" data-nama="Pengajaran Privat"><span>Pengajaran Privat</span><span class="price-value">Rp200.000</span></li>
+          </ul>
+        </section>
+      </div>
+      <p id="tarif-kosong" class="mt-4 text-sm text-on-surface-variant" hidden>Tidak ada di daftar. Metode lain bisa didiskusikan dengan CP.</p>
+      <div class="gl-note">
+        <span class="material-symbols-outlined" aria-hidden="true">info</span>
+        <ul>
+          <li>Sesi konsultasi (data, metode, atau hasil): 2 jam.</li>
+          <li>Pengerjaan analisis: 5 hari kerja.</li>
+          <li>Tanda * berarti harga belum termasuk uji lanjut.</li>
+        </ul>
       </div>
     </div>
-  </header>
-
-  <!-- Content -->
-  <div class="space-y-16 md:space-y-24">
-
-    <!-- ── ALUR ANALISIS: TIMELINE ── -->
-    <section id="alur-analisis" class="scroll-mt-24">
-      <div class="flex items-center gap-4 mb-10 reveal">
-        <!-- Accent bar — tertiary orange -->
-        <div class="h-10 w-1 rounded-full flex-shrink-0" style="background:#FFB650;"></div>
-        <h2 class="font-manrope text-[22px] md:text-[32px] font-semibold text-primary">Alur Analisis Data</h2>
+    <div class="gl-grid-2">
+      <div class="gl-card reveal">
+        <h3 class="gl-h3" id="faktor">Faktor harga</h3>
+        <ul class="gl-list">
+          <li>Dimensi data (jumlah variabel dan observasi).</li>
+          <li>Tingkat kesulitan analisis.</li>
+          <li>Tenggat waktu.</li>
+        </ul>
       </div>
-
-      <div class="timeline reveal-stagger">
-
-        <!-- Step 01 -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">01</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Pengisian Formulir</h4>
-            <p class="text-sm text-on-surface-variant leading-relaxed">Klien mengisi formulir pemesanan dan menghubungi Contact Person (CP) yang tertera setelah mengirim formulir.</p>
-          </div>
-        </div>
-
-        <!-- Step 02 -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">02</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Konsultasi Awal</h4>
-            <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan akan menghubungi klien untuk memberikan arahan mengenai detail analisis dan estimasi biaya.</p>
-          </div>
-        </div>
-
-        <!-- Step 03 -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">03</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Pengiriman Data &amp; Persiapan</h4>
-            <p class="text-sm text-on-surface-variant leading-relaxed">Klien mengirimkan data, metadata, dan proposal penelitian (jika ada) serta menjelaskan permasalahan yang ingin dianalisis.</p>
-          </div>
-        </div>
-
-        <!-- Step 04 -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">04</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Kesepakatan</h4>
-            <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan dan klien menyepakati metode analisis, software yang digunakan, tenggat waktu, dan tarif layanan.</p>
-          </div>
-        </div>
-
-        <!-- Step 05 -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">05</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Proses Analisis</h4>
-            <p class="text-sm text-on-surface-variant leading-relaxed">Konsultan mengerjakan analisis sesuai kesepakatan dalam tenggat waktu yang telah ditentukan bersama.</p>
-          </div>
-        </div>
-
-        <!-- Step 06 -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="bg-white border border-outline-variant rounded-xl p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all inline-block w-full md:max-w-[90%]">
-            <span class="inline-block text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-3">06</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Pembayaran &amp; Penyerahan Hasil</h4>
-            <p class="text-sm text-on-surface-variant leading-relaxed mb-3">Tidak ada DP — klien melakukan pembayaran penuh sebelum hasil diserahkan. Setelah dikonfirmasi, hasil diberikan dalam bentuk:</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-xs bg-primary/10 text-primary font-semibold px-3 py-1 rounded-full">Laporan Word &amp; PDF</span>
-              <span class="text-xs bg-primary/10 text-primary font-semibold px-3 py-1 rounded-full">Sintaks Analisis</span>
-              <span class="text-xs bg-primary/10 text-primary font-semibold px-3 py-1 rounded-full">Output Hasil</span>
-              <span class="text-xs bg-primary/10 text-primary font-semibold px-3 py-1 rounded-full">Rekaman Meeting</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 07 — final step with yellow accent -->
-        <div class="timeline-item">
-          <div class="timeline-dot" style="background:#FFD54F; box-shadow: 0 0 0 2px #3E83DB;"></div>
-          <div class="border rounded-xl p-5 md:p-6 hover:shadow-md transition-all inline-block w-full md:max-w-[90%]" style="background:#FFFBEA; border-color:#FFD54F80;">
-            <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full mb-3" style="color:#8a6200; background:#FFD54F40;">07</span>
-            <h4 class="font-manrope font-semibold text-base md:text-lg text-on-background mb-2">Revisi &amp; Evaluasi</h4>
-            <ul class="text-sm text-on-surface-variant leading-relaxed space-y-1.5 list-none">
-              <li class="flex items-start gap-2"><span class="mt-0.5 flex-shrink-0" style="color:#FFB650;">✓</span>Revisi gratis dalam 7 hari setelah hasil diberikan.</li>
-              <li class="flex items-start gap-2"><span class="mt-0.5 flex-shrink-0" style="color:#FFB650;">✓</span>Revisi berlaku untuk perbaikan dalam lingkup analisis yang disepakati.</li>
-              <li class="flex items-start gap-2"><span class="mt-0.5 flex-shrink-0" style="color:#FFB650;">✓</span>Revisi di luar kesepakatan atau setelah 7 hari dikenakan biaya tambahan.</li>
-              <li class="flex items-start gap-2"><span class="mt-0.5 flex-shrink-0" style="color:#FFB650;">✓</span>Klien mengisi form evaluasi setelah seluruh proses selesai.</li>
-            </ul>
-          </div>
-        </div>
-
+      <div class="gl-card reveal">
+        <h3 class="gl-h3" id="bayar">Pembayaran</h3>
+        <p class="text-sm leading-relaxed text-on-surface-variant md:text-[15px]">Tanpa DP dan biaya administrasi. Bayar penuh ke rekening resmi yang dikelola CP sebelum hasil diserahkan.</p>
       </div>
-    </section>
-
-    <!-- ── HAK KLIEN ── -->
-    <section id="hak-klien" class="scroll-mt-24">
-      <div class="flex items-center gap-4 mb-8 reveal">
-        <div class="h-10 w-1 rounded-full flex-shrink-0" style="background:#FFB650;"></div>
-        <h2 class="font-manrope text-[22px] md:text-[32px] font-semibold text-primary">Hak Klien</h2>
-      </div>
-
-      <div class="hak-card reveal">
-        <div class="flex items-center gap-3 mb-6">
-          <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-            <span class="material-symbols-outlined text-white text-[20px]">shield</span>
-          </div>
-          <p class="text-white/80 text-sm font-semibold uppercase tracking-wider">Hak yang Anda Dapatkan</p>
+    </div>
+    <div class="gl-card reveal">
+      <h3 class="gl-h3" id="mendesak">Biaya mendesak</h3>
+      <ul class="gl-list">
+        <li>Lebih cepat dari 5 hari kerja: tambah 20% per hari percepatan.</li>
+        <li>Pengerjaan 1 hari kerja: 2 kali tarif normal.</li>
+      </ul>
+      <div class="calc">
+        <div>
+          <label for="hit-layanan">Layanan</label>
+          <select class="gl-input" id="hit-layanan">
+          <option value="150">Exploratory Data Analysis (EDA)</option>
+          <option value="250">Visualisasi Data</option>
+          <option value="200">Eksplorasi Spasial</option>
+          <option value="650">Dashboarding</option>
+          <option value="200">Data Cleaning &amp; Preprocessing</option>
+          <option value="150">Uji T (One-Sample / Independent / Paired)</option>
+          <option value="150">ANOVA One-Way*</option>
+          <option value="200">ANOVA Two-Way*</option>
+          <option value="200">Repeated Measures ANOVA</option>
+          <option value="200">ANCOVA</option>
+          <option value="300">MANOVA*</option>
+          <option value="300">MANCOVA</option>
+          <option value="100">Uji Lanjut</option>
+          <option value="100">Uji Chi-Square</option>
+          <option value="125">Uji Mann-Whitney</option>
+          <option value="125">Uji Wilcoxon</option>
+          <option value="125">Uji Kruskal-Wallis</option>
+          <option value="125">Uji Friedman</option>
+          <option value="125">Uji McNemar</option>
+          <option value="125">Uji Cochran</option>
+          <option value="100">Korelasi Pearson</option>
+          <option value="100">Korelasi Spearman</option>
+          <option value="150">Uji Validitas &amp; Reliabilitas</option>
+          <option value="200">Regresi Linear Sederhana</option>
+          <option value="300">Regresi Linear Berganda</option>
+          <option value="350">Regresi Nonlinear</option>
+          <option value="300">Regresi Logistik Biner</option>
+          <option value="400">Regresi Logistik Multinomial</option>
+          <option value="400">Regresi Data Panel</option>
+          <option value="300">Analisis Jalur (Path Analysis)</option>
+          <option value="350">Lasso / Ridge Regression</option>
+          <option value="300">PCA &amp; Analisis Biplot</option>
+          <option value="250">Analisis Faktor</option>
+          <option value="250">Analisis Klaster</option>
+          <option value="450">Analisis Klaster Longitudinal</option>
+          <option value="250">Analisis Diskriminan</option>
+          <option value="250">Analisis Korespondensi</option>
+          <option value="350">Multidimensional Scaling (MDS)</option>
+          <option value="300">Analisis Korelasi Kanonik</option>
+          <option value="450">SEM PLS</option>
+          <option value="450">SEM AMOS</option>
+          <option value="150">Analisis Percobaan Satu Faktor (RAL/RAKL/RBSL)</option>
+          <option value="200">Analisis Percobaan Faktorial</option>
+          <option value="300">Response Surface Methodology (RSM)</option>
+          <option value="300">ARIMA</option>
+          <option value="400">ARIMAX</option>
+          <option value="400">SARIMA</option>
+          <option value="500">SARIMAX</option>
+          <option value="450">ARIMA-GARCH</option>
+          <option value="400">ARIMA Intervensi</option>
+          <option value="400">VAR</option>
+          <option value="450">VECM</option>
+          <option value="500">VARX</option>
+          <option value="550">VARMAX</option>
+          <option value="500">BSTS (Bayesian Structural Time Series)</option>
+          <option value="300">Regresi Spasial</option>
+          <option value="400">GWR (Geographically Weighted Regression)</option>
+          <option value="550">GWPR / GTWR</option>
+          <option value="500">Predictive Modeling for Regression Tasks</option>
+          <option value="500">Predictive Classification Modeling</option>
+          <option value="700">Time Series Machine Learning</option>
+          <option value="500">Sentiment Analysis</option>
+          <option value="550">Topic Modeling</option>
+          <option value="550">Text Classification</option>
+          <option value="600">Named Entity Recognition (NER)</option>
+          <option value="650">Transformer-based NLP (BERT / IndoBERT / Fine-tuning)</option>
+          <option value="600">Image Classification</option>
+          <option value="800">Object Detection</option>
+          <option value="900">Object Segmentation</option>
+          <option value="650">Visual Feature Representation Analysis</option>
+          <option value="200">Perancangan Survei</option>
+          <option value="200">Stratified Sampling</option>
+          <option value="200">Cluster Sampling</option>
+          <option value="250">Kaplan-Meier</option>
+          <option value="300">Regresi Cox</option>
+          <option value="400">Meta-Analisis Dasar</option>
+          <option value="600">Meta-Analisis Lanjut / Network Meta-Analysis</option>
+          <option value="200">Data Scraping Web Statis</option>
+          <option value="300">Data Scraping Web Dinamis / Kompleks</option>
+          <option value="200">Pengajaran Privat</option>
+          </select>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
-            <!-- Yellow icon for contrast on blue bg -->
-            <span class="material-symbols-outlined mb-3 block text-[28px]" style="color:#FFD54F;">video_call</span>
-            <h5 class="font-manrope font-bold text-white text-sm mb-2">Penjelasan Hasil</h5>
-            <p class="text-white/70 text-xs leading-relaxed">Berhak mendapatkan penjelasan detail hasil analisis melalui virtual meeting.</p>
-          </div>
-          <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
-            <span class="material-symbols-outlined mb-3 block text-[28px]" style="color:#FFD54F;">edit_note</span>
-            <h5 class="font-manrope font-bold text-white text-sm mb-2">Revisi Gratis</h5>
-            <p class="text-white/70 text-xs leading-relaxed">Dapat bertanya dan meminta revisi dalam 7 hari setelah hasil diterima sesuai batasan yang disepakati.</p>
-          </div>
-          <div class="bg-white/10 rounded-xl p-4 hover:bg-white/15 transition-colors">
-            <span class="material-symbols-outlined mb-3 block text-[28px]" style="color:#FFD54F;">receipt_long</span>
-            <h5 class="font-manrope font-bold text-white text-sm mb-2">Rincian Tarif</h5>
-            <p class="text-white/70 text-xs leading-relaxed">Mendapatkan rincian tarif dan layanan secara transparan sebelum pembayaran dilakukan.</p>
-          </div>
+        <div>
+          <label for="hit-hari">Hasil dibutuhkan dalam</label>
+          <select class="gl-input" id="hit-hari">
+            <option value="5">5 hari kerja atau lebih</option>
+            <option value="4">4 hari kerja</option>
+            <option value="3">3 hari kerja</option>
+            <option value="2">2 hari kerja</option>
+            <option value="1">1 hari kerja</option>
+          </select>
         </div>
+        <p class="calc-result">Estimasi total <output id="hit-total" for="hit-layanan hit-hari">Rp150.000</output><small>Harga final disepakati dengan CP.</small></p>
       </div>
-    </section>
+    </div>
+    <div class="gl-card reveal">
+      <h3 class="gl-h3" id="software">Software</h3>
+      <p class="text-sm leading-relaxed text-on-surface-variant md:text-[15px]">Software mengikuti kebutuhan Anda. Contoh yang sering dipakai: SPSS, R, Python, Excel, Minitab, dan SmartPLS.</p>
+    </div>
+  </section>
+
+  <section class="gl-bab" aria-labelledby="revisi">
+    <h2 class="gl-h2" id="revisi">Revisi dan evaluasi</h2>
+    <div class="gl-grid-2">
+      <div class="gl-card reveal">
+        <h3 class="gl-h3" id="hak">Hak Anda (paket Deluxe)</h3>
+        <ul class="gl-list">
+          <li>Menerima laporan analisis lengkap.</li>
+          <li>Tanya jawab dan meminta revisi dalam 7 hari setelah hasil diberikan.</li>
+          <li>Revisi gratis hanya untuk kesalahan analisis. Ganti metode atau tambah data tidak termasuk.</li>
+        </ul>
+      </div>
+      <div class="gl-card reveal">
+        <h3 class="gl-h3" id="evaluasi">Evaluasi</h3>
+        <p class="text-sm leading-relaxed text-on-surface-variant md:text-[15px]">Anda akan menerima formulir evaluasi setelah proyek selesai. Masukan Anda membantu kami melayani Anda lebih baik.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gl-bab" aria-labelledby="faq">
+    <h2 class="gl-h2" id="faq">FAQ</h2>
+    <div class="space-y-3">
+      <h3 class="gl-faq-group" id="faq-metode-di-luar-daftar">Metode di luar daftar</h3>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apakah Statify hanya melayani metode yang ada di daftar harga?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <p>Tidak. Daftar harga berisi layanan yang paling sering diminta, bukan batas kemampuan kami.</p>
+          <p>Jika metode yang Anda butuhkan tidak tercantum, hubungi kami untuk mendiskusikannya. Tim kami akan mengevaluasi dan memberikan penawaran sesuai tingkat kerumitannya.</p>
+        </div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apakah saya boleh meminta model atau algoritma tertentu?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <p>Boleh. Anda dapat meminta algoritma atau arsitektur tertentu, misalnya Random Forest, XGBoost, BERT, atau model computer vision.</p>
+          <p>Statify juga siap merekomendasikan pendekatan berdasarkan karakteristik data, tujuan analisis, kerumitan proyek, dan performa model. Arsitektur khusus dapat dikenakan biaya tambahan sesuai kompleksitasnya.</p>
+        </div>
+      </details>
+      <h3 class="gl-faq-group" id="faq-data-dan-eksplorasi">Data dan eksplorasi</h3>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam layanan EDA?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <p>Exploratory Data Analysis (EDA) adalah tahap awal untuk mengenali karakteristik data sebelum analisis lebih dalam. Biasanya mencakup:</p>
+          <ul>
+          <li>Ringkasan statistik dasar (rata-rata, median, dll.)</li>
+          <li>Pengecekan data hilang (missing values)</li>
+          <li>Deteksi data tidak wajar (outlier)</li>
+          <li>Pola sebaran data</li>
+          <li>Grafik dasar seperti histogram, boxplot, dan scatterplot</li>
+          <li>Hubungan antarvariabel (korelasi Pearson/Spearman)</li>
+          <li>Insight awal dari pola yang ditemukan</li>
+          </ul>
+          <p>Cakupan bisa berbeda, tergantung kerumitan data dan kebutuhan proyek Anda.</p>
+        </div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam Data Cleaning &amp; Preprocessing?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <p>Layanan ini merapikan data Anda agar siap untuk analisis maupun pemodelan. Cakupannya:</p>
+          <ul>
+          <li>Menangani data hilang</li>
+          <li>Menghapus data duplikat</li>
+          <li>Memperbaiki format dan tipe data yang salah</li>
+          <li>Menangani outlier dasar</li>
+          <li>Standardisasi, encoding, dan transformasi variabel</li>
+          <li>Menyaring dan memvalidasi data</li>
+          <li>Menyusun dataset siap analisis</li>
+          </ul>
+          <p>Entry data manual dalam jumlah besar dan labeling rumit untuk deep learning tidak termasuk, kecuali disepakati terpisah.</p>
+        </div>
+      </details>
+      <h3 class="gl-faq-group" id="faq-statistik-dan-pemodelan">Statistik dan pemodelan</h3>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam Analisis Regresi &amp; Pemodelan Prediktif?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <p>Prosesnya menyeluruh agar model valid, mudah dipahami, dan sesuai dengan data Anda:</p>
+          <ul>
+          <li>Eksplorasi awal variabel</li>
+          <li>Pembuatan model awal</li>
+          <li>Pengecekan asumsi dan diagnostik</li>
+          <li>Deteksi masalah model, misalnya multikolinearitas, data berpengaruh besar, pola residual, dan overfitting</li>
+          <li>Evaluasi performa model</li>
+          <li>Pemilihan atau penyempurnaan model terbaik</li>
+          <li>Interpretasi hasil dan insight</li>
+          </ul>
+          <p>Penanganan lanjutan dapat dikenakan biaya tambahan sesuai kompleksitas proyek, misalnya perbaikan model dengan reduksi dimensi atau regularisasi, transformasi lanjutan, distribusi khusus (GLM tertentu), dan tuning kompleks.</p>
+        </div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam PCA dan Analisis Biplot?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <ul>
+          <li>Pengecekan kesiapan data untuk PCA</li>
+          <li>Standardisasi variabel (jika dibutuhkan)</li>
+          <li>Ekstraksi komponen utama</li>
+          <li>Evaluasi explained variance</li>
+          <li>Interpretasi loading</li>
+          <li>Visualisasi biplot</li>
+          <li>Insight tentang hubungan antarvariabel dan observasi</li>
+          </ul>
+          <p>Analisis lanjutan, seperti rotasi khusus atau metode reduksi dimensi lain, dapat dikenakan biaya tambahan.</p>
+        </div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam Analisis Deret Waktu dan Spasial?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <p>Pemodelan menyeluruh untuk data waktu (time series) maupun data lokasi (spasial):</p>
+          <ul>
+          <li>Eksplorasi pola data awal</li>
+          <li>Identifikasi tren, musiman, atau ketergantungan spasial</li>
+          <li>Pembuatan model awal</li>
+          <li>Diagnostik model</li>
+          <li>Evaluasi performa</li>
+          <li>Pemilihan model terbaik</li>
+          <li>Interpretasi hasil dan insight</li>
+          </ul>
+          <p>Penyesuaian lanjutan, seperti tuning kompleks, kombinasi model, atau rekonstruksi data, dapat dikenakan biaya tambahan sesuai kompleksitas proyek.</p>
+        </div>
+      </details>
+      <h3 class="gl-faq-group" id="faq-percobaan-dan-survei">Percobaan dan survei</h3>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam Analisis Rancangan Percobaan?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <p>Layanan ini menganalisis data dari percobaan yang sudah Anda lakukan. Cakupannya:</p>
+          <ul>
+          <li>Identifikasi rancangan, faktor, taraf, dan ulangan</li>
+          <li>Pengecekan data dan asumsi</li>
+          <li>Analisis sesuai rancangan, misalnya ANOVA</li>
+          <li>Interpretasi hasil dan insight</li>
+          </ul>
+        </div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam layanan Sampling &amp; Desain Survei?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <p>Sudah punya kuesioner? Layanan ini menyusun rencana sampling supaya survei Anda bisa langsung dijalankan:</p>
+          <ul>
+          <li>Pemilihan metode sampling</li>
+          <li>Penyusunan kerangka sampel</li>
+          <li>Penentuan ukuran sampel</li>
+          <li>Evaluasi representativitas data</li>
+          <li>Rekomendasi desain survei</li>
+          </ul>
+          <p>Analisis hasil survei adalah layanan terpisah, sesuai metode yang dibutuhkan.</p>
+        </div>
+      </details>
+      <h3 class="gl-faq-group" id="faq-machine-learning-teks-dan-citra">Machine learning, teks, dan citra</h3>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam layanan Machine Learning?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <p>Pemodelan menyeluruh untuk menghasilkan model prediktif yang valid, terukur, dan mudah dipahami:</p>
+          <ul>
+          <li>Pengecekan kesiapan dataset</li>
+          <li>Preprocessing data</li>
+          <li>Pembuatan pipeline modeling</li>
+          <li>Pemilihan algoritma</li>
+          <li>Hyperparameter tuning (Grid Search, Randomized Search, Bayesian Optimization, atau Optuna sesuai kebutuhan)</li>
+          <li>Evaluasi performa dan perbandingan antarmodel</li>
+          <li>Explainable AI atau interpretasi model (jika metodenya memungkinkan)</li>
+          <li>Insight dan rekomendasi</li>
+          </ul>
+          <p>Deployment production, integrasi sistem, dan pengembangan aplikasi machine learning tidak termasuk, kecuali disepakati terpisah.</p>
+        </div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam layanan NLP (Natural Language Processing)?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <p>Analisis dan pemodelan data teks untuk menghasilkan insight atau sistem klasifikasi berbasis bahasa:</p>
+          <ul>
+          <li>Preprocessing dan normalisasi teks</li>
+          <li>Tokenisasi dan pembersihan teks</li>
+          <li>Penyesuaian stopwords dan slang</li>
+          <li>Feature extraction atau representasi teks</li>
+          <li>Pemodelan sesuai kebutuhan proyek</li>
+          <li>Evaluasi performa model</li>
+          <li>Interpretasi hasil dan insight</li>
+          </ul>
+          <p>Metodenya bisa NLP klasik atau berbasis transformer, tergantung data dan tujuan analisis. Anotasi teks dalam jumlah besar tidak termasuk, kecuali disepakati terpisah.</p>
+        </div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam layanan Computer Vision?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-body">
+          <p>Analisis dan pemodelan data gambar dengan machine learning atau deep learning, untuk klasifikasi, deteksi, segmentasi, dan analisis citra lainnya:</p>
+          <ul>
+          <li>Pengecekan kesiapan dataset</li>
+          <li>Preprocessing dan augmentasi gambar</li>
+          <li>Pembuatan pipeline modeling</li>
+          <li>Pelatihan dan evaluasi performa model</li>
+          <li>Interpretasi visual, misalnya Grad-CAM (jika didukung model)</li>
+          <li>Insight dan interpretasi hasil</li>
+          </ul>
+          <p>Anotasi data skala besar, deployment production, dan integrasi sistem real-time tidak termasuk, kecuali disepakati terpisah.</p>
+        </div>
+      </details>
+    </div>
+  </section>
 
   </div>
+</div>
 </main>
 
-<!-- ── FOOTER ── -->
-<footer id="kontak" class="bg-slate-50 border-t border-outline-variant mt-16">
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-8 py-12 px-4 md:px-8 max-w-7xl mx-auto">
-    <div class="space-y-4">
-      <img src="../source/logo.png" alt="Statify" class="h-20 md:h-32 w-auto object-contain"/>
-      <p class="font-manrope text-xs md:text-sm text-on-surface-variant">© 2026 Statify Data Consulting. All rights reserved.</p>
+<!-- partial:footer -->
+<footer class="site-footer" id="kontak">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:px-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+    <div>
+      <img src="../source/logo.png" alt="Statify" width="380" height="218" loading="lazy" decoding="async" class="-my-4 -ml-3 h-24 w-auto object-contain"/>
+      <p class="footer-text max-w-xs">Jasa pengolahan dan analisis data untuk skripsi, tesis, riset, dan bisnis.</p>
     </div>
-    <div class="flex flex-col gap-3">
-      <span class="text-on-background font-bold font-manrope text-sm">Call us:</span>
-      <a href="tel:+6285165693476" class="font-manrope text-xs md:text-sm text-on-surface-variant hover:text-primary transition-colors">+62-8516-5693-476</a>
-      <a href="mailto:statifyipb@gmail.com" class="font-manrope text-xs md:text-sm text-on-surface-variant hover:text-primary transition-colors">statifyipb@gmail.com</a>
+
+    <div>
+      <h2 class="footer-heading mb-4">Hubungi Kami</h2>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        <li>
+          <a href="https://wa.me/6281911115565" class="footer-contact">
+            <span class="footer-contact-icon bg-secondary-container" aria-hidden="true"><img src="../source/img/whatsapp.webp" alt="" width="22" height="22" loading="lazy" decoding="async"/></span>
+            <span><span class="footer-contact-label">WhatsApp</span><span class="footer-contact-value">+62-819-1111-5565</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:statifyconsultant@gmail.com" class="footer-contact">
+            <span class="footer-contact-icon bg-ink" aria-hidden="true"><img src="../source/img/gmail.webp" alt="" width="22" height="22" loading="lazy" decoding="async"/></span>
+            <span><span class="footer-contact-label">Email</span><span class="footer-contact-value">statifyconsultant@gmail.com</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/statify.id/" target="_blank" rel="noopener noreferrer" class="footer-contact">
+            <span class="footer-contact-icon bg-surface-container" aria-hidden="true"><img src="../source/img/ig.webp" alt="" width="20" height="20" loading="lazy" decoding="async"/></span>
+            <span><span class="footer-contact-label">Instagram</span><span class="footer-contact-value">@statify.id</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://id.linkedin.com/company/statifyipb" target="_blank" rel="noopener noreferrer" class="footer-contact">
+            <span class="footer-contact-icon bg-surface-container" aria-hidden="true"><img src="../source/img/linkedin.webp" alt="" width="20" height="20" loading="lazy" decoding="async"/></span>
+            <span><span class="footer-contact-label">LinkedIn</span><span class="footer-contact-value">Statify IPB</span></span>
+          </a>
+        </li>
+      </ul>
     </div>
-    <div class="flex flex-col gap-3">
-      <span class="text-on-background font-bold font-manrope text-sm">Find us:</span>
-      <p class="font-manrope text-xs md:text-sm text-on-surface-variant leading-relaxed">Jl. Raya Darmaga Kampus IPB, Babakan, Kec. Dramaga, Kabupaten Bogor, Jawa Barat 16680, Indonesia</p>
-    </div>
-    <div class="flex flex-col gap-3">
-      <span class="text-on-background font-bold font-manrope text-sm">Socials</span>
-      <div class="flex gap-3 items-center mt-1">
-        <a href="https://www.instagram.com/statify.id/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-          <img src="../source/ig.png" alt="Instagram" class="h-8 w-8 object-cover rounded-md shadow-sm"/>
-        </a>
-        <a href="https://id.linkedin.com/company/statifyipb" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-          <img src="../source/ldn.png" alt="LinkedIn" class="h-8 w-8 object-contain rounded-md shadow-sm"/>
-        </a>
-      </div>
-    </div>
+
+  </div>
+  <div class="border-t border-outline-variant">
+    <p class="footer-text mx-auto max-w-7xl px-4 py-5 md:px-8">© 2026 Statify Data Consulting. All rights reserved.</p>
   </div>
 </footer>
-
-<script>
-  /* ── Mobile Menu Toggle ── */
-  (function () {
-    const btn = document.getElementById('mobileMenuBtn');
-    const menu = document.getElementById('mobileMenu');
-    const bar1 = document.getElementById('bar1');
-    const bar2 = document.getElementById('bar2');
-    const bar3 = document.getElementById('bar3');
-    let open = false;
-    function openMenu() {
-      open = true; menu.classList.add('open');
-      bar1.style.transform = 'translateY(7px) rotate(45deg)';
-      bar2.style.opacity = '0';
-      bar3.style.transform = 'translateY(-7px) rotate(-45deg)';
-      btn.setAttribute('aria-label', 'Tutup menu');
-    }
-    function closeMenu() {
-      open = false; menu.classList.remove('open');
-      bar1.style.transform = ''; bar2.style.opacity = ''; bar3.style.transform = '';
-      btn.setAttribute('aria-label', 'Buka menu');
-    }
-    btn.addEventListener('click', () => open ? closeMenu() : openMenu());
-    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-    document.addEventListener('click', (e) => { if (open && !btn.contains(e.target) && !menu.contains(e.target)) closeMenu(); });
-  })();
-
-  /* ── Scroll Reveal ── */
-  (function () {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-      });
-    }, { threshold: 0.10, rootMargin: '0px 0px -32px 0px' });
-    document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight) { el.classList.add('visible'); }
-      else { observer.observe(el); }
-    });
-  })();
-</script>
+<!-- /partial:footer -->
 </body>
 </html>

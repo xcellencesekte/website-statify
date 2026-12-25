@@ -1,0 +1,14 @@
+{
+  "name": "website-statify",
+  "private": true,
+  "description": "Alat build lokal untuk situs Statify. Situs tetap HTML statis; hasil build ikut di-commit.",
+  "scripts": {
+    "sync": "node scripts/sync-partials.mjs",
+    "css": "tailwindcss -c tailwind.config.js -i assets/css/input.css -o assets/css/site.css --minify",
+    "css:watch": "tailwindcss -c tailwind.config.js -i assets/css/input.css -o assets/css/site.css --watch",
+    "prepare-site": "npm run sync && npm run css"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

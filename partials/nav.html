@@ -1,0 +1,28 @@
+<a href="#main" class="skip-link">Lewati ke konten utama</a>
+<nav class="site-nav" aria-label="Navigasi utama">
+  <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 md:h-20 md:px-8">
+    <a href="../homepage_desktop/index.html" class="flex min-w-0 items-center gap-2" aria-label="Statify, ke beranda">
+      <img src="../source/logo.png" alt="" width="380" height="218" class="h-20 w-auto flex-shrink-0 object-contain md:h-32"/>
+    </a>
+    <div class="hidden items-center gap-8 font-manrope text-sm tracking-tight md:flex">
+      <a class="nav-link" data-page="home" href="../homepage_desktop/index.html">Home</a>
+      <a class="nav-link" data-page="guidelines" href="../guidelines_desktop/index.html">Guidelines</a>
+      <a class="nav-link" data-page="layanan" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu"
+              class="flex h-11 w-11 flex-shrink-0 flex-col items-center justify-center gap-[5px] rounded-lg transition-colors hover:bg-surface-container md:hidden">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="border-t border-outline-variant bg-white px-4 md:hidden">
+    <div class="space-y-1 py-3">
+      <a class="mobile-link" data-page="home" href="../homepage_desktop/index.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>Home</a>
+      <a class="mobile-link" data-page="guidelines" href="../guidelines_desktop/index.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>Guidelines</a>
+      <a class="mobile-link" data-page="layanan" href="../layanan_biaya_desktop/index.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>Layanan &amp; Biaya</a>
+    </div>
+  </div>
+</nav>

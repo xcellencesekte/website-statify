@@ -1,0 +1,10 @@
+docs/
+README.md
+.impeccable/
+node_modules/
+package.json
+package-lock.json
+tailwind.config.js
+assets/css/input.css
+partials/
+scripts/
