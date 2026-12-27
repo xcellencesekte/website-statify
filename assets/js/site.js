@@ -160,14 +160,15 @@
   makeSlider({ trackId: 'collabSliderTrack', wrapperId: 'collabSliderWrapper', dotsSelector: '#collabSliderDots .slide-dot', prevId: 'colBtnPrev', nextId: 'colBtnNext' });
 
   /* ── Animasi pembuka (beranda) ──
-     Salinan HP tampil di tengah layar memutar chat, lalu bergeser (FLIP) tepat ke
-     posisi HP asli di hero. Klik, sentuh, scroll, atau tombol apa pun = lewati. */
-  (function () {
+     Salinan monitor (berisi video meeting) tampil di tengah layar, lalu bergeser (FLIP) tepat ke
+     posisi monitor asli di hero. Klik, sentuh, scroll, atau tombol apa pun = lewati.
+     Dijalankan setelah DOMContentLoaded supaya meeting.js sudah selesai mengisi layar. */
+  function introPembuka() {
     var html = document.documentElement;
     if (!html.classList.contains('intro')) return;
     var overlay = document.querySelector('.intro-overlay');
     var realHv = document.querySelector('.hero-visual .hv');
-    var realPhone = realHv && realHv.querySelector('.hv-phone');
+    var realPhone = realHv && realHv.querySelector('.hv-pc');
     var done = false, moving = false, timer;
     try { sessionStorage.setItem('statifyIntro', '1'); } catch (e) {}
 
@@ -185,6 +186,7 @@
     stage.className = 'hv hv-intro intro-stage';
     stage.style.width = realHv.getBoundingClientRect().width + 'px';
     var phone = realPhone.cloneNode(true);
+    Array.prototype.forEach.call(phone.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
     stage.appendChild(phone);
     overlay.appendChild(stage);
 
@@ -218,6 +220,31 @@
     ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) {
       window.addEventListener(ev, move, { once: true, passive: true });
     });
+  }
+  /* Script defer berjalan sebelum DOMContentLoaded, jadi saat event ini datang meeting.js sudah selesai */
+  document.addEventListener('DOMContentLoaded', introPembuka, { once: true });
+
+  /* ── Footer: cahaya mengikuti kursor ──
+     Hanya untuk perangkat dengan mouse dan tanpa "kurangi gerakan". Posisi dihaluskan (lerp). */
+  (function () {
+    var f = document.querySelector('.site-footer');
+    if (!f || !matchMedia('(hover: hover) and (pointer: fine)').matches ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var HX = 88, HY = 100, tx = HX, ty = HY, x = HX, y = HY, raf = 0;
+    function step() {
+      x += (tx - x) * 0.1; y += (ty - y) * 0.1;
+      f.style.setProperty('--mx', x.toFixed(2) + '%');
+      f.style.setProperty('--my', y.toFixed(2) + '%');
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.1 ? requestAnimationFrame(step) : 0;
+    }
+    function go() { if (!raf) raf = requestAnimationFrame(step); }
+    f.addEventListener('pointermove', function (e) {
+      var r = f.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width * 100;
+      ty = (e.clientY - r.top) / r.height * 100;
+      go();
+    });
+    f.addEventListener('pointerleave', function () { tx = HX; ty = HY; go(); });
   })();
 
   /* ── Panel bertumpuk (beranda) ──

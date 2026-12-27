@@ -82,6 +82,13 @@
         tutup();
       }
     });
+    /* Dari tombol "Detail" di halaman Layanan: ?kategori=<nama> langsung menyaring daftar tarif */
+    var awal = new URLSearchParams(location.search).get('kategori');
+    if (awal && kategoriList.indexOf(awal) !== -1) {
+      kategoriAktif = awal;
+      document.getElementById('nama-kategori').textContent = awal;
+      saring();
+    }
     document.addEventListener('pointerdown', function (e) { if (!cari.contains(e.target)) tutup(); });
     cari.addEventListener('keydown', function (e) { if (e.key === 'Escape') { tutup(); kotak.blur(); } });
   })();

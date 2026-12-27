@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="../assets/css/site.css"/>
   <script src="../assets/js/site.js" defer></script>
 <!-- /partial:head-assets -->
-  <script src="../assets/js/guidelines.js" defer></script>
+  <script src="../assets/js/guidelines.js?v=20261227a" defer></script>
 </head>
 <body data-page="guidelines">
 <!-- partial:nav -->
@@ -66,17 +66,13 @@
 
 <main id="main">
 
-<header class="hero-section panel-blue on-dark gl-hero" aria-labelledby="gl-title">
-  <div class="hero-pattern" aria-hidden="true"></div>
-  <div class="relative z-[2] mx-auto max-w-3xl px-4 py-10 text-center md:py-12">
-    <h1 id="gl-title" class="hero-title">Guidelines</h1>
-    <p class="hero-lead mx-auto !mb-6">Alur layanan, tarif, dan ketentuan revisi di Statify.</p>
-    <div class="flex flex-wrap justify-center gap-3">
-      <a class="btn-outline" href="#tarif">Daftar tarif <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-      <a class="btn-ghost-dark" href="#alur">Alur pemesanan</a>
-    </div>
+<div class="gl-intro">
+  <h1 id="gl-title" class="font-display title-gradient text-[44px] md:text-[60px]">Guidelines</h1>
+  <div class="flex flex-wrap gap-3">
+    <a class="btn-primary" href="#tarif">Daftar tarif</a>
+    <a class="btn-outline" href="#alur">Alur pemesanan</a>
   </div>
-</header>
+</div>
 
 <div class="gl-layout">
   <nav class="gl-toc" aria-label="Daftar isi">
@@ -146,9 +142,9 @@
       <p class="text-sm text-on-surface-variant md:text-[15px]">Alur ini untuk paket Deluxe (analisis kami kerjakan). Paket Basic berisi konsultasi dan rekaman meeting.</p>
       <p class="alur-ket"><span class="is-anda">Anda</span><span class="is-statify">Statify</span></p>
       <ol class="alur">
-      <li class="alur-step is-anda">
+      <li class="alur-step is-anda has-link">
         <div class="alur-node" aria-hidden="true"><i>1</i><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg></div>
-        <div><b>Isi formulir</b>Di website Statify.</div>
+        <div><b><a class="alur-link" href="../homepage_desktop/index.html#mulai">Isi formulir</a></b>Di website Statify.</div>
       </li>
       <li class="alur-step is-statify">
         <div class="alur-node" aria-hidden="true"><i>2</i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg></div>
@@ -156,7 +152,7 @@
       </li>
       <li class="alur-step is-berdua">
         <div class="alur-node" aria-hidden="true"><i>3</i><svg viewBox="0 0 24 24"><path d="M8 4H5v17h14V4h-3M8 3h8v4H8zM8 14l3 3 5-6"/></svg></div>
-        <div><b>Meet pertama</b>Konsultan chat Anda, lalu cek apakah data cocok dengan metode yang diminta.</div>
+        <div><b>Meet pertama</b>Konsultan menghubungi Anda, lalu verifikasi layanan.</div>
       </li>
       <li class="alur-step is-statify">
         <div class="alur-node" aria-hidden="true"><i>4</i><svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></svg></div>
@@ -164,11 +160,11 @@
       </li>
       <li class="alur-step is-berdua">
         <div class="alur-node" aria-hidden="true"><i>5</i><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg></div>
-        <div><b>Nota dan pembayaran</b>CP mengabari analisis selesai dan mengirim nota. Anda membayar.</div>
+        <div><b>Nota dan pembayaran</b>CP mengabari analisis selesai dan memproses pembayaran Anda.</div>
       </li>
       <li class="alur-step is-berdua">
         <div class="alur-node" aria-hidden="true"><i>6</i><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></div>
-        <div><b>Hasil dan interpretasi</b>Laporan (Word dan PDF), sintaks, output, penjelasan lewat Zoom, dan rekaman meeting.</div>
+        <div><b>Hasil dan interpretasi</b>Meet penjelasan oleh konsultan beserta penyerahan dokumen-dokumen hasil analisis.</div>
         <span class="alur-revisi">Revisi: maks. 7 hari, khusus kesalahan analisis</span>
       </li>
       </ol>
@@ -494,7 +490,7 @@
         <ul class="gl-list">
           <li>Menerima laporan analisis lengkap.</li>
           <li>Tanya jawab dan meminta revisi dalam 7 hari setelah hasil diberikan.</li>
-          <li>Revisi gratis hanya untuk kesalahan analisis. Ganti metode atau tambah data tidak termasuk.</li>
+          <li>Revisi gratis hanya untuk kesalahan analisis. <mark class="hl-mark">Ganti metode atau tambah data tidak termasuk.</mark></li>
         </ul>
       </div>
       <div class="gl-card reveal">
@@ -649,7 +645,7 @@
         </div>
       </details>
       <details class="faq-item" name="faq">
-        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam layanan NLP (Natural Language Processing)?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
+        <summary><span class="text-sm font-semibold text-on-background md:text-base">Apa saja yang termasuk dalam layanan Natural Language Processing (NLP)?</span><span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span></summary>
         <div class="faq-body">
           <p>Analisis dan pemodelan data teks untuk menghasilkan insight atau sistem klasifikasi berbasis bahasa:</p>
           <ul>
@@ -688,45 +684,47 @@
 
 <!-- partial:footer -->
 <footer class="site-footer" id="kontak">
-  <div class="mx-auto grid max-w-7xl gap-[34px] px-4 py-[55px] md:px-8 lg:grid-cols-[1fr_1.6fr] lg:gap-[55px]">
-    <div>
-      <img src="../source/logo.png" alt="Statify" width="380" height="218" loading="lazy" decoding="async" class="-my-4 -ml-3 h-24 w-auto object-contain"/>
-      <p class="footer-text max-w-xs">Jasa pengolahan dan analisis data untuk skripsi, tesis, riset, dan bisnis.</p>
+  <div class="footer-glow" aria-hidden="true"></div>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <nav aria-label="Menu footer">
+        <h2 class="footer-heading">Menu</h2>
+        <ul class="grid gap-2">
+          <li><a class="footer-link" href="../homepage_desktop/index.html">Home</a></li>
+          <li><a class="footer-link" href="../layanan_biaya_desktop/index.html">Layanan &amp; Biaya</a></li>
+          <li><a class="footer-link" href="../guidelines_desktop/index.html">Guidelines</a></li>
+        </ul>
+      </nav>
+
+      <div class="sm:text-center">
+        <h2 class="mb-[13px]"><span class="footer-logo"><img src="../source/img/logo-footer.webp" alt="Statify Data Consulting" width="166" height="63" loading="lazy" decoding="async"/></span></h2>
+        <p class="footer-text mb-[13px] sm:mx-auto sm:max-w-[16rem]">Jasa analisis data untuk kebutuhan Anda.</p>
+        <ul class="grid gap-1">
+          <li><a class="footer-link" href="https://wa.me/6281911115565">+62-819-1111-5565</a></li>
+          <li><a class="footer-link break-all" href="mailto:statifyconsultant@gmail.com">statifyconsultant@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <div class="sm:justify-self-end">
+        <h2 class="footer-heading sm:text-right">Sosial</h2>
+        <ul class="footer-social">
+          <li><a href="https://wa.me/6281911115565" aria-label="WhatsApp Statify">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c0 3 2.4 6.4 6.2 6.6l1.1-1.4-1.8-1-.9.8c-1-.4-2.1-1.5-2.5-2.5l.8-.9-1-1.8z" fill="currentColor" stroke-width="1"/></svg>
+          </a></li>
+          <li><a href="https://www.instagram.com/statify.id/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @statify.id">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          </a></li>
+          <li><a href="https://id.linkedin.com/company/statifyipb" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Statify IPB">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="4" y="9" width="3.2" height="11" rx=".6"/><circle cx="5.6" cy="5.6" r="1.9"/><path d="M10 9h3v1.6c.6-1 1.8-1.9 3.6-1.9 2.6 0 3.4 1.7 3.4 4.3V20h-3.2v-6.3c0-1.3-.4-2.2-1.6-2.2-1.3 0-2 .9-2 2.4V20H10z"/></svg>
+          </a></li>
+        </ul>
+      </div>
     </div>
 
-    <div>
-      <h2 class="footer-heading mb-4">Hubungi Kami</h2>
-      <ul class="grid gap-[13px] sm:grid-cols-2">
-        <li>
-          <a href="https://wa.me/6281911115565" class="footer-contact">
-            <span class="footer-contact-icon bg-secondary-container" aria-hidden="true"><img src="../source/img/whatsapp.webp" alt="" width="22" height="22" loading="lazy" decoding="async"/></span>
-            <span><span class="footer-contact-label">WhatsApp</span><span class="footer-contact-value">+62-819-1111-5565</span></span>
-          </a>
-        </li>
-        <li>
-          <a href="mailto:statifyconsultant@gmail.com" class="footer-contact">
-            <span class="footer-contact-icon bg-primary-soft" aria-hidden="true"><img src="../source/img/gmail.webp" alt="" width="22" height="22" loading="lazy" decoding="async"/></span>
-            <span><span class="footer-contact-label">Email</span><span class="footer-contact-value">statifyconsultant@gmail.com</span></span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.instagram.com/statify.id/" target="_blank" rel="noopener noreferrer" class="footer-contact">
-            <span class="footer-contact-icon bg-surface-container" aria-hidden="true"><img src="../source/img/ig.webp" alt="" width="20" height="20" loading="lazy" decoding="async"/></span>
-            <span><span class="footer-contact-label">Instagram</span><span class="footer-contact-value">@statify.id</span></span>
-          </a>
-        </li>
-        <li>
-          <a href="https://id.linkedin.com/company/statifyipb" target="_blank" rel="noopener noreferrer" class="footer-contact">
-            <span class="footer-contact-icon bg-surface-container" aria-hidden="true"><img src="../source/img/linkedin.webp" alt="" width="20" height="20" loading="lazy" decoding="async"/></span>
-            <span><span class="footer-contact-label">LinkedIn</span><span class="footer-contact-value">Statify IPB</span></span>
-          </a>
-        </li>
-      </ul>
+    <div class="footer-bottom">
+      <p>© 2026 Statify Data Consulting. All rights reserved.</p>
+      <a class="footer-link text-sm" href="#">Kembali ke atas ↑</a>
     </div>
-
-  </div>
-  <div class="border-t border-outline-variant">
-    <p class="footer-text mx-auto max-w-7xl px-4 py-5 md:px-8">© 2026 Statify Data Consulting. All rights reserved.</p>
   </div>
 </footer>
 <!-- /partial:footer -->

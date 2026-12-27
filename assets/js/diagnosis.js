@@ -29,15 +29,9 @@
   var METODE = {"uji": [["Uji statistik dan korelasi", [["Uji T (One-Sample / Independent / Paired)", 150], ["ANOVA One-Way*", 150], ["ANOVA Two-Way*", 200], ["Repeated Measures ANOVA", 200], ["ANCOVA", 200], ["MANOVA*", 300], ["MANCOVA", 300], ["Uji Lanjut", 100], ["Uji Chi-Square", 100], ["Uji Mann-Whitney", 125], ["Uji Wilcoxon", 125], ["Uji Kruskal-Wallis", 125], ["Uji Friedman", 125], ["Uji McNemar", 125], ["Uji Cochran", 125], ["Korelasi Pearson", 100], ["Korelasi Spearman", 100], ["Uji Validitas & Reliabilitas", 150]]]], "regresi": [["Regresi dan analisis jalur", [["Regresi Linear Sederhana", 200], ["Regresi Linear Berganda", 300], ["Regresi Nonlinear", 350], ["Regresi Logistik Biner", 300], ["Regresi Logistik Multinomial", 400], ["Regresi Data Panel", 400], ["Analisis Jalur (Path Analysis)", 300], ["Lasso / Ridge Regression", 350]]]], "sem": [["Multivariat dan SEM", [["PCA & Analisis Biplot", 300], ["Analisis Faktor", 250], ["Analisis Klaster", 250], ["Analisis Klaster Longitudinal", 450], ["Analisis Diskriminan", 250], ["Analisis Korespondensi", 250], ["Multidimensional Scaling (MDS)", 350], ["Analisis Korelasi Kanonik", 300], ["SEM PLS", 450], ["SEM AMOS", 450]]]], "percobaan": [["Analisis percobaan", [["Analisis Percobaan Satu Faktor (RAL/RAKL/RBSL)", 150], ["Analisis Percobaan Faktorial", 200], ["Response Surface Methodology (RSM)", 300]]]], "waktu": [["Deret waktu dan spasial", [["ARIMA", 300], ["ARIMAX", 400], ["SARIMA", 400], ["SARIMAX", 500], ["ARIMA-GARCH", 450], ["ARIMA Intervensi", 400], ["VAR", 400], ["VECM", 450], ["VARX", 500], ["VARMAX", 550], ["BSTS (Bayesian Structural Time Series)", 500], ["Regresi Spasial", 300], ["GWR (Geographically Weighted Regression)", 400], ["GWPR / GTWR", 550]]]], "ai": [["Machine learning", [["Predictive Modeling for Regression Tasks", 500], ["Predictive Classification Modeling", 500], ["Time Series Machine Learning", 700]]], ["Analisis teks (NLP)", [["Sentiment Analysis", 500], ["Topic Modeling", 550], ["Text Classification", 550], ["Named Entity Recognition (NER)", 600], ["Transformer-based NLP (BERT / IndoBERT / Fine-tuning)", 650]]], ["Computer vision", [["Image Classification", 600], ["Object Detection", 800], ["Object Segmentation", 900], ["Visual Feature Representation Analysis", 650], ["Advanced Computer Vision Modeling", null]]]]};
 
   var STEPS = [
-    { id: 'intro1', type: 'intro', say: 'Halo! Saya konsultan virtual Statify.', btn: 'Lanjut' },
-    { id: 'intro2', type: 'intro', say: 'Saya akan menanyakan beberapa hal singkat, sekitar 2 menit. Setelah itu, saya beri rekomendasi layanan dan perkiraan biayanya untuk Anda.', btn: 'Mulai' },
-    { id: 'profesi', q: 'Apa profesi Anda saat ini?', say: 'Kita mulai dari kenalan dulu ya.',
-      options: [['s1', 'Mahasiswa sarjana', 'school'], ['pasca', 'Mahasiswa pascasarjana', 'history_edu'],
-                ['dosen', 'Dosen atau pengajar', 'menu_book'], ['profesional', 'Profesional', 'business_center'],
-                ['lainnya', 'Lainnya', 'more_horiz']],
-      other: 'Sebutkan profesi Anda', otherPh: 'Mis. peneliti lepas, guru' },
-    { id: 'instansi', type: 'instansi', q: 'Dari instansi mana?', say: 'Supaya konsultan kami paham konteks penelitian Anda.' },
-    { id: 'tujuan', q: 'Untuk keperluan apa analisis Anda?', say: 'Proyeknya untuk apa?',
+    { id: 'intro1', type: 'intro', say: 'Halo! Statify siap membantu Anda.', btn: 'Lanjut' },
+    { id: 'intro2', type: 'intro', say: 'Mari diskusikan kebutuhan Anda, sekitar 2 menit. Setelah itu, saya beri rekomendasi layanan dan perkiraan biayanya untuk Anda.', btn: 'Mulai' },
+    { id: 'tujuan', q: 'Untuk keperluan apa analisis Anda?', say: 'Kita mulai dari penelitian Anda ya.',
       options: [['tugas', 'Tugas kuliah', 'assignment'], ['skripsi', 'Skripsi', 'school'], ['tesis', 'Tesis', 'menu_book'], ['disertasi', 'Disertasi', 'history_edu'],
                 ['riset', 'Riset atau jurnal', 'article'], ['bisnis', 'Bisnis atau instansi', 'business_center'],
                 ['lainnya', 'Lainnya', 'more_horiz']],
@@ -75,6 +69,12 @@
       options: [['normal', '5 hari kerja atau lebih', 'event_available', 'Tarif normal'],
                 ['cepat', '2–4 hari kerja', 'schedule', 'Tambah 20% per hari percepatan'],
                 ['kilat', '1 hari kerja', 'bolt', '2 kali tarif normal']] },
+    { id: 'profesi', q: 'Apa profesi Anda saat ini?', say: 'Hampir selesai. Sekarang kenalan dulu ya.',
+      options: [['s1', 'Mahasiswa sarjana', 'school'], ['pasca', 'Mahasiswa pascasarjana', 'history_edu'],
+                ['dosen', 'Dosen atau pengajar', 'menu_book'], ['profesional', 'Profesional', 'business_center'],
+                ['lainnya', 'Lainnya', 'more_horiz']],
+      other: 'Sebutkan profesi Anda', otherPh: 'Mis. peneliti lepas, guru' },
+    { id: 'instansi', type: 'instansi', q: 'Dari instansi mana?', say: 'Supaya konsultan kami paham konteks penelitian Anda.' },
     { id: 'nama', type: 'form', q: 'Terakhir, kami hubungi ke mana?', say: 'Konsultan kami akan menghubungi Anda lewat WhatsApp.' },
     { id: 'review', type: 'review', q: 'Cek jawaban Anda', say: 'Pastikan semuanya sudah benar. Anda masih bisa mengubahnya.' },
     { id: 'hasil', type: 'result' }
@@ -116,7 +116,7 @@
   function otherLabel(o) { return esc(o.label) + (o.opt ? ' <em>(opsional)</em>' : ''); }
 
   function bubble(text) {
-    return '<div class="diag-say"><img src="../source/img/konsultan-avatar.webp" alt="" width="64" height="64" class="diag-avatar"/>' +
+    return '<div class="diag-say"><span class="diag-avatar"><svg class="diag-mascot" viewBox="-260 -380 520 520" aria-hidden="true" focusable="false"><g transform="translate(0 26) scale(1.06)"></g></svg></span>' +
       '<p class="diag-bubble">' + esc(text) + '</p></div>';
   }
   function optionHtml(stepId, o) {
@@ -208,23 +208,36 @@
     return s;
   }
   function ringkasan(lengkap) {
-    var rows = [['Profesi', label('profesi', answers.profesi), 'profesi'],
-                ['Instansi/Kampus', (answers.instansi || '').trim(), 'instansi']];
-    if (perluProdi()) rows.push(['Departemen/Program studi', (answers.prodi || '').trim(), 'instansi']);
-    rows.push(['Keperluan', label('tujuan', answers.tujuan), 'tujuan'], ['Cerita penelitian', (answers.cerita || '').trim(), 'cerita'],
-              ['Kondisi data', label('data', answers.data), 'data']);
+    var rows = [['Keperluan', label('tujuan', answers.tujuan), 'tujuan'], ['Cerita penelitian', (answers.cerita || '').trim(), 'cerita'],
+                ['Kondisi data', label('data', answers.data), 'data']];
     if (labelCoba()) rows.push(['Sudah coba analisis', labelCoba(), 'coba']);
     rows.push(['Analisis', label('analisis', answers.analisis), 'analisis']);
     if (METODE[answers.analisis] && metodeTerpilih().length) rows.push(['Metode', metodeTerpilih().join(', '), 'metode']);
     rows.push(['Software', label('software', answers.software), 'software']);
     rows.push(['Paket', label('paket', answers.paket), 'paket']);
     if (answers.tenggat && answers.paket !== 'basic') rows.push(['Tenggat', label('tenggat', answers.tenggat), 'tenggat']);
+    rows.push(['Profesi', label('profesi', answers.profesi), 'profesi'], ['Instansi/Kampus', (answers.instansi || '').trim(), 'instansi']);
+    if (perluProdi()) rows.push(['Departemen/Program studi', (answers.prodi || '').trim(), 'instansi']);
     if (lengkap) {
       rows.push(['Nama', (answers.nama || '').trim(), 'nama']);
       rows.push(['Nomor HP/WhatsApp', (answers.hp || '').trim(), 'nama']);
     }
     return rows;
   }
+
+  /* Maskot hidup: ekspresi ikut langkah, lompat kecil saat memilih jawaban (lihat mascot.js) */
+  var MOOD = { intro1: 'happy', analisis: 'think', metode: 'think', review: 'think', nama: 'happy', hasil: 'happy' };
+  var maskot = null;
+  function hidupkanMaskot(st) {
+    var el = stepEl.querySelector('.diag-mascot');
+    maskot = null;
+    if (!el) return;
+    if (!window.StatifyMascot) { el.outerHTML = '<img src="../source/img/maskot-avatar.svg" alt="" width="160" height="160"/>'; return; }
+    maskot = window.StatifyMascot.create(el, { expr: MOOD[st.id] || 'idle', lift: st.type === 'intro' || st.type === 'result' ? 220 : 160 });
+    if (st.id === 'intro1') maskot.hop(1);
+    if (st.type === 'result') maskot.hop(2);
+  }
+  function senang() { if (maskot) maskot.hop(1); }
 
   function render() {
     var st = STEPS[idx];
@@ -239,7 +252,7 @@
       h = '<div class="diag-intro">' +
         (st.id === 'intro1' ? '<h2 id="diag-title" class="sr-only">Diagnosis awal kebutuhan analisis</h2>' : '') +
         '<p class="diag-bubble-lg">' + esc(st.say) + '</p>' +
-        '<img src="../source/img/konsultan-avatar.webp" alt="" width="160" height="160" class="diag-avatar-lg"/></div>';
+        '<span class="diag-avatar-lg"><svg class="diag-mascot" viewBox="-260 -380 520 520" aria-hidden="true" focusable="false"><g transform="translate(0 26) scale(1.06)"></g></svg></span></div>';
       btnNext.textContent = st.btn;
     } else if (st.type === 'review') {
       h = bubble(st.say) + '<h2 id="diag-title" class="diag-title">' + esc(st.q) + '</h2>' +
@@ -250,21 +263,22 @@
       btnNext.textContent = 'Lihat hasil';
     } else if (st.type === 'result') {
       var nama = answers.nama ? ', ' + esc(answers.nama) : '';
-      h = '<div class="diag-result"><span class="diag-result-icon" aria-hidden="true"><span class="material-symbols-outlined">task_alt</span></span>' +
+      h = '<div class="diag-result"><span class="diag-avatar-lg is-result"><svg class="diag-mascot" viewBox="-260 -380 520 520" aria-hidden="true" focusable="false"><g transform="translate(0 26) scale(1.06)"></g></svg></span>' +
         '<h2 id="diag-title" class="diag-title">Terima kasih' + nama + '!</h2>' +
         '<p class="diag-lead">' + (endpoint()
-          ? 'Simpan jawaban Anda. Statify akan segera mengirim pesan konfirmasi ke WhatsApp Anda untuk melanjutkan ke penawaran final.'
+          ? 'Kirim pesanan Anda. Kami akan segera menghubungi Anda.'
           : 'Kirim jawaban Anda ke konsultan kami lewat WhatsApp untuk mendapatkan penawaran final.') + '</p>' +
-        '<div class="diag-estimate"><small>Estimasi biaya paket ' + esc(label('paket', answers.paket === 'deluxe' ? 'deluxe' : 'basic')) + '</small><b>Mulai dari ' + rupiah(estimasi()) + '</b>' +
-        '<span class="block">' + esc(catatanHarga(answers.paket === 'deluxe' ? 'deluxe' : 'basic')) + '</span>' +
-        '<span>Harga final disepakati dengan CP setelah melihat data Anda.</span></div>' +
+        '<div class="diag-estimate"><small>Estimasi biaya paket ' + esc(label('paket', answers.paket === 'deluxe' ? 'deluxe' : 'basic')) + '</small>' +
+        '<span class="diag-est-from">Mulai dari</span><b>' + rupiah(estimasi()) + '</b>' +
+        '<span class="diag-est-unit">' + esc(catatanHarga(answers.paket === 'deluxe' ? 'deluxe' : 'basic')) + '</span>' +
+        '<p class="diag-est-note"><span class="material-symbols-outlined" aria-hidden="true">info</span>Harga final disepakati dengan CP setelah melihat data Anda.</p></div>' +
         (saran().length ? '<ul class="diag-tips">' + saran().map(function (t) { return '<li><span class="material-symbols-outlined" aria-hidden="true">info</span>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
         '<div class="diag-error" id="diag-error" role="alert" hidden>' +
           '<p>Maaf, data belum tersimpan. Periksa koneksi internet lalu coba lagi, atau kirim lewat WhatsApp.</p>' +
           '<button type="button" class="diag-edit" data-wa>Kirim lewat WhatsApp</button></div>' +
         '</div>';
       btnNext.innerHTML = endpoint()
-        ? '<span class="material-symbols-outlined" aria-hidden="true">send</span> Simpan'
+        ? '<span class="material-symbols-outlined" aria-hidden="true">send</span> Kirim'
         : '<span class="material-symbols-outlined" aria-hidden="true">send</span> Kirim via WhatsApp';
     } else {
       h = bubble(st.say) + '<h2 id="diag-title" class="diag-title">' + esc(st.q) + '</h2>';
@@ -295,6 +309,7 @@
       btnNext.textContent = 'Lanjut';
     }
     stepEl.innerHTML = h;
+    hidupkanMaskot(st);
     stepEl.classList.remove('is-entering'); void stepEl.offsetWidth; stepEl.classList.add('is-entering');
     form.scrollTop = 0;
     updateNext();
@@ -347,7 +362,7 @@
   }
 
   /* Simpan order ke Google Sheets (Apps Script Web App, lihat docs/setup-google-sheets.md).
-     Admin mendapat notifikasi email dan WhatsApp dari script. Pengunjung cukup menekan "Simpan".
+     Admin mendapat notifikasi email dan WhatsApp dari script. Pengunjung cukup menekan "Kirim".
      Jika data-endpoint kosong, sesi kembali ke cara lama: membuka WhatsApp dengan pesan terisi. */
   function endpoint() { return dlg.getAttribute('data-endpoint') || ''; }
   function payload() {
@@ -403,6 +418,7 @@
       btnNext.disabled = false;
       btnNext.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">send</span> Coba lagi';
       if (err) err.hidden = false;
+      if (maskot) maskot.set('wow');
     });
   }
 
@@ -426,6 +442,11 @@
   dlg.addEventListener('close', function () { html.classList.remove('diag-open'); });
 
   document.querySelectorAll('[data-diag-open]').forEach(function (a) { a.addEventListener('click', buka); });
+  /* Dari halaman lain (mis. langkah "Isi formulir" di Guidelines): #mulai langsung membuka formulir */
+  if (location.hash === '#mulai') {
+    window.history.replaceState(null, '', location.pathname + location.search);
+    buka();
+  }
   dlg.querySelector('[data-diag-close]').addEventListener('click', tutup);
   btnBack.addEventListener('click', function () {
     if (returnTo !== null) { idx = returnTo; returnTo = null; history.pop(); render(); } else go(-1);
@@ -450,7 +471,9 @@
         else if (os2.show) other.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
       updateNext();
+      senang();
     } else if (t.type === 'checkbox' && t.name === 'metode') {
+      if (t.checked) senang();
       answers.metode = Array.prototype.map.call(form.querySelectorAll('input[name="metode"]:checked'), function (x) { return x.value; });
       updateNext();
     }
