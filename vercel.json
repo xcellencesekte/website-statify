@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/",
@@ -14,6 +15,36 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/homepage_desktop/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/homepage_desktop",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/layanan_biaya_desktop/:path*",
+      "destination": "/layanan",
+      "permanent": true
+    },
+    {
+      "source": "/layanan_biaya_desktop",
+      "destination": "/layanan",
+      "permanent": true
+    },
+    {
+      "source": "/guidelines_desktop/:path*",
+      "destination": "/guidelines",
+      "permanent": true
+    },
+    {
+      "source": "/guidelines_desktop",
+      "destination": "/guidelines",
+      "permanent": true
+    },
     {
       "source": "/kontak",
       "destination": "/#kontak",
