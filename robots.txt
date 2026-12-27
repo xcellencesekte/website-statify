@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://website-statify-omega.vercel.app/sitemap.xml
+Sitemap: https://statify.id/sitemap.xml
